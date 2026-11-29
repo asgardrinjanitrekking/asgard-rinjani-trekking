@@ -1,196 +1,52 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PackageDetailFrame from "../components/PackageDetailFrame.astro";
-import { site, whatsappLink } from "../data/site";
+import CmsRichText from "../components/CmsRichText.astro";
+import { headingText, loadPackagePage } from "../lib/package-content";
+import { loadBooking, loadContact } from "../lib/site-content";
 
-const title = "Mount Rinjani Second Summit Trekking - 2 Days 1 Night";
-const bookingHref = whatsappLink(
-  "Hello Asgard Rinjani Trekking, I would like to enquire about the Mount Rinjani Second Summit Trekking - 2 Days 1 Night. Please share current availability, the confirmed itinerary, difficulty guidance, and package details.",
-);
-
-const highlights = [
-  "A two-day, one-night Mount Rinjani journey",
-  "An overnight stay on the mountain; campsite to be confirmed",
-  "A closer look at Rinjani's volcanic landscape, subject to weather and visibility",
-];
-
-const itinerary = [
-  {
-    day: "Day 0",
-    title: "Arrival in Senaru & Pre-Trek Preparation",
-    intro: "Day 0 is reserved for arriving in Senaru and preparing for the Senaru Crater Rim trek. The pick-up schedule and estimated transfer times below can help you plan your journey; please confirm with Asgard Rinjani Trekking whether transport from your location is included in your booking and coordinate the arrangements with the team. Pre-trek accommodation in Senaru is not included in the package price, so please arrange your own stay unless separate arrangements have been confirmed.",
-    pickupSchedule: [
-      { location: "Kuta Lombok", time: "09:00 AM or 04:00–05:00 PM" },
-      { location: "Senggigi / Mataram", time: "10:00–11:00 AM or 04:00 PM" },
-      { location: "Tetebatu / Pringgasela", time: "09:00–10:00 AM" },
-      { location: "Bangsal Harbor / Gili Islands", time: "Around 11:30 AM (following your boat arrival)" },
-    ],
-    recommendation: "If a morning transfer is available and included in your confirmed booking, we recommend choosing it where possible. This allows time to relax, explore Senaru Village and rest before the trek.",
-    transferTimes: [
-      { location: "Lombok International Airport (LOP) / Lembar Harbor", time: "Approximately 3.5 hours" },
-      { location: "Mataram / Senggigi", time: "Approximately 2 hours" },
-      { location: "Bangsal Harbor", time: "Approximately 1 hour 25 minutes" },
-      { location: "Kuta Lombok / Tetebatu", time: "Approximately 4 hours" },
-      { location: "Labuan Lombok (Kayangan Harbor)", time: "Approximately 2 hours" },
-    ],
-    accommodation: "Pre-trek accommodation in Senaru is not included in the trekking package price. Guests are responsible for arranging their own stay unless separate arrangements have been made. If included in your confirmed package, the evening preparation may include a trekking guide briefing, equipment inspection and overview of the adventure; coordinate the details with the team.",
-    details: [
-    ],
-    summary: [],
-  },
-  {
-    day: "Day 1",
-    title: "Day 1: Senaru Village to Senaru Crater Rim",
-    paragraphs: [
-      'Your adventure with <strong>Asgard Rinjani Trekking</strong> begins in Senaru, where you will meet your trekking guide and team before heading to the entrance of Mount Rinjani National Park at Jebak Gawah. After completing the registration process and a short trekking briefing, you will begin your journey through one of the most beautiful tropical rainforests in Lombok.',
-      "The first part of the trek follows a shaded forest trail beneath towering tropical trees. The peaceful surroundings, accompanied by birdsong, flowing streams, and the sounds of forest wildlife, create a wonderful introduction to your Mount Rinjani adventure. As you gradually gain elevation, the trail becomes steeper, with regular rest stops arranged by your guide to help you maintain a comfortable pace.",
-      "Around midday, you will take a break in a suitable forest clearing to enjoy a freshly prepared lunch from the Asgard Rinjani Trekking team. After lunch, continue your ascent through the upper rainforest, where the vegetation gradually changes and occasional openings reveal beautiful views of the surrounding mountains.",
-      'By mid-afternoon, you will reach <strong>Senaru Crater Rim (2,641 m)</strong>, one of the most spectacular viewpoints on Mount Rinjani. From the campsite, enjoy magnificent panoramic views of <strong>Segara Anak Lake</strong>, the active <strong>Barujari Volcano</strong>, the dramatic crater walls, and, on clear days, the distant coastline of Lombok.',
-      "Upon arrival, your trekking team will prepare the campsite and arrange your camping facilities. Relax with a warm drink while enjoying the breathtaking sunset over the volcanic landscape. In the evening, enjoy a freshly prepared dinner served by the team before settling into your tent for a comfortable overnight stay.",
-      'Rest well, as an early morning ascent to <strong>Puncak Sangkareang (3,126 m)</strong> awaits you on the following day.',
-    ],
-    timeline: [
-      { time: "07:30 AM", text: "Meet your Asgard Rinjani Trekking guide and team in Senaru before proceeding to the Mount Rinjani National Park entrance (Jebak Gawah)." },
-      { time: "08:30 AM", text: "Begin trekking through the tropical rainforest of Mount Rinjani National Park." },
-      { time: "10:15 AM", text: "Short rest at Pos 1 to relax, hydrate, and enjoy light refreshments." },
-      { time: "12:00 PM", text: "Lunch break in the rainforest with a freshly prepared meal from the trekking team." },
-      { time: "01:00 PM", text: "Continue climbing through the upper rainforest, with several scenic rest stops along the trail." },
-      { time: "03:30 PM", text: "Arrive at <strong>Senaru Crater Rim (2,641 m)</strong>. Enjoy spectacular views while the team prepares your campsite." },
-      { time: "05:30 PM", text: "Enjoy a freshly prepared dinner, followed by sunset viewing and an overnight camping experience at Senaru Crater Rim. Get some rest before tomorrow's early morning ascent to <strong>Second Summit (Puncak Sangkareang, 3,126 m)</strong>." },
-    ],
-  },
-  {
-    day: "Day 2",
-    title: "Day 2: Second Summit (3,126 m) – Return to Senaru Village",
-    paragraphs: [
-      'Your second day begins before sunrise with a wake-up call from your trekking team. After enjoying a warm drink and a light breakfast, prepare for the final ascent to <strong>Puncak Sangkareang (3,126 m)</strong>, also known as Mount Rinjani\'s Second Summit.',
-      "Leaving the campsite with only the essential items for the morning hike, you will follow a volcanic ridge where the surrounding landscape gradually opens up to reveal the magnificent Rinjani caldera.",
-      'After reaching the summit, take time to celebrate your achievement and enjoy one of the finest panoramic views in Lombok. From this remarkable viewpoint, you can admire <strong>Mount Rinjani (3,726 m)</strong>, the turquoise waters of <strong>Segara Anak Lake</strong>, <strong>Barujari Volcano</strong>, the Gili Islands, and, on clear mornings, even Mount Agung in Bali on the horizon.',
-      "After enjoying the sunrise and taking photographs, begin your descent back to Senaru Crater Rim campsite. Upon arrival, enjoy a freshly prepared breakfast before the team organizes the camping equipment for the return journey.",
-      "The adventure then continues downhill through the peaceful tropical rainforest of Mount Rinjani National Park. The cooler forest atmosphere and towering trees provide a refreshing contrast to the rugged volcanic landscape above. Along the way, your guide will share insights about the surrounding environment, native plants, and forest wildlife.",
-      "After reaching the National Park entrance at Jebak Gawah, enjoy a final meal prepared by the Asgard Rinjani Trekking team before concluding your two-day trekking adventure in Senaru.",
-      "Thank you for choosing <strong>Asgard Rinjani Trekking</strong> to accompany you on your Mount Rinjani adventure. We hope this journey has created unforgettable memories of Lombok's spectacular mountain landscapes.",
-    ],
-    timeline: [
-      { time: "03:30 AM", text: "Wake-up call with hot tea or coffee and a light breakfast." },
-      { time: "04:15 AM", text: "Begin the ascent to <strong>Puncak Sangkareang (3,126 m)</strong>." },
-      { time: "06:00 AM", text: "Reach the Second Summit for sunrise and panoramic views across Mount Rinjani National Park." },
-      { time: "07:00 AM", text: "Begin descending back to Senaru Crater Rim campsite." },
-      { time: "08:00 AM", text: "Enjoy a freshly prepared breakfast while the team organizes the camping equipment." },
-      { time: "09:00 AM", text: "Begin the descent through the tropical rainforest toward Senaru." },
-      { time: "11:30 AM", text: "Short rest stop to relax, rehydrate, and enjoy light refreshments." },
-      { time: "12:45 PM", text: "Arrive at the National Park entrance (Jebak Gawah) and enjoy a final freshly prepared meal from the Asgard Rinjani Trekking team." },
-      { time: "01:45 PM", text: "Complete your trekking program in Senaru." },
-      { time: "02:00 PM onwards", text: "End of your Second Summit Trekking adventure with Asgard Rinjani Trekking. Thank you for trekking with us!" },
-    ],
-  },
-];
-
-const gallery = [
-  { src: "/asgard-rinjani-trekking/images/ss12.jpg", alt: "Mount Rinjani volcanic landscape on the Second Summit route" },
-  { src: "/asgard-rinjani-trekking/images/ss09.jpg", alt: "Mountain trail across Rinjani's high volcanic terrain" },
-  { src: "/asgard-rinjani-trekking/images/ss06.jpg", alt: "Scenic highland view along the Rinjani Second Summit route" },
-];
-
-const details = [
-  { label: "Duration", value: "2 Days · 1 Night" },
-  { label: "Starting point", value: "To be confirmed for your route" },
-  { label: "Finishing point", value: "To be confirmed for your route" },
-  { label: "Difficulty", value: "To be confirmed with your guide" },
-  { label: "Maximum elevation", value: "Confirm with the team for your dates" },
-  { label: "Camping location", value: "Confirm with the team for your dates" },
-];
-
-const inclusionGroups = [
-  {
-    title: "Trekking Services",
-    items: [
-      "Professional trekking guide and porter support for shared camping equipment, food, and cooking supplies throughout the trek.",
-      "Mount Rinjani National Park permits and entrance tickets, as confirmed for your departure.",
-      "Round-trip trekking transfers: Transfer from the Senaru meeting point to Senaru Trekking Gate on Day 1, and return transfer from the Senaru trekking exit at Jebak Gawah to the Senaru meeting point on Day 2.",
-    ],
-  },
-  {
-    title: "Meals and Drinks",
-    items: [
-      "Meals shown in the itinerary: Day 1 lunch and dinner; Day 2 breakfast and lunch.",
-      "Drinking water, fresh fruit, tea, and coffee during the trek, subject to the final written package confirmation.",
-    ],
-  },
-  {
-    title: "Camping Equipment",
-    items: [
-      "Mountain camping equipment for one overnight camp, including tents, sleeping bags, mattresses, and pillows.",
-      "Shared cooking and dining equipment and a portable toilet tent at camp, subject to the final written package confirmation.",
-    ],
-  },
-  {
-    title: "Complimentary Trekking Equipment",
-    items: [
-      "Warm jackets, trekking poles, headlamps, and gloves may be available to borrow at no extra charge, subject to availability. Request items in advance and confirm availability with Asgard Rinjani Trekking.",
-    ],
-  },
-];
-
-const exclusionGroups = [
-  {
-    title: "Personal Expenses",
-    items: [
-      "Personal purchases and expenses not listed in the confirmed package inclusions or trek itinerary.",
-    ],
-  },
-  {
-    title: "Personal Trekking Equipment",
-    items: [
-      "Personal clothing, footwear, and trekking equipment. Complimentary equipment loans, if available, are limited to the items and availability confirmed by the team.",
-    ],
-  },
-  {
-    title: "Accommodation",
-    items: [
-      "Accommodation before and after the trekking program is not included in the package price. Guests are responsible for arranging their own hotel or guesthouse in Lombok. If you need accommodation recommendations, please contact our team in advance.",
-    ],
-  },
-  {
-    title: "Tips and Gratuities",
-    items: [
-      "Tips or gratuities for guides, porters, drivers, or other service providers are not included and are at the guest’s discretion.",
-    ],
-  },
-  {
-    title: "Other Exclusions",
-    items: [
-      "Flights to and from Lombok, travel insurance, personal luggage porter service, and any service or cost not expressly listed in the confirmed package inclusions.",
-    ],
-  },
-];
-
-const faqs = [
-  { question: "What is the Second Summit Trek?", answer: "It is a two-day, one-night Mount Rinjani trekking package. The exact route and whether a summit visit is part of the itinerary must be confirmed with the operator." },
-  { question: "How challenging is the Second Summit route?", answer: "Mountain routes can involve steep, uneven terrain and sustained walking. Ask the trekking team for current difficulty guidance and prepare according to their advice." },
-  { question: "Where does the trek start and finish?", answer: "The starting point and finish depend on the confirmed route and operations. Please verify both with Asgard Rinjani Trekking before booking." },
-  { question: "Do I need previous trekking experience?", answer: "Previous trekking experience can be helpful. Discuss your experience and fitness with the team and prepare physically for the confirmed route." },
-  { question: "What should I bring?", answer: "Bring suitable trekking clothing, comfortable hiking footwear, personal essentials, and the equipment listed in the confirmed packing list." },
-  { question: "Are meals and camping equipment included?", answer: "Please refer to the confirmed package inclusions or contact Asgard Rinjani Trekking for the latest details before booking." },
-  { question: "Can the itinerary change because of weather?", answer: "The plan may be adjusted in response to weather, mountain safety, and applicable national park regulations. Confirm current operating guidance with the team." },
-];
+const [trek, booking, contact] = await Promise.all([
+  loadPackagePage("2d1n-second-summit", "second-summit", import.meta.env.BASE_URL),
+  loadBooking(),
+  loadContact(),
+]);
+const {
+  overview, details, highlights, highlightsPresentation, facilitiesPresentation, inclusionNote,
+  inclusionGroups, exclusionGroups, itineraryPresentation, itinerary,
+  additionalInformationPresentation, additionalInformation, faqPresentation, faq, routeShowcase, routeMap,
+} = trek;
 ---
 
-<Layout title="Rinjani Second Summit Trek | 2 Days, 1 Night | Asgard" description="Plan a two-day, one-night trek to Mount Rinjani’s Second Summit. Review the route outline, package inclusions and booking details with Asgard Rinjani Trekking." ogImage="/asgard-rinjani-trekking/images/optimized/package-ss03.webp" ogImageAlt="Mount Rinjani summit ridge above the clouds on the Second Summit route">
-  <PackageDetailFrame title={title} heading={"Second Summit"} route={"Second Summit route · exact trail and stops to be confirmed"} subtitle={"Two days. One night. A two-day, one-night journey into Mount Rinjani."} note={"Route details and operating conditions are confirmed with our team before booking."} heroImage={"/asgard-rinjani-trekking/images/optimized/package-ss03.webp"} heroAlt={"Mount Rinjani summit ridge above the clouds"} bookingHref={bookingHref} details={details} gallery={gallery} galleryTitle={"The mountain, unfolding."} galleryDescription={"A glimpse of the Rinjani landscapes found across the route."}>
+<Layout {...trek.seo} {booking} {contact} breadcrumbLabel={trek.breadcrumbLabel}>
+  <PackageDetailFrame
+    packageId={trek.bookingId}
+    {booking}
+    businessName={contact.businessName}
+    title={trek.title}
+    heading={trek.heading}
+    route={trek.route}
+    subtitle={trek.subtitle}
+    note={trek.note}
+    heroImage={trek.heroImage}
+    heroAlt={trek.heroAlt}
+    details={details}
+    gallery={trek.gallery}
+    galleryTitle={trek.galleryTitle}
+    galleryDescription={trek.galleryDescription}
+  >
 
     <section class="section overview" id="overview" aria-labelledby="overview-title">
       <div class="container">
         <div class="section-intro">
-          <p class="eyebrow">The journey</p>
-          <h2 class="section-heading" id="overview-title">A journey to <em>the high ridges.</em></h2>
-          <p class="section-copy">Spend two days and one night exploring the Second Summit route on Mount Rinjani. The selected route, daily plan, and logistics will be confirmed with our team for your dates.</p>
+          <p class="eyebrow">{overview.eyebrow}</p>
+          <h2 class="section-heading" id="overview-title"><CmsRichText nodes={headingText(overview.heading)} /></h2>
+          <CmsRichText nodes={overview.content} paragraphClass="section-copy" />
         </div>
         <dl class="trip-facts">
           {details.map((item) => <div class="fact"><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
         <div class="highlights">
-          <div><p class="eyebrow">At a glance</p><h3>Made for the <em>mountain in view.</em></h3></div>
+          <div><p class="eyebrow">{highlightsPresentation.eyebrow}</p><h3><CmsRichText nodes={headingText(highlightsPresentation.heading)} /></h3></div>
           <ul>{highlights.map((item) => <li><span aria-hidden="true">✓</span>{item}</li>)}</ul>
         </div>
       </div>
@@ -198,10 +54,10 @@ const faqs = [
 
     <section class="section facilities" aria-labelledby="facilities-title">
       <div class="container">
-        <div class="section-intro"><p class="eyebrow">Plan with clarity</p><h2 class="section-heading" id="facilities-title"><em>Inclusions.</em></h2><p class="section-copy">Review the services and equipment associated with the trek. Confirm the final written inclusions for your dates and selected booking option before departure.</p></div>
-        <p class="inclusion-note">Transfers between the Senaru meeting point and the Senaru trekking trail points are part of the trekking package. Transportation between other Lombok locations and Senaru is included only when the Trek + Transportation booking option is selected and confirmed. Day 0 accommodation is arranged separately unless an additional service is confirmed in writing.</p>
+        <div class="section-intro"><p class="eyebrow">{facilitiesPresentation.inclusionsEyebrow}</p><h2 class="section-heading" id="facilities-title"><CmsRichText nodes={headingText(facilitiesPresentation.inclusionsHeading)} /></h2><p class="section-copy">{facilitiesPresentation.inclusionsIntroduction}</p></div>
+        <CmsRichText nodes={inclusionNote} paragraphClass="inclusion-note" />
         <div class="facility-grid">{inclusionGroups.map((group) => <article><span class="facility-mark" aria-hidden="true">✓</span><h3>{group.title}</h3><ul>{group.items.map((item) => <li>{item}</li>)}</ul></article>)}</div>
-        <div class="section-intro inclusion-subheading"><p class="eyebrow">Plan with clarity</p><h2 class="section-heading"><em>Exclusions.</em></h2><p class="section-copy">The following items are not included unless they are specifically confirmed in writing with your booking.</p></div>
+        <div class="section-intro inclusion-subheading"><p class="eyebrow">{facilitiesPresentation.exclusionsEyebrow}</p><h2 class="section-heading"><CmsRichText nodes={headingText(facilitiesPresentation.exclusionsHeading)} /></h2><p class="section-copy">{facilitiesPresentation.exclusionsIntroduction}</p></div>
         <div class="facility-grid">{exclusionGroups.map((group) => <article><span class="facility-mark" aria-hidden="true">–</span><h3>{group.title}</h3><ul>{group.items.map((item) => <li>{item}</li>)}</ul></article>)}</div>
       </div>
     </section>
@@ -209,9 +65,9 @@ const faqs = [
 <section class="section itinerary" id="itinerary" aria-labelledby="itinerary-title">
       <div class="container">
         <div class="section-intro centered">
-          <p class="eyebrow">Two days on the mountain</p>
-          <h2 class="section-heading" id="itinerary-title">The outline of <em>a summit journey.</em></h2>
-          <p class="section-copy">This is a planning outline. Exact timing, trail, camp, and activities depend on the confirmed operator itinerary and conditions.</p>
+          <p class="eyebrow">{itineraryPresentation.eyebrow}</p>
+          <h2 class="section-heading" id="itinerary-title"><CmsRichText nodes={headingText(itineraryPresentation.heading)} /></h2>
+          <p class="section-copy">{itineraryPresentation.introduction}</p>
         </div>
         <ol class="day-list">
           {itinerary.map((item) => (
@@ -221,7 +77,7 @@ const faqs = [
                 <h3>{item.title}</h3>
                 {item.day === "Day 0" ? (
                   <>
-                    <p class="arrival-intro">{item.intro}</p>
+                    <CmsRichText nodes={item.introduction} paragraphClass="arrival-intro" />
                     <div class="arrival-panels">
                       <section class="arrival-panel" aria-labelledby="pickup-schedule-title">
                         <h4 id="pickup-schedule-title"><span class="arrival-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3 16.5h18M5 16.5V12l2-5h10l2 5v4.5M7 16.5v2m10-2v2M7 12h10M8.5 9h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="16.5" r="1" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1" fill="currentColor"/></svg></span>Pick-Up Schedule</h4>
@@ -232,18 +88,18 @@ const faqs = [
                         <ul class="arrival-list">{item.transferTimes.map((entry) => <li><strong>{entry.location}</strong><span>{entry.time}</span></li>)}</ul>
                       </section>
                     </div>
-                    <aside class="arrival-recommendation"><span class="recommendation-label">Our Recommendation</span><p>{item.recommendation}</p></aside>
+                    <aside class="arrival-recommendation"><span class="recommendation-label">Our Recommendation</span><CmsRichText nodes={item.recommendation} /></aside>
                     <section class="arrival-accommodation" aria-labelledby="overnight-accommodation-title">
                       <h4 id="overnight-accommodation-title"><span class="arrival-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3.5 19V8.5L12 4l8.5 4.5V19M2.5 19h19M7 19v-6h10v6M9 10h.01M15 10h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pre-Trek Accommodation &amp; Briefing</h4>
-                      <p>{item.accommodation}</p>
+                      <CmsRichText nodes={item.accommodation} />
                     </section>
                   </>
                 ) : (
                   <>
-                    {item.paragraphs.map((paragraph) => <p class="day-description" set:html={paragraph}></p>)}
-                    <h4 class="itinerary-heading">Approximate Timeline</h4>
+                    {item.paragraphs.map((paragraph) => <CmsRichText nodes={paragraph} paragraphClass="day-description" scopeDepth={1} />)}
+                    <h4 class="itinerary-heading">{itineraryPresentation.timelineHeading}</h4>
                     <div class="itinerary-timeline">
-                      {item.timeline.map((entry) => <p class="itinerary-entry"><strong>{entry.time}</strong><span set:html={`– ${entry.text}`}></span></p>)}
+                      {item.timeline.map((entry) => <p class="itinerary-entry"><strong>{entry.time}</strong><span>– <CmsRichText nodes={entry.description} scopeDepth={0} /></span></p>)}
                     </div>
                   </>
                 )}
@@ -261,23 +117,22 @@ const faqs = [
 
         <section class="section trekking-info" id="trekking-info" aria-labelledby="trekking-info-title">
       <div class="container">
-        <div class="section-intro"><p class="eyebrow">Plan with confidence</p><h2 class="section-heading" id="trekking-info-title">Important Information <em>Before Your Trek.</em></h2><p class="section-copy">Routes, schedules, and operating plans can change with mountain conditions and park guidance. Confirm the final meeting point, route, camping plan, packing list, and package arrangements with our team before departure.</p></div>
+        <div class="section-intro"><p class="eyebrow">{additionalInformationPresentation.eyebrow}</p><h2 class="section-heading" id="trekking-info-title"><CmsRichText nodes={headingText(additionalInformationPresentation.heading)} /></h2><p class="section-copy">{additionalInformationPresentation.introduction}</p></div>
         <div class="info-grid">
-          <article><span class="info-label">What to Bring</span><p>Bring suitable trekking clothing, comfortable hiking footwear, personal essentials, and all items listed in the confirmed packing list. Ask the team for the route-specific list before departure.</p></article>
-          <article><span class="info-label">Free Trekking Equipment</span><p>At Asgard Rinjani Trekking, we want every guest to feel comfortable and well-prepared throughout their Mount Rinjani adventure.</p><p>To help make your trekking experience more convenient, we provide complimentary equipment loans for the following items, subject to availability:</p><ul class="equipment-loan-list"><li>Warm trekking jackets.</li><li>Trekking poles.</li><li>Headlamps.</li><li>Gloves.</li><li>All other equipment listed in the Inclusions section.</li></ul><p>Guests who require any of these items are encouraged to inform our team in advance so we can check availability and prepare the equipment before departure.</p><p>Please note that these items are provided as complimentary loans and must be returned to our team after the trekking program.</p><p>We recommend bringing your own personal trekking shoes, comfortable hiking clothes, and other essential personal equipment.</p></article>
-          <article><span class="info-label">Additional Information</span><p>This two-day, one-night trekking adventure begins in Senaru and takes you through the beautiful tropical rainforest of Mount Rinjani National Park before reaching <strong>Senaru Crater Rim (2,641 m)</strong>, where you will spend the night at a scenic campsite overlooking Segara Anak Lake and the surrounding volcanic landscape.</p><p>The trekking route includes a gradual climb through the forest, followed by steeper sections as you gain elevation. Your guide will arrange regular rest stops to help maintain a comfortable trekking pace.</p><p>The highlight of the second day is the early morning ascent to <strong>Puncak Sangkareang (3,126 m)</strong>, also known as Mount Rinjani's Second Summit. From the summit, enjoy spectacular views of Mount Rinjani, Segara Anak Lake, Barujari Volcano, the Gili Islands, and, on clear mornings, Mount Agung in Bali.</p><p>After returning to the campsite for breakfast, you will descend through the tropical rainforest toward the Senaru National Park entrance (Jebak Gawah), where your two-day trekking adventure comes to an end.</p><p>Please note that all schedules provided in the itinerary are approximate. Summit views and distant landscapes depend on morning visibility and weather conditions.</p></article>
-          <article><span class="info-label">Why Choose Asgard Rinjani Trekking?</span><p>Plan your Mount Rinjani journey with a local Lombok trekking team. Contact us for route-specific preparation guidance and to confirm the arrangements for your dates.</p></article>
+          {additionalInformation.map(({ heading, content }) => (
+            <article><span class="info-label">{heading}</span><CmsRichText nodes={content} listClass="equipment-loan-list" /></article>
+          ))}
         </div>
       </div>
     </section><section class="section faq" aria-labelledby="faq-title">
       <div class="container faq-container">
         <header class="faq-heading">
-          <p class="eyebrow">Frequently Asked Questions</p>
-          <h2 class="section-heading" id="faq-title">Everything You Need to <em>Know.</em></h2>
-          <p class="section-copy">A few helpful details as you prepare for the Second Summit Trek.</p>
+          <p class="eyebrow">{faqPresentation.eyebrow}</p>
+          <h2 class="section-heading" id="faq-title"><CmsRichText nodes={headingText(faqPresentation.heading)} /></h2>
+          <p class="section-copy">{faqPresentation.introduction}</p>
         </header>
         <div class="faq-list">
-          {faqs.map((faq, index) => (
+          {faq.map((faq, index) => (
             <article class="faq-item">
               <h3>
                 <button class="faq-trigger" type="button" id={`faq-trigger-${index}`} aria-expanded="false" aria-controls={`faq-panel-${index}`}>
@@ -285,7 +140,7 @@ const faqs = [
                 </button>
               </h3>
               <div class="faq-panel" id={`faq-panel-${index}`} role="region" aria-labelledby={`faq-trigger-${index}`} aria-hidden="true" inert>
-                <div class="faq-panel-inner"><p>{faq.answer}</p></div>
+                <div class="faq-panel-inner"><CmsRichText nodes={faq.answer} /></div>
               </div>
             </article>
           ))}
@@ -295,14 +150,14 @@ const faqs = [
     <section class="route-showcase" aria-labelledby="route-showcase-title">
       <div class="container route-showcase-container">
         <header class="route-showcase-heading">
-          <p class="eyebrow">EXPLORE MOUNT RINJANI</p>
-          <h2 class="section-heading" id="route-showcase-title">Explore Your Rinjani Route</h2>
-          <p class="section-copy">Trace the Second Summit route across Rinjani’s highland terrain, with the trail and viewpoints revealed along the way.</p>
+          <p class="eyebrow">{routeShowcase.eyebrow}</p>
+          <h2 class="section-heading" id="route-showcase-title">{routeShowcase.heading}</h2>
+          <p class="section-copy">{routeShowcase.description}</p>
         </header>
         <figure class="route-showcase-map">
-          <img src="/asgard-rinjani-trekking/images/rinjani%20map/Rinjani%20Second%20Summit%20Route%20Map.png" alt="Rinjani Second Summit trekking route map" loading="lazy" decoding="async" />
+          <img src={routeMap.src} alt={routeMap.alt} loading="lazy" decoding="async" />
         </figure>
-        <p class="route-showcase-caption">RINJANI SECOND SUMMIT ROUTE</p>
+        <p class="route-showcase-caption">{routeMap.caption}</p>
       </div>
     </section>
   </PackageDetailFrame>

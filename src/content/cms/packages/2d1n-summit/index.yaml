@@ -1,0 +1,297 @@
+slug: Mount Rinjani Summit Trekking - 2 Days 1 Night
+title: Mount Rinjani Summit Trekking - 2 Days 1 Night
+heroHeading: Mount Rinjani Summit
+heroRoute: Sembalun route · summit attempt subject to conditions and final confirmation
+breadcrumbLabel: Mount Rinjani Summit
+bookingId: summit
+subtitle: Two days. One night. A journey toward Mount Rinjani's summit.
+note: Route details and operating conditions are confirmed with our team before booking.
+heroMedia:
+  image:
+    discriminant: existing
+    value: images/optimized/package-summit12.webp
+  alt: Mount Rinjani summit ridge above the clouds
+listingCard:
+  title: Summit Trekking
+  description: >-
+    Challenge yourself to experience the breathtaking summit of Mount Rinjani, standing 3,726 metres
+    above the island of Lombok.
+  route: Sembalun to Summit
+  duration: 2 Days 1 Night
+  difficulty: Challenging
+  image:
+    discriminant: existing
+    value: images/optimized/package-summit12.webp
+  imageAlt: Summit Trekking trekking landscape on Sembalun to Summit
+bookingPresentation:
+  title: Mount Rinjani Summit Trekking 2 Days 1 Night
+  route: Sembalun to Summit
+  duration: 2 Days 1 Night
+  image:
+    discriminant: existing
+    value: images/optimized/package-summit12.webp
+footerCard:
+  featured: true
+  order: 1
+  title: Mount Rinjani Summit Trekking 2 Days 1 Night
+  description: Experience the Mount Rinjani summit adventure with an overnight trekking experience.
+  image:
+    discriminant: existing
+    value: images/optimized/package-summit12.webp
+galleryHeading: The mountain, unfolding.
+galleryDescription: A glimpse of the Rinjani landscapes found across the route.
+gallery:
+  - image:
+      discriminant: existing
+      value: images/summit08.jpg
+    alt: Mount Rinjani summit route across high volcanic terrain
+  - image:
+      discriminant: existing
+      value: images/summit10.jpg
+    alt: High mountain landscape along the Mount Rinjani summit trek
+  - image:
+      discriminant: existing
+      value: images/summit01.jpg
+    alt: Scenic view of Mount Rinjani on the summit route
+details:
+  - label: Duration
+    value: 2 Days · 1 Night
+  - label: Starting point
+    value: Sembalun route (details to be confirmed)
+  - label: Finishing point
+    value: To be confirmed for your route
+  - label: Difficulty
+    value: To be confirmed with your guide
+  - label: Maximum elevation
+    value: Confirm with the team for your dates
+  - label: Camping location
+    value: Confirm with the team for your dates
+highlights:
+  - A two-day, one-night journey focused on Mount Rinjani's summit route
+  - A high mountain ascent and overnight camp; route and campsite to be confirmed
+  - Panoramic views when weather and visibility allow
+highlightsPresentation:
+  eyebrow: At a glance
+  heading: Made for the <em>mountain in view.</em>
+itineraryPresentation:
+  eyebrow: Two days on the mountain
+  heading: The outline of <em>a summit journey.</em>
+  introduction: >-
+    This is a planning outline. Exact timing, trail, camp, and activities depend on the confirmed
+    operator itinerary and conditions.
+  timelineHeading: Approximate Timeline
+facilitiesPresentation:
+  inclusionsEyebrow: Plan with clarity
+  inclusionsHeading: <em>Inclusions.</em>
+  inclusionsIntroduction: >-
+    Review the services and equipment associated with the trek. Confirm the final written inclusions for
+    your dates and selected booking option before departure.
+  exclusionsEyebrow: Plan with clarity
+  exclusionsHeading: <em>Exclusions.</em>
+  exclusionsIntroduction: >-
+    The following items are not included unless they are specifically confirmed in writing with your
+    booking.
+additionalInformationPresentation:
+  eyebrow: Plan with confidence
+  heading: Important Information <em>Before Your Trek.</em>
+  introduction: >-
+    Routes, schedules, and operating plans can change with mountain conditions and park guidance. Confirm
+    the final meeting point, route, camping plan, packing list, and package arrangements with our team
+    before departure.
+faqPresentation:
+  eyebrow: Frequently Asked Questions
+  heading: Everything You Need to <em>Know.</em>
+  introduction: A few helpful details as you prepare for the Mount Rinjani Summit Trek.
+routeShowcase:
+  eyebrow: EXPLORE MOUNT RINJANI
+  heading: Explore Your Rinjani Route
+  description: >-
+    Follow the trail toward Rinjani’s summit, crossing the mountain’s open slopes and highland terrain on
+    this two-day trek.
+overview:
+  eyebrow: The journey
+  heading: A journey toward <em>the summit.</em>
+itinerary:
+  - day: Day 0
+    title: Arrival in Senaru & Pre-Trek Preparation
+    arrival:
+      pickupSchedule:
+        - location: Kuta Lombok
+          time: 09:00 AM or 04:00–05:00 PM
+        - location: Senggigi / Mataram
+          time: 10:00–11:00 AM or 04:00 PM
+        - location: Tetebatu / Pringgasela
+          time: 09:00–10:00 AM
+        - location: Bangsal Harbor / Gili Islands
+          time: Around 11:30 AM (following your boat arrival)
+      transferTimes:
+        - location: Lombok International Airport (LOP) / Lembar Harbor
+          time: Approximately 3.5 hours
+        - location: Mataram / Senggigi
+          time: Approximately 2 hours
+        - location: Bangsal Harbor
+          time: Approximately 1 hour 25 minutes
+        - location: Kuta Lombok / Tetebatu
+          time: Approximately 4 hours
+        - location: Labuan Lombok (Kayangan Harbor)
+          time: Approximately 2 hours
+  - day: Day 1
+    title: 'Day 1: Senaru to Sembalun Village – Sembalun Crater Rim'
+    paragraphs:
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+    timeline:
+      - time: 7:00 AM
+      - time: 45–60 minutes
+      - time: After a short briefing
+      - time: Pos 1
+      - time: Pos 2
+      - time: Pos 3
+      - time: After lunch
+      - time: Upon reaching the crater rim
+      - time: In the evening
+    summaryFacts:
+      - label: 'Trekking distance:'
+        value: Approximately 9 km
+      - label: 'Trekking time:'
+        value: Approximately 6–7 hours
+      - label: 'Highest point:'
+        value: 2,639 m
+      - label: 'Meals:'
+        value: Breakfast, lunch & dinner
+      - label: 'Overnight:'
+        value: Sembalun Crater Rim
+    routeStops:
+      - name: Sembalun Village
+        detail: Starting point of the trek.
+      - name: Pos 1
+        detail: Short rest and refreshment break.
+      - name: Pos 2
+        detail: Continue trekking through the open savanna.
+      - name: Pos 3
+        detail: Lunch break and a longer rest.
+  - day: Day 2
+    title: 'Day 2: Mount Rinjani Summit Sunrise – Descent to Sembalun Village'
+    paragraphs:
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+    timeline:
+      - time: 2:00 AM
+      - time: 3–4 hours
+      - time: Sunrise
+      - time: After spending time at the summit
+      - time: Upon returning to the campsite
+      - time: Along the Sembalun trail
+      - time: After reaching Sembalun Village
+    summaryFacts:
+      - label: 'Summit altitude:'
+        value: 3,726 m
+      - label: 'Summit climb:'
+        value: Approximately 3–4 hours
+      - label: 'Descent:'
+        value: Approximately 5–6 hours
+      - label: 'Meals:'
+        value: Breakfast & lunch
+      - label: 'End point:'
+        value: Sembalun Village, followed by return transfer to Senaru
+itineraryTimingNote:
+  heading: Important Note
+  paragraphs:
+    - null
+    - null
+    - null
+inclusionGroups:
+  - title: Trekking Services
+    items:
+      - >-
+        Professional trekking guide and porter support for shared camping equipment, food, and cooking
+        supplies throughout the trek.
+      - Mount Rinjani National Park permits and entrance tickets, as confirmed for your departure.
+      - >-
+        Round-trip trekking transfers: Transfer from the Senaru meeting point to Sembalun Village on Day
+        1, and return transfer from Sembalun Village to the Senaru meeting point on Day 2.
+  - title: Meals and Drinks
+    items:
+      - 'Meals shown in the itinerary: Day 1 lunch and dinner; Day 2 breakfast and lunch.'
+      - >-
+        Drinking water, fresh fruit, tea, and coffee during the trek, subject to the final written
+        package confirmation.
+  - title: Camping Equipment
+    items:
+      - >-
+        Mountain camping equipment for one overnight camp, including tents, sleeping bags, mattresses,
+        and pillows.
+      - >-
+        Shared cooking and dining equipment and a portable toilet tent at camp, subject to the final
+        written package confirmation.
+  - title: Complimentary Trekking Equipment
+    items:
+      - >-
+        Warm jackets, trekking poles, headlamps, and gloves may be available to borrow at no extra
+        charge, subject to availability. Request items in advance and confirm availability with Asgard
+        Rinjani Trekking.
+exclusionGroups:
+  - title: Personal Expenses
+    items:
+      - Personal purchases and expenses not listed in the confirmed package inclusions or trek itinerary.
+  - title: Personal Trekking Equipment
+    items:
+      - >-
+        Personal clothing, footwear, and trekking equipment. Complimentary equipment loans, if available,
+        are limited to the items and availability confirmed by the team.
+  - title: Accommodation
+    items:
+      - >-
+        Accommodation before and after the trekking program is not included in the package price. Guests
+        are responsible for arranging their own hotel or guesthouse in Lombok. If you need accommodation
+        recommendations, please contact our team in advance.
+  - title: Tips and Gratuities
+    items:
+      - >-
+        Tips or gratuities for guides, porters, drivers, or other service providers are not included and
+        are at the guest’s discretion.
+  - title: Other Exclusions
+    items:
+      - >-
+        Flights to and from Lombok, travel insurance, personal luggage porter service, and any service or
+        cost not expressly listed in the confirmed package inclusions.
+additionalInformation:
+  - heading: What to Bring
+  - heading: Free Trekking Equipment
+  - heading: Additional Information
+  - heading: Why Choose Asgard Rinjani Trekking?
+faq:
+  - question: How difficult is the Mount Rinjani Summit Trek?
+  - question: Which route and starting point are used?
+  - question: Is a summit attempt guaranteed?
+  - question: Do I need previous trekking experience?
+  - question: What personal equipment should I bring?
+  - question: What is included in the package?
+  - question: How do I confirm a booking and the operating details?
+routeMap:
+  image:
+    discriminant: existing
+    value: images/rinjani map/Rinjani Summit Trekking Route Map.png
+  alt: Rinjani Summit Trekking route map
+  caption: RINJANI SUMMIT TREK ROUTE
+seo:
+  seoTitle: Mount Rinjani Summit Trek | 2 Days, 1 Night | Asgard
+  seoDescription: >-
+    Attempt Mount Rinjani’s 3,726 m summit on a two-day, one-night trek from Sembalun. Review the
+    itinerary and package details before planning your departure.
+  socialImage:
+    discriminant: existing
+    value: images/optimized/package-summit12.webp
+  socialImageAlt: Mount Rinjani summit ridge above the clouds on the summit trek

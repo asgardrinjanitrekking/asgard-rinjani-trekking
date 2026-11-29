@@ -1,0 +1,287 @@
+slug: Mount Rinjani Sembalun to Senaru Trekking - 3 Days 2 Nights
+title: Mount Rinjani Sembalun to Senaru Trekking - 3 Days 2 Nights
+heroHeading: Sembalun to Senaru
+heroRoute: Sembalun to Senaru · stages and stops to be confirmed
+breadcrumbLabel: Sembalun to Senaru
+bookingId: sembalun-senaru
+subtitle: Three days. Two nights. A journey across Rinjani’s changing mountain world.
+note: Route details and operating conditions are confirmed with our team before booking.
+heroMedia:
+  image:
+    discriminant: existing
+    value: images/optimized/package-smbln05.webp
+  alt: Mount Rinjani volcanic landscape on the Sembalun to Senaru route
+listingCard:
+  title: Sembalun – Senaru
+  description: >-
+    Explore Rinjani through two iconic trekking routes, crossing the crater and completing the classic
+    traverse of the mountain.
+  route: Sembalun · Summit · Senaru
+  duration: 3 Days 2 Nights
+  difficulty: Challenging
+  image:
+    discriminant: existing
+    value: images/optimized/package-smbln05.webp
+  imageAlt: Sembalun – Senaru trekking landscape on Sembalun · Summit · Senaru
+bookingPresentation:
+  title: Mount Rinjani Trekking 3 Days 2 Nights – Sembalun to Senaru
+  route: Sembalun · Summit · Senaru
+  duration: 3 Days 2 Nights
+  image:
+    discriminant: existing
+    value: images/optimized/package-smbln05.webp
+galleryHeading: The mountain, unfolding.
+galleryDescription: A glimpse of the Rinjani landscapes found across the route.
+gallery:
+  - image:
+      discriminant: existing
+      value: images/smbln09.jpg
+    alt: Mount Rinjani landscape along the Sembalun to Senaru traverse
+  - image:
+      discriminant: existing
+      value: images/smbln22.jpg
+    alt: Mountain scenery on the Sembalun to Senaru route
+  - image:
+      discriminant: existing
+      value: images/smbln21.jpg
+    alt: Trail landscape across Mount Rinjani on the way to Senaru
+details:
+  - label: Duration
+    value: 3 Days · 2 Nights
+  - label: Starting point
+    value: Sembalun (confirm meeting point)
+  - label: Finishing point
+    value: Senaru (confirm trailhead and transfer)
+  - label: Difficulty
+    value: To be confirmed with your guide
+  - label: Maximum elevation
+    value: Confirm with the team for your dates
+  - label: Camping location
+    value: Confirm with the team for your dates
+highlights:
+  - A three-day, two-night traverse from Sembalun toward Senaru
+  - A changing mountain landscape along the confirmed route
+  - Summit or crater-rim sections only where included in the confirmed itinerary
+highlightsPresentation:
+  eyebrow: At a glance
+  heading: Made for the <em>long way through.</em>
+itineraryPresentation:
+  eyebrow: Three days on the mountain
+  heading: The outline of <em>an expedition.</em>
+  introduction: >-
+    This is a planning outline. Exact timing, stops, camps, and activities depend on the confirmed
+    operator itinerary and conditions.
+  timelineHeading: Estimated Timeline
+facilitiesPresentation:
+  inclusionsEyebrow: Plan with clarity
+  inclusionsHeading: <em>Inclusions.</em>
+  inclusionsIntroduction: >-
+    Review the services and equipment associated with the trek. Confirm the final written inclusions for
+    your dates and selected booking option before departure.
+  exclusionsEyebrow: Plan with clarity
+  exclusionsHeading: <em>Exclusions.</em>
+  exclusionsIntroduction: >-
+    The following items are not included unless they are specifically confirmed in writing with your
+    booking.
+additionalInformationPresentation:
+  eyebrow: Plan with confidence
+  heading: Important Information <em>Before Your Trek.</em>
+  introduction: >-
+    Routes, schedules, and operating plans can change with mountain conditions and park guidance. Confirm
+    the final meeting point, route, camping plan, packing list, and package arrangements with our team
+    before departure.
+faqPresentation:
+  eyebrow: Frequently Asked Questions
+  heading: Everything You Need to <em>Know.</em>
+  introduction: A few helpful details as you prepare for the Sembalun to Senaru Trek.
+routeShowcase:
+  eyebrow: EXPLORE MOUNT RINJANI
+  heading: Explore Your Rinjani Route
+  description: >-
+    Trace a three-day journey from Sembalun toward Senaru through Rinjani’s changing mountain landscapes;
+    confirm the final route and stages with your guide.
+overview:
+  eyebrow: The journey
+  heading: A traverse through <em>Rinjani.</em>
+itinerary:
+  - day: Day 0
+    title: Arrival in Senaru & Pre-Trek Preparation
+    arrival:
+      pickupSchedule:
+        - location: Kuta Lombok
+          time: 09:00 AM or 04:00–05:00 PM
+        - location: Senggigi / Mataram
+          time: 10:00–11:00 AM or 04:00 PM
+        - location: Tetebatu / Pringgasela
+          time: 09:00–10:00 AM
+        - location: Bangsal Harbor / Gili Islands
+          time: Around 11:30 AM (following your boat arrival)
+      transferTimes:
+        - location: Lombok International Airport (LOP) / Lembar Harbor
+          time: Approximately 3.5 hours
+        - location: Mataram / Senggigi
+          time: Approximately 2 hours
+        - location: Bangsal Harbor
+          time: Approximately 1 hour 25 minutes
+        - location: Kuta Lombok / Tetebatu
+          time: Approximately 4 hours
+        - location: Labuan Lombok (Kayangan Harbor)
+          time: Approximately 2 hours
+  - day: Day 1
+    title: 'Day 1: Sembalun Village to Sembalun Crater Rim'
+    paragraphs:
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+    timeline:
+      - time: 07:00 AM
+      - time: 07:45 AM
+      - time: 08:30 AM
+      - time: 12:00 PM
+      - time: 01:00 PM
+      - time: 02:00 PM
+      - time: 05:30 PM
+      - time: 06:30 PM
+  - day: Day 2
+    title: 'Day 2: Mount Rinjani Summit, Segara Anak Lake & Senaru Crater Rim'
+    paragraphs:
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+    timeline:
+      - time: 02:00 AM
+      - time: 02:30 AM
+      - time: 05:30–06:00 AM
+      - time: 06:30 AM
+      - time: 08:00 AM
+      - time: 09:30 AM
+      - time: 12:30 PM
+      - time: 01:30 PM
+      - time: 02:30 PM
+      - time: 05:30 PM
+      - time: Evening
+  - day: Day 3
+    title: 'Day 3: Senaru Crater Rim to Senaru Village'
+    paragraphs:
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+    timeline:
+      - time: 07:30 AM
+      - time: 08:30 AM
+      - time: Midday
+      - time: 01:30–03:30 PM
+itineraryTimingNote:
+  heading: Important Notes
+  items:
+    - >-
+      Trekking schedules are approximate and may vary depending on weather conditions, trail conditions,
+      and the group's trekking pace.
+    - >-
+      Trekking poles are recommended to help reduce strain on the knees during the long descent.
+      Complimentary trekking poles may be available from Asgard Rinjani Trekking, subject to
+      availability.
+    - >-
+      Please allow some flexibility in your onward travel plans, as arrival times in Senaru may vary
+      depending on trekking conditions.
+    - >-
+      Your guide will adjust the trekking schedule when necessary to ensure the group can complete the
+      journey according to prevailing mountain conditions.
+inclusionGroups:
+  - title: Trekking Services
+    items:
+      - Trekking guide and porter support for shared camping equipment, food, and cooking supplies.
+      - Mount Rinjani National Park permits and entrance tickets, as confirmed for your departure.
+      - >-
+        Round-trip trekking transfers: Transfer from the Senaru trekking office to Sembalun Village on
+        Day 1, and return transfer from Senaru Village to the Senaru trekking office on Day 3.
+  - title: Meals and Drinks
+    items:
+      - >-
+        Meals shown in the itinerary: Day 1 lunch and dinner; Day 2 breakfast, lunch, and dinner; Day 3
+        breakfast and lunch.
+      - >-
+        Drinking water, fresh fruit, tea, and coffee during the trek, subject to the final written
+        package confirmation.
+  - title: Camping Equipment
+    items:
+      - >-
+        Mountain camping equipment for the two overnight camps, including tents, sleeping bags,
+        mattresses, and pillows.
+      - >-
+        Shared cooking and dining equipment and a portable toilet tent at camp, subject to the final
+        written package confirmation.
+  - title: Complimentary Trekking Equipment
+    items:
+      - >-
+        Warm jackets, trekking poles, headlamps, and gloves may be available to borrow at no extra
+        charge, subject to availability. Request items in advance and confirm availability with Asgard
+        Rinjani Trekking.
+exclusionGroups:
+  - title: Personal Expenses
+    items:
+      - Personal purchases and expenses not listed in the confirmed package inclusions or trek itinerary.
+  - title: Personal Trekking Equipment
+    items:
+      - >-
+        Personal clothing, footwear, and trekking equipment. Complimentary equipment loans, if available,
+        are limited to the items and availability confirmed by the team.
+  - title: Accommodation
+    items:
+      - >-
+        Accommodation before and after the trekking program is not included in the package price. Guests
+        are responsible for arranging their own hotel or guesthouse in Lombok. If you need accommodation
+        recommendations, please contact our team in advance.
+  - title: Tips and Gratuities
+    items:
+      - >-
+        Tips or gratuities for guides, porters, drivers, or other service providers are not included and
+        are at the guest’s discretion.
+  - title: Other Exclusions
+    items:
+      - >-
+        Flights, travel insurance, personal luggage porter service, and any service or cost not expressly
+        listed in the confirmed package inclusions.
+      - Flights and airfare to and from Lombok are not included in the trekking package.
+additionalInformation:
+  - heading: What to Bring
+  - heading: Free Trekking Equipment
+  - heading: Additional Information
+  - heading: Why Choose Asgard Rinjani Trekking?
+faq:
+  - question: What is the Sembalun to Senaru route?
+  - question: How demanding is this three-day trek?
+  - question: Does the itinerary include the summit or crater rim?
+  - question: Where does the trek start and finish?
+  - question: What personal equipment should I bring?
+  - question: What is included in the package?
+  - question: Can weather or conditions change the route?
+  - question: Can I book privately or confirm availability?
+routeMap:
+  image:
+    discriminant: existing
+    value: images/rinjani map/Mount Rinjani 3-Day Trekking Route Map (1).png
+  alt: Mount Rinjani three-day Sembalun to Senaru trekking route map
+  caption: SEMBALUN – SENARU · 3 DAYS, 2 NIGHTS
+seo:
+  seoTitle: Sembalun to Senaru Trek | 3 Days, 2 Nights | Asgard
+  seoDescription: >-
+    Travel from Sembalun toward Senaru on a three-day, two-night Mount Rinjani trek. Review the route
+    outline, included services and departure details before booking.
+  socialImage:
+    discriminant: existing
+    value: images/optimized/package-smbln05.webp
+  socialImageAlt: Mount Rinjani volcanic landscape on the Sembalun to Senaru route

@@ -26,6 +26,11 @@ const galleryImageHeights: Record<string, number> = {
   trn16: 369,
 };
 
+const optimizedWebpGalleryThumbnails: Record<string, { thumbnail: string; width: number; height: number; fullWidth: number; fullHeight: number }> = {
+  "hero-trn08.webp": { thumbnail: "hero-trn08-640.webp", width: 640, height: 360, fullWidth: 1920, fullHeight: 1080 },
+  "hero-hotsprings02.webp": { thumbnail: "hero-hotsprings02-640.webp", width: 640, height: 480, fullWidth: 1920, fullHeight: 1440 },
+};
+
 export interface GalleryImageVariants {
   thumbnail: string;
   full: string;
@@ -37,12 +42,25 @@ export interface GalleryImageVariants {
 
 export const getGalleryImageVariants = (src: string): GalleryImageVariants => {
   const filename = decodeURIComponent(src.split("?")[0].split("/").pop() ?? "");
+  const webpThumbnail = optimizedWebpGalleryThumbnails[filename];
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
+
+  if (webpThumbnail) {
+    return {
+      thumbnail: `${base}/images/optimized/gallery/${webpThumbnail.thumbnail}`,
+      full: src,
+      width: webpThumbnail.width,
+      height: webpThumbnail.height,
+      fullWidth: webpThumbnail.fullWidth,
+      fullHeight: webpThumbnail.fullHeight,
+    };
+  }
+
   const stem = filename.replace(/\.jpg$/i, "");
   const height = galleryImageHeights[stem];
 
   if (!height) return { thumbnail: src, full: src };
 
-  const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
   const directory = `${base}/images/optimized/gallery/${stem}`;
   return {
     thumbnail: `${directory}-800.webp`,

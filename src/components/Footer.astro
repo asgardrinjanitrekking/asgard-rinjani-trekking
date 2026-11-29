@@ -1,5 +1,7 @@
 ---
-import { site, whatsappLink } from "../data/site";
+import type { Contact, PackagePresentation } from "../lib/site-content";
+interface Props { contact: Contact; packages: PackagePresentation[] }
+const { contact, packages } = Astro.props;
 
 const navigation = [
   { label: "Home", href: "/asgard-rinjani-trekking/" },
@@ -9,61 +11,43 @@ const navigation = [
   { label: "Contact", href: "/asgard-rinjani-trekking/#contact" },
 ];
 
-const popularTreks = [
-  {
-    title: "Mount Rinjani Trekking 3 Days 2 Nights – Sembalun, Summit, Segara Anak Lake & Torean",
-    description: "Explore Mount Rinjani via Sembalun, reach the summit, discover Segara Anak Lake, and descend through Torean.",
-    image: "/asgard-rinjani-trekking/images/optimized/package-trn10.webp",
-    href: "/asgard-rinjani-trekking/3d2n-torean/",
-  },
-  {
-    title: "Mount Rinjani Summit Trekking 2 Days 1 Night",
-    description: "Experience the Mount Rinjani summit adventure with an overnight trekking experience.",
-    image: "/asgard-rinjani-trekking/images/optimized/package-summit12.webp",
-    href: "/asgard-rinjani-trekking/2d1n-summit/",
-  },
-  {
-    title: "Mount Rinjani Senaru Crater Rim Trekking 2 Days 1 Night",
-    description: "Explore Senaru's tropical forest and enjoy panoramic views of Segara Anak Lake from Senaru Crater Rim.",
-    image: "/asgard-rinjani-trekking/images/optimized/package-senaru09.webp",
-    href: "/asgard-rinjani-trekking/2d1n-crater-rim/",
-  },
-];
+const popularTreks = packages.flatMap(({ footer, detailHref }) => footer ? [{ ...footer, href: detailHref }] : [])
+  .sort((left, right) => (left.order ?? 0) - (right.order ?? 0));
 ---
 
 <footer class="footer" aria-label="Site footer">
   <div class="container footer-grid">
     <section class="footer-brand" aria-labelledby="footer-brand-title">
-      <h2 class="footer-title" id="footer-brand-title">Asgard Rinjani</h2>
-      <a class="brand-logo" href="/asgard-rinjani-trekking/" aria-label={`${site.name} home`}>
-        <img src="/asgard-rinjani-trekking/images/logoweb.png" alt={`${site.name} logo`} width="280" height="120" loading="lazy" decoding="async" />
+      <h2 class="footer-title" id="footer-brand-title">{contact.footerBrandHeading}</h2>
+      <a class="brand-logo" href="/asgard-rinjani-trekking/" aria-label={`${contact.businessName} home`}>
+        <img src="/asgard-rinjani-trekking/images/logoweb.png" alt={`${contact.businessName} logo`} width="280" height="120" loading="lazy" decoding="async" />
       </a>
-      <p class="brand-description">Discover the beauty of Mount Rinjani with Asgard Rinjani Trekking. Experience unforgettable adventures with our local trekking team from Lombok, Indonesia.</p>
+      <p class="brand-description">{contact.footerBrandDescription}</p>
     </section>
 
     <nav class="footer-nav" aria-labelledby="footer-nav-title">
-      <h2 class="footer-title" id="footer-nav-title">Discover Rinjani</h2>
+      <h2 class="footer-title" id="footer-nav-title">{contact.footerNavigationHeading}</h2>
       {navigation.map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
 
     <section class="footer-contact" aria-labelledby="footer-contact-title">
-      <h2 class="footer-title" id="footer-contact-title">Get in Touch</h2>
+      <h2 class="footer-title" id="footer-contact-title">{contact.footerContactHeading}</h2>
       <div class="contact-item">
-        <span class="contact-label">Location</span>
-        <p>{site.address}</p>
+        <span class="contact-label">{contact.footerLocationLabel}</span>
+        <p>{contact.address}</p>
       </div>
       <div class="contact-item">
-        <span class="contact-label">Email</span>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <span class="contact-label">{contact.emailLabel}</span>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
       </div>
       <div class="contact-item">
-        <span class="contact-label">WhatsApp</span>
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">{site.phone}</a>
+        <span class="contact-label">{contact.whatsappLabel}</span>
+        <a href={contact.enquiryHref} target="_blank" rel="noopener noreferrer">{contact.phone}</a>
       </div>
     </section>
 
     <section class="footer-treks" aria-labelledby="footer-treks-title">
-      <h2 class="footer-title" id="footer-treks-title">Popular Treks</h2>
+      <h2 class="footer-title" id="footer-treks-title">{contact.footerPopularTreksHeading}</h2>
       <div class="popular-list">
         {popularTreks.map((trek) => (
           <a class="popular-trek" href={trek.href}>
@@ -79,7 +63,7 @@ const popularTreks = [
   </div>
 
   <div class="container footer-base">
-    <p>&copy; 2026 Asgard Rinjani Trekking. All Rights Reserved.</p>
+    <p>&copy; 2026 {contact.businessName}. All Rights Reserved.</p>
   </div>
 </footer>
 

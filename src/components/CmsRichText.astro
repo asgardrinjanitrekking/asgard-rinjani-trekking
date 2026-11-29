@@ -1,0 +1,21 @@
+---
+import type { RichTextNode } from "../lib/package-content";
+
+interface Props {
+  nodes: RichTextNode[];
+  paragraphClass?: string;
+  listClass?: string;
+  // Inline HTML in the original templates received no Astro scope attributes.
+  scopeDepth?: number;
+  [attribute: `data-astro-cid-${string}`]: boolean | undefined;
+}
+
+const { nodes, paragraphClass, listClass, scopeDepth = Infinity, ...scope } = Astro.props;
+---
+{nodes.map((node) => {
+  if (typeof node === "string") return node;
+  const Element = node.tag;
+  const className = Element === "p" ? paragraphClass : Element === "ul" ? listClass : undefined;
+  if (Element === "br") return <br {...(scopeDepth > 0 ? scope : {})} />;
+  return <Element {...node.attributes} class={className} {...(scopeDepth > 0 ? scope : {})}><Astro.self nodes={node.children} scopeDepth={scopeDepth - 1} {...scope} /></Element>;
+})}

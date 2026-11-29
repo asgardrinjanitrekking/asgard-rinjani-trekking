@@ -1,5 +1,7 @@
 ---
-import { site, whatsappLink } from "../data/site";
+import type { Contact } from "../lib/site-content";
+interface Props { contact: Contact }
+const { contact } = Astro.props;
 
 const links = [
   { href: "/asgard-rinjani-trekking/", label: "Home" },
@@ -13,7 +15,7 @@ const links = [
 <header class="navbar" id="site-header">
   <div class="nav-inner">
     <a href="/asgard-rinjani-trekking/" class="logo">
-      <img src="/asgard-rinjani-trekking/images/logoweb.png" alt={`${site.name} logo`} />
+      <img src="/asgard-rinjani-trekking/images/logoweb.png" alt={`${contact.businessName} logo`} />
     </a>
 
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
@@ -26,8 +28,8 @@ const links = [
       {links.map((link) => (
         <a href={link.href}>{link.label}</a>
       ))}
-      <a class="nav-cta" href={whatsappLink("Hello Asgard Rinjani Trekking, I would like to book a Mount Rinjani trek.")}>
-        Book via WhatsApp
+      <a class="nav-cta" href={contact.bookingHref}>
+        {contact.whatsappBookingLabel}
       </a>
     </nav>
   </div>
