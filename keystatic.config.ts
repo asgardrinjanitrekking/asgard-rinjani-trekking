@@ -28,7 +28,7 @@ const existingImageOptions = (existingImagePaths: string[], use: ImageFieldUse) 
   ];
 };
 
-export const cmsImagePublicPath = '/asgard-rinjani-trekking/images/';
+export const cmsImagePublicPath = '/images/';
 
 const image = (label: string) =>
   fields.image({

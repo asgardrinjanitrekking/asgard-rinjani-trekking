@@ -94,7 +94,7 @@ export function imageUrl(media: Media, base: string, imagePaths: Set<string>, fi
   const path = imagePaths.has(reference) ? reference : decodeURIComponent(reference);
   if (!imagePaths.has(path)) throw new Error(`Image file not found for ${field}: ${reference}`);
 
-  return `${base.replace(/\/+$/, "")}/images/${path.split("/").map(encodeURIComponent).join("/")}`;
+  return `${base.replace(/\/+$/, "")}${cmsImagePublicPath}${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 
 export async function loadPackagePage(slug: string, bookingId: string, base: string) {

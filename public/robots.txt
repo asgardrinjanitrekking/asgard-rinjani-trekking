@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /asgard-rinjani-trekking/
+Allow: /
 
-Sitemap: https://asgardrinjanitrekking.github.io/asgard-rinjani-trekking/sitemap.xml
+Sitemap: https://asgardrinjanitrekking.com/sitemap.xml

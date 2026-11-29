@@ -16,7 +16,7 @@ Astro membangun satu halaman depan dan enam halaman paket menjadi situs statis d
 | `public/` | `sitemap.xml`, `robots.txt`, favicon, dan file verifikasi Google |
 | `keystatic.config.ts` | Nama kolom editor, format record, dan aturan validasi |
 | `astro.keystatic.config.mjs` | Konfigurasi editor lokal dan pemilih foto |
-| `astro.config.mjs` | Konfigurasi build statis dan awalan URL `/asgard-rinjani-trekking` |
+| `astro.config.mjs` | Konfigurasi build statis dan URL kanonis. Kandidat migrasi dibangun di root `/` |
 | `package.json`, `package-lock.json`, `tsconfig.json` | Perintah proyek, versi dependensi yang terkunci, dan pengaturan TypeScript |
 | `.github/workflows/deploy.yml` | Alur build dan penerbitan GitHub Pages |
 
@@ -37,7 +37,7 @@ npm.cmd run build
 - `npm.cmd run check` menjalankan `astro check` dan memeriksa file `.astro` serta TypeScript. Perintah `tsc` terpisah memeriksa proyek TypeScript. Jalankan keduanya untuk pemeriksaan rilis. [Dokumentasi pemeriksaan tipe Astro](https://docs.astro.build/en/guides/typescript/#type-checking)
 - `npm.cmd run build` menghasilkan tujuh halaman di `dist/`. Folder hasil build dan tipe hasil proses Astro di `.astro/` dihasilkan kembali saat dibutuhkan.
 
-Untuk melihat hasil build lokal, mulai server pratinjau, buka [pratinjau situs statis](http://127.0.0.1:4321/asgard-rinjani-trekking/), lalu hentikan setelah selesai.
+Untuk melihat build kandidat migrasi, mulai server pratinjau, buka [pratinjau situs statis](http://127.0.0.1:4321/), lalu hentikan setelah selesai. Build baseline sebelum migrasi menggunakan awalan `/asgard-rinjani-trekking/`.
 
 ```powershell
 npm.cmd run preview -- --background
@@ -57,11 +57,20 @@ Untuk mengedit konten, gunakan `npm.cmd run dev:keystatic` dan alamat `127.0.0.1
 
 Workflow **Deploy Astro site to GitHub Pages** berjalan di Ubuntu. Workflow memilih Node 22, menjalankan `npm ci` dan `npm run build`, mengunggah `./dist` sebagai artefak Pages, lalu menerbitkannya melalui lingkungan `github-pages`. Sumber penerbitan GitHub Pages adalah **GitHub Actions**. Pemeriksaan tipe dijalankan sebelum persetujuan rilis melalui perintah di atas. [Dokumentasi sumber penerbitan GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-Setelah merge, buka **Actions** dan cari run untuk SHA hasil merge. Tunggu pekerjaan **build** dan **deploy** berhasil, lalu periksa [situs produksi](https://asgardrinjanitrekking.github.io/asgard-rinjani-trekking/).
+Setelah merge yang disetujui, buka **Actions** dan cari run untuk SHA hasil merge. Tunggu pekerjaan **build** dan **deploy** berhasil. Gunakan URL produksi yang berlaku sesuai status migrasi di bawah.
 
 - Buka halaman depan dan keenam paket. Periksa tautan, foto, peta, dan tampilan ponsel.
 - Periksa pilihan paket, formulir booking, dan tautan WhatsApp dengan data contoh. Hentikan uji sebelum mengirim pesan, mengajukan reservasi, atau melakukan pembayaran.
-- Periksa judul halaman, alamat kanonis, sitemap, dan robots. Pastikan rute publik `/asgard-rinjani-trekking/keystatic` dan `/asgard-rinjani-trekking/api/keystatic` mengembalikan HTTP 404.
+- Periksa judul halaman, alamat kanonis, sitemap, dan robots. Pada kandidat dan domain baru, pastikan `/keystatic` dan `/api/keystatic` mengembalikan HTTP 404. Pada produksi sebelum migrasi, gunakan awalan `/asgard-rinjani-trekking/` untuk pemeriksaan tersebut.
+
+## Migrasi domain khusus menunggu rilis
+
+Produksi sebelum migrasi tetap di [GitHub Pages](https://asgardrinjanitrekking.github.io/asgard-rinjani-trekking/) dengan baseline `2b37160`. Kandidat memakai root `/` dan menargetkan [asgardrinjanitrekking.com](https://asgardrinjanitrekking.com/). Nama domain sudah diverifikasi di tingkat akun GitHub. Penyambungan domain ke repositori, perubahan DNS, dan deployment menunggu persetujuan.
+
+1. Catat baseline, pengaturan Pages, dan ekspor zona DNS. Uji build kandidat di salinan lokal. Periksa ketujuh halaman, navigasi dan booking, varian gambar, metadata, sitemap, robots, dan file verifikasi Google. Pada baseline, halaman Grand Rinjani tidak memiliki gambar peta. Periksa ulang unggahan CMS sebelum rilis. Jika ada nilai unggahan lama dengan awalan `/asgard-rinjani-trekking/images/`, selaraskan nilai tersebut dengan skema yang dipakai atau pertahankan kompatibilitasnya selama cutover dan rollback. Uji pilih foto dan unggah, simpan, buka ulang, serta tampilkan foto di salinan uji.
+2. Setelah persetujuan rilis, atur `asgardrinjanitrekking.com` di **Settings → Pages** pada repositori. Pertahankan **GitHub Actions** sebagai sumber. Di Hostinger, ganti A record parkir `@` dengan `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, dan `185.199.111.153`. Arahkan CNAME `www` langsung ke `asgardrinjanitrekking.github.io`. Periksa konflik A/AAAA dan pertahankan TXT verifikasi serta record layanan lain. Lakukan penyesuaian DNS dan rilis build root dalam jendela yang sama, karena push ke `main` langsung memicu deployment. [DNS GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) · [Pengelolaan DNS Hostinger](https://www.hostinger.com/support/1583249-how-to-manage-dns-records-at-hostinger/)
+3. Setelah sertifikat tersedia, aktifkan **Enforce HTTPS**. Cek apex dan `www`, aset utama, dan halaman booking. Uji pengalihan permanen dari ketujuh URL lama ke halaman HTTPS yang sama pada domain baru. Sebagian pengguna dapat melihat halaman parkir, galat sertifikat, atau aset yang belum tersedia selama DNS, sertifikat, dan deployment beralih. Setelah hasilnya stabil, verifikasi properti domain di Search Console memakai DNS, kirim sitemap baru, dan pantau pengalihan serta HTTP 404. Alat Change of Address tidak tersedia untuk properti asal yang mencakup subpath repositori saja. [Panduan perpindahan situs Google](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) · [Change of Address](https://support.google.com/webmasters/answer/9370220)
+4. Jika halaman utama, aset, atau booking gagal dan perbaikan cepat tidak tersedia, koordinasikan rollback dengan persetujuan eksplisit. Terbitkan kembali build subpath baseline atau revert commit migrasi, lepas ikatan domain khusus di Pages, dan pulihkan record web Hostinger dari ekspor dalam jendela yang sama. Pertahankan catatan verifikasi dan layanan lain. Periksa ulang URL GitHub Pages lama dan keenam paket. Cache DNS dan pengalihan dapat bertahan setelah pemulihan.
 
 ## Cadangan dan pemulihan
 

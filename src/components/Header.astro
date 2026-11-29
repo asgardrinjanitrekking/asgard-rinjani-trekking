@@ -2,20 +2,21 @@
 import type { Contact } from "../lib/site-content";
 interface Props { contact: Contact }
 const { contact } = Astro.props;
+const homeHref = `${import.meta.env.BASE_URL.replace(/\/+$/, "")}/`;
 
 const links = [
-  { href: "/asgard-rinjani-trekking/", label: "Home" },
-  { href: "/asgard-rinjani-trekking/#about", label: "About" },
-  { href: "/asgard-rinjani-trekking/#packages", label: "Packages" },
-  { href: "/asgard-rinjani-trekking/#gallery", label: "Gallery" },
-  { href: "/asgard-rinjani-trekking/#contact", label: "Contact" },
+  { href: homeHref, label: "Home" },
+  { href: `${homeHref}#about`, label: "About" },
+  { href: `${homeHref}#packages`, label: "Packages" },
+  { href: `${homeHref}#gallery`, label: "Gallery" },
+  { href: `${homeHref}#contact`, label: "Contact" },
 ];
 ---
 
 <header class="navbar" id="site-header">
   <div class="nav-inner">
-    <a href="/asgard-rinjani-trekking/" class="logo">
-      <img src="/asgard-rinjani-trekking/images/logoweb.png" alt={`${contact.businessName} logo`} />
+    <a href={homeHref} class="logo">
+      <img src={`${homeHref}images/logoweb.png`} alt={`${contact.businessName} logo`} />
     </a>
 
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">

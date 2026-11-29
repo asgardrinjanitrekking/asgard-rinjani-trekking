@@ -11,6 +11,5 @@ export default defineConfig({
   // local development and leave it out of the static GitHub Pages build.
   integrations: [react(), ...(isDev ? [keystatic()] : [])],
   output: 'static',
-  site: 'https://asgardrinjanitrekking.github.io',
-  base: '/asgard-rinjani-trekking',
+  site: 'https://asgardrinjanitrekking.com',
 });
