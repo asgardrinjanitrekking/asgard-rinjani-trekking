@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 import { getPublicImagePaths } from './src/lib/public-image-inventory.mjs';
 
 const isDev = process.argv.includes('dev');
-const githubPagesImagePrefix = '/asgard-rinjani-trekking/images/';
 const projectRoot = fileURLToPath(new URL('.', import.meta.url));
 const publicImagePaths = getPublicImagePaths(projectRoot);
 const imageInventoryMarker = "const imagePathsSource = '__ASGARD_PUBLIC_IMAGE_PATHS_JSON__';";
@@ -26,18 +25,6 @@ const injectPublicImageInventory = {
   },
 };
 
-const localImagePathAlias = {
-  name: 'keystatic-local-github-pages-image-alias',
-  configureServer(server) {
-    server.middlewares.use((request, _response, next) => {
-      if (request.url?.startsWith(githubPagesImagePrefix)) {
-        request.url = request.url.replace(githubPagesImagePrefix, '/images/');
-      }
-      next();
-    });
-  },
-};
-
 export default defineConfig({
   root: projectRoot,
   integrations: [react(), ...(isDev ? [keystatic()] : [])],
@@ -49,6 +36,6 @@ export default defineConfig({
     optimizeDeps: {
       include: ['react-dom/client'],
     },
-    plugins: [injectPublicImageInventory, localImagePathAlias],
+    plugins: [injectPublicImageInventory],
   },
 });

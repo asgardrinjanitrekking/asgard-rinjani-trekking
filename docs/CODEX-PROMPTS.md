@@ -29,7 +29,13 @@ Diagnosis masalah server lokal [gejala, alamat, dan pesan yang terlihat]. Periks
 ## Memeriksa tautan dan foto yang rusak
 
 ```text
-Periksa tautan dan foto pada tujuh halaman [lokal atau URL produksi]. Periksa status HTTP, jangkar dalam halaman, kapitalisasi nama file, URL dengan base path /asgard-rinjani-trekking/ untuk produksi, galeri, peta, dan gambar berbagi tautan. Pisahkan sumber file yang hilang dari URL yang salah. Laporkan halaman, elemen, URL yang bermasalah, dan bukti. Periksa tujuan tautan WhatsApp tanpa mengirim pesan. Jangan mengedit gambar, kode, atau data ketika melakukan audit.
+Periksa tautan dan foto pada tujuh halaman [lokal atau URL produksi]. Selama migrasi menunggu rilis, produksi masih di https://asgardrinjanitrekking.github.io/asgard-rinjani-trekking/ dan build kandidat memakai root / untuk https://asgardrinjanitrekking.com/. Periksa status HTTP, jangkar, kapitalisasi nama file, galeri, peta, dan gambar berbagi tautan sesuai alamat yang diuji. Laporkan halaman, elemen, URL yang bermasalah, dan bukti. Periksa tujuan tautan WhatsApp tanpa mengirim pesan. Jangan mengedit gambar, kode, atau data ketika melakukan audit.
+```
+
+## Memvalidasi migrasi domain sebelum rilis
+
+```text
+Ikuti bagian migrasi domain di docs/MAINTENANCE.md. Bandingkan kandidat di root lokal dengan produksi pada 2b37160. Periksa tujuh rute, metadata, sitemap, robots, file verifikasi Google, editor Keystatic dan unggahan di salinan uji, serta respons 404 untuk admin dan API pada build statis. Laporkan kesiapan, risiko, dan langkah rollback. Tunggu persetujuan eksplisit sebelum commit, push, merge, deploy, atau mengubah pengaturan Pages dan DNS.
 ```
 
 ## Melakukan pembaruan dependensi dengan aman

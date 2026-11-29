@@ -2,13 +2,14 @@
 import type { Contact, PackagePresentation } from "../lib/site-content";
 interface Props { contact: Contact; packages: PackagePresentation[] }
 const { contact, packages } = Astro.props;
+const homeHref = `${import.meta.env.BASE_URL.replace(/\/+$/, "")}/`;
 
 const navigation = [
-  { label: "Home", href: "/asgard-rinjani-trekking/" },
-  { label: "About", href: "/asgard-rinjani-trekking/#about" },
-  { label: "Trekking Packages", href: "/asgard-rinjani-trekking/#packages" },
-  { label: "Gallery", href: "/asgard-rinjani-trekking/#gallery" },
-  { label: "Contact", href: "/asgard-rinjani-trekking/#contact" },
+  { label: "Home", href: homeHref },
+  { label: "About", href: `${homeHref}#about` },
+  { label: "Trekking Packages", href: `${homeHref}#packages` },
+  { label: "Gallery", href: `${homeHref}#gallery` },
+  { label: "Contact", href: `${homeHref}#contact` },
 ];
 
 const popularTreks = packages.flatMap(({ footer, detailHref }) => footer ? [{ ...footer, href: detailHref }] : [])
@@ -19,8 +20,8 @@ const popularTreks = packages.flatMap(({ footer, detailHref }) => footer ? [{ ..
   <div class="container footer-grid">
     <section class="footer-brand" aria-labelledby="footer-brand-title">
       <h2 class="footer-title" id="footer-brand-title">{contact.footerBrandHeading}</h2>
-      <a class="brand-logo" href="/asgard-rinjani-trekking/" aria-label={`${contact.businessName} home`}>
-        <img src="/asgard-rinjani-trekking/images/logoweb.png" alt={`${contact.businessName} logo`} width="280" height="120" loading="lazy" decoding="async" />
+      <a class="brand-logo" href={homeHref} aria-label={`${contact.businessName} home`}>
+        <img src={`${homeHref}images/logoweb.png`} alt={`${contact.businessName} logo`} width="280" height="120" loading="lazy" decoding="async" />
       </a>
       <p class="brand-description">{contact.footerBrandDescription}</p>
     </section>
