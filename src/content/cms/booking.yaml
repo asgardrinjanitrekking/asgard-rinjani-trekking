@@ -1,0 +1,51 @@
+packageCardKicker: Your Rinjani journey
+groupPrivateText: Ask us about available group dates and private options.
+trekOnly:
+  label: Trek Only
+  description: Includes trekking transfers between the Senaru office and the trek starting and ending points. Pickup and drop-off from other locations in Lombok are not included.
+trekTransportation:
+  label: Trek + Transportation
+  description: Includes trekking transfers, plus pickup from your accommodation or chosen location in Lombok to our Senaru office and return drop-off after the trek.
+recommendedLabel: A Recommended Choice
+priceText: Contact for pricing
+priceUnit: per person
+listingBookCta: Book this trek
+viewOptionsCta: View tour options
+checkAvailabilityCta: Check availability
+bookingCardNote: Our team will confirm availability, route arrangements, and package details.
+dialogTitle: Plan your Rinjani journey
+closeDialogLabel: Close booking window
+packageStepLabel: Package
+travelerStepLabel: Traveler Info
+paymentStepLabel: Payment
+packageStepHeading: Choose your departure
+packageSelectLabel: Trekking package
+packageSelectPlaceholder: Select a trekking package
+departureDateLabel: Departure date
+participantsLabel: Participants
+optionLegend: Booking option
+travelerStepHeading: Who is traveling?
+fullNameLabel: Full name
+fullNamePlaceholder: Your full name
+emailLabel: Email address
+emailPlaceholder: you@example.com
+countryLabel: Country
+countryPlaceholder: Your country
+paymentStepHeading: Review your request
+paymentNotice: No payment is collected in this booking interface. Package pricing, availability, and payment details will be confirmed by the Asgard team before you make a reservation.
+whatsappNotice: Your WhatsApp app will open with these details for you to review and send.
+whatsappIntro: |-
+  Hello {businessName}!
+  I would like to request booking details.
+whatsappClosing: Please confirm availability and the current package details. Thank you!
+backCta: Back
+continueCta: Continue to traveler info
+submitCta: Send enquiry on WhatsApp
+summaryHeading: Your selection
+summaryPackagePlaceholder: Select a trekking package
+summaryDurationLabel: Duration
+summaryDepartureLabel: Departure
+summaryTravelersLabel: Travelers
+summaryOptionLabel: Option
+summaryTotalLabel: Trip total
+summaryNoPriceNote: No unconfirmed prices or availability are shown.

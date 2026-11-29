@@ -1,0 +1,241 @@
+slug: Mount Rinjani Trekking 3 Days 2 Nights – Sembalun, Summit, Segara Anak Lake & Torean
+title: Mount Rinjani Trekking 3 Days 2 Nights – Sembalun, Summit, Segara Anak Lake & Torean
+heroHeading: Sembalun to Torean
+heroRoute: Sembalun · Summit · Segara Anak Lake · Torean
+breadcrumbLabel: Sembalun to Torean
+bookingId: torean
+subtitle: Three days. Two nights. From Sembalun’s open slopes to the Torean Valley.
+note: Estimated itinerary; route and operating conditions are subject to weather, safety, and park guidance.
+heroMedia:
+  image:
+    discriminant: existing
+    value: images/optimized/package-trn10.webp
+  alt: Dramatic mountain landscape on the Torean route of Mount Rinjani
+listingCard:
+  title: Torean Traverse
+  description: An unforgettable journey across Rinjani's spectacular landscapes, from summit dawn to the sacred crater lake and the dramatic Torean descent.
+  route: Sembalun · Summit · Segara Anak · Torean
+  duration: 3 Days 2 Nights
+  difficulty: Challenging
+  image:
+    discriminant: existing
+    value: images/optimized/package-trn10.webp
+  imageAlt: Torean Traverse trekking landscape on Sembalun · Summit · Segara Anak · Torean
+bookingPresentation:
+  title: Mount Rinjani Trekking 3 Days 2 Nights – Sembalun, Summit, Segara Anak Lake & Torean
+  route: Sembalun · Summit · Segara Anak · Torean
+  duration: 3 Days 2 Nights
+  image:
+    discriminant: existing
+    value: images/optimized/package-trn10.webp
+footerCard:
+  featured: true
+  order: 0
+  title: Mount Rinjani Trekking 3 Days 2 Nights – Sembalun, Summit, Segara Anak Lake & Torean
+  description: Explore Mount Rinjani via Sembalun, reach the summit, discover Segara Anak Lake, and descend through Torean.
+  image:
+    discriminant: existing
+    value: images/optimized/package-trn10.webp
+galleryHeading: The mountain, unfolding.
+galleryDescription: A glimpse of the Rinjani landscapes found across the route.
+gallery:
+  - image:
+      discriminant: existing
+      value: images/trn01.jpg
+    alt: Mount Rinjani landscape on the Torean trekking route
+    caption: ""
+  - image:
+      discriminant: existing
+      value: images/optimized/hero-trn08.webp
+    alt: Mountain terrain along the Torean trekking route
+    caption: ""
+  - image:
+      discriminant: existing
+      value: images/trn16.jpg
+    alt: Scenic Torean route landscape on Mount Rinjani
+    caption: ""
+details:
+  - label: Duration
+    value: 3 Days · 2 Nights
+  - label: Starting point
+    value: Sembalun Village trailhead (via Senaru trekking office)
+  - label: Finishing point
+    value: Torean Village
+  - label: Difficulty
+    value: Challenging · very challenging on Day 2
+  - label: Maximum elevation
+    value: Rinjani Summit · 3,726 m
+  - label: Camping location
+    value: Sembalun Crater Rim · designated Torean Valley campsite
+highlights:
+  - A three-day, two-night journey across Mount Rinjani
+  - A Sembalun start and a Torean Village finish
+  - Time on the mountain shaped around the confirmed park and guide plan
+highlightsPresentation:
+  eyebrow: At a glance
+  heading: Made for the <em>long way through.</em>
+itineraryPresentation:
+  eyebrow: Three days on the mountain
+  heading: The route, <em>day by day.</em>
+  introduction: Times are estimates and can change with weather, trail conditions, group pace, safety decisions, and Mount Rinjani National Park guidance. Confirm final meeting and transfer details with Asgard Rinjani Trekking.
+facilitiesPresentation:
+  inclusionsEyebrow: Plan with clarity
+  inclusionsHeading: <em>Inclusions.</em>
+  inclusionsIntroduction: Review the services and equipment associated with the trek. Confirm the final written inclusions for your dates and selected booking option before departure.
+  exclusionsEyebrow: Plan with clarity
+  exclusionsHeading: <em>Exclusions.</em>
+  exclusionsIntroduction: The following items are not included unless they are specifically confirmed in writing with your booking.
+additionalInformationPresentation:
+  eyebrow: Plan with confidence
+  heading: Important Information <em>Before Your Trek.</em>
+  introduction: Routes, schedules, and operating plans can change with mountain conditions and park guidance. Confirm the final meeting point, route, camping plan, packing list, and package arrangements with our team before departure.
+faqPresentation:
+  eyebrow: Frequently Asked Questions
+  heading: Everything You Need to <em>Know.</em>
+  introduction: A few helpful details as you prepare for the Torean Traverse.
+routeShowcase:
+  eyebrow: EXPLORE MOUNT RINJANI
+  heading: Explore Your Rinjani Route
+  description: Discover the spectacular trekking route from Sembalun to the summit of Mount Rinjani, Segara Anak Lake, and down to Torean.
+  supportingText: One extraordinary journey across the diverse landscapes of Mount Rinjani, from Sembalun to Torean.
+overview:
+  eyebrow: The journey
+  heading: A traverse through <em>Rinjani.</em>
+itinerary:
+  - day: Day 0
+    title: Arrival in Senaru & Pre-Trek Preparation
+    arrival:
+      pickupSchedule:
+        - location: Kuta Lombok
+          time: 09:00 AM or 04:00–05:00 PM
+        - location: Senggigi / Mataram
+          time: 10:00–11:00 AM or 04:00 PM
+        - location: Tetebatu / Pringgasela
+          time: 09:00–10:00 AM
+        - location: Bangsal Harbor / Gili Islands
+          time: Around 11:30 AM (following your boat arrival)
+      transferTimes:
+        - location: Lombok International Airport (LOP) / Lembar Harbor
+          time: Approximately 3.5 hours
+        - location: Mataram / Senggigi
+          time: Approximately 2 hours
+        - location: Bangsal Harbor
+          time: Approximately 1 hour 25 minutes
+        - location: Kuta Lombok / Tetebatu
+          time: Approximately 4 hours
+        - location: Labuan Lombok (Kayangan Harbor)
+          time: Approximately 2 hours
+    paragraphs: []
+    timeline: []
+    detailEntries: []
+    summaryFacts: []
+  - day: Day 1
+    title: Sembalun Village to Sembalun Crater Rim
+    arrival:
+      pickupSchedule: []
+      transferTimes: []
+    paragraphs: []
+    timeline: []
+    detailEntries:
+      - "TREKKING DETAILS · Trekking Duration: Approximately 6–7 hours  |  Difficulty: Challenging  |  Camping Altitude: Approximately 2,639 m  |  Meals: Lunch and dinner"
+      - 07:00 – Meeting at Senaru Office · Meet the Asgard Rinjani Trekking team at the Senaru office. From there, enjoy the included transfer to Sembalun Village. Upon arrival, complete the necessary registration before beginning your trek from the Sembalun trailhead.
+      - 08:00–08:30 – Trek Begins · Begin your journey across Sembalun's beautiful open grasslands and rolling hills. Enjoy the surrounding mountain scenery as you make your way along the trail, with regular breaks along the route.
+      - 12:00 – Lunch at Pos 3 · Take a break at Pos 3 to enjoy lunch and recharge before continuing the ascent. The trail gradually becomes steeper as you approach the Sembalun Crater Rim.
+      - 15:30–16:30 – Arrival at Sembalun Crater Rim · Arrive at the Sembalun Crater Rim, where the team will prepare your campsite. Take time to relax and admire the spectacular views of Segara Anak Lake and Mount Baru Jari. Enjoy dinner at camp while taking in the mountain atmosphere.
+      - Overnight – First Night at Sembalun Crater Rim · Settle in for your first night of camping at approximately 2,639 metres above sea level, surrounded by the breathtaking scenery of Mount Rinjani.
+    summaryFacts: []
+  - day: Day 2
+    title: Sembalun Crater Rim – Rinjani Summit – Segara Anak Lake – Torean Valley
+    arrival:
+      pickupSchedule: []
+      transferTimes: []
+    paragraphs: []
+    timeline: []
+    detailEntries:
+      - "TREKKING DETAILS · Trekking Duration: Approximately 10–12+ hours  |  Difficulty: Very Challenging  |  Highest Point: Rinjani Summit, 3,726 m  |  Meals: Light breakfast before the summit, second breakfast at camp, lunch, and dinner."
+      - 02:00 – Early Morning Breakfast · Wake up early and enjoy a light breakfast and a warm drink before preparing for the summit ascent. Get ready for an early start under the night sky.
+      - 02:30 – Begin the Summit Ascent · Set off by headlamp along the steep volcanic gravel and rocky trail toward the summit of Mount Rinjani. The ascent is demanding, and the schedule and summit attempt depend on weather conditions, trail safety, and national park guidance.
+      - 05:30–06:30 – Reach the Summit of Mount Rinjani · Arrive at the summit of Mount Rinjani at 3,726 metres, where you can enjoy the spectacular sunrise and panoramic mountain views when conditions allow. After spending time at the summit, begin the careful descent toward the crater rim campsite.
+      - 08:00–09:00 – Return to Camp & Second Breakfast · Return to the Sembalun Crater Rim campsite for a second breakfast and a short rest. At approximately 09:30, continue the journey down the steep trail toward Segara Anak Lake, situated at around 2,000 metres above sea level.
+      - 12:30–13:30 – Lunch at Segara Anak Lake · Enjoy lunch beside the beautiful Segara Anak Lake, surrounded by the dramatic volcanic landscape of Mount Rinjani. Depending on the group's progress and trail conditions, there may also be an opportunity to visit the nearby natural hot springs.
+      - 14:00–14:30 – Continue to Torean Valley · After lunch, continue along the Torean route toward the designated valley campsite. The arrival time depends on trail conditions and the group's progress. Dinner will be served at camp.
+      - Overnight – Second Night in Torean Valley · Spend your second night camping at a designated campsite in the Torean Valley area, surrounded by the natural beauty of Mount Rinjani.
+    summaryFacts: []
+  - day: Day 3
+    title: Torean Valley – Torean Village
+    arrival:
+      pickupSchedule: []
+      transferTimes: []
+    paragraphs: []
+    timeline: []
+    detailEntries:
+      - "TREKKING DETAILS · Trekking Duration: Approximately 5–7 hours  |  Difficulty: Moderate to Challenging  |  Finish Point: Torean Village  |  Meals: Breakfast and lunch"
+      - 06:30 – Breakfast & Preparation · Enjoy breakfast at the campsite and prepare your belongings for the final day of trekking. At approximately 07:00, begin your descent through the beautiful landscapes of Torean Valley, passing green hillsides, dramatic cliffs, river valleys, and forested trails.
+      - Around 10:00 – Penimbungan Waterfall Viewpoint · Continue through the scenic Torean Valley, where the Penimbungan Waterfall viewpoint offers one of the memorable highlights of the journey. Take time to admire the surrounding landscape and capture photographs where the guide considers it safe and appropriate.
+      - Around 12:00 – Lunch & Forest Trail · Take a break at a suitable spot to enjoy lunch and rest before continuing the final stretch through the forest toward Torean Village.
+      - 13:30–15:00 – Arrival at Torean Village · Arrive at Torean Village, marking the end of your trekking adventure. From here, the included transfer will take you back to the Asgard Rinjani Trekking office in Senaru, regardless of your booking option. Guests booking Trek & Transportation can continue with their separately agreed onward drop-off arrangements. Trek Only guests arrange their own onward transportation from the Senaru office.
+      - End of Trek – Journey Completed · Your three-day Mount Rinjani adventure comes to an end. Take home unforgettable memories of the summit, Segara Anak Lake, and the spectacular Torean Valley.
+    summaryFacts: []
+itineraryTimingNote:
+  heading: ""
+  items: []
+inclusionGroups:
+  - title: Trekking Services
+    items:
+      - Trekking guide and porter support for shared camping equipment, food, and cooking supplies.
+      - Mount Rinjani National Park permits and entrance tickets, as confirmed for your departure.
+      - Transfer from the Senaru trekking office to the Sembalun trekking starting point on Day 1, and from Torean Village back to the Senaru trekking office after the trek. Both transfers are included with Trek Only and Trek & Transportation.
+  - title: Meals and Drinks
+    items:
+      - "Meals listed in the itinerary: Day 1 lunch and dinner; Day 2 light breakfast before the summit, a second breakfast at the Sembalun Crater Rim camp, lunch, and dinner; Day 3 breakfast and lunch. Confirm the meal service and both Day 2 breakfasts with the team."
+      - Drinking water, fresh fruit, tea, and coffee during the trek, subject to the final written package confirmation.
+  - title: Camping Equipment
+    items:
+      - Mountain camping equipment for two overnight camps, including tents, sleeping bags, mattresses, and pillows; confirm the equipment provided for your departure.
+      - Shared cooking and dining equipment and a portable toilet tent at camp, subject to the final written package confirmation.
+  - title: Complimentary Trekking Equipment
+    items:
+      - Warm jackets, trekking poles, headlamps, and gloves may be available to borrow at no extra charge, subject to availability. Request items in advance and confirm availability with Asgard Rinjani Trekking.
+exclusionGroups:
+  - title: Personal Expenses
+    items:
+      - Personal purchases and expenses not listed in the confirmed package inclusions or trek itinerary.
+  - title: Personal Trekking Equipment
+    items:
+      - Personal clothing, footwear, and trekking equipment. Complimentary equipment loans, if available, are limited to the items and availability confirmed by the team.
+  - title: Accommodation
+    items:
+      - Accommodation before and after the trekking program, including the pre-trek night in Senaru, is not included in the currently published package information unless separately confirmed in writing. Guests are responsible for arranging their own stay.
+  - title: Tips and Gratuities
+    items:
+      - Tips or gratuities for guides, porters, drivers, or other service providers are not included and are at the guest’s discretion.
+  - title: Other Exclusions
+    items:
+      - Travel insurance, personal luggage porter service, and any service or cost not expressly listed in the confirmed package inclusions.
+      - Flights and airfare to and from Lombok are not included in the trekking package.
+additionalInformation:
+  - heading: What to Bring
+  - heading: Free Trekking Equipment
+  - heading: Additional Information
+  - heading: Why Choose Asgard Rinjani Trekking?
+faq:
+  - question: How difficult is the 3 Days 2 Nights Torean Trek?
+  - question: Where does the Torean Trek start and finish?
+  - question: Do I need previous trekking experience?
+  - question: What should I bring for the trek?
+  - question: Are meals and camping equipment included?
+  - question: Can I book a private Torean Trek?
+  - question: What happens if the weather is bad?
+routeMap:
+  image:
+    discriminant: existing
+    value: images/asgard-rinjani-3d2n-map.png.jpg
+  alt: Asgard Rinjani 3 Days 2 Nights Sembalun to Torean trekking route map
+  caption: SEMBOLUN – SUMMIT – SEGARA ANAK – TOREAN
+seo:
+  seoTitle: Sembalun to Torean Trek | 3 Days, 2 Nights | Asgard
+  seoDescription: Journey from Sembalun to Torean via Mount Rinjani’s summit and Segara Anak Lake. Explore the three-day itinerary and plan your trek with Asgard Rinjani.
+  socialImage:
+    discriminant: existing
+    value: images/optimized/package-trn10.webp
+  socialImageAlt: Dramatic mountain landscape on the Sembalun to Torean route of Mount Rinjani

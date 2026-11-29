@@ -5,9 +5,12 @@ interface Detail {
 }
 
 import { getGalleryImageVariants } from "../data/galleryImageVariants";
+import type { Booking } from "../lib/site-content";
 
 interface Props {
-  packageId?: string;
+  packageId: string;
+  booking: Booking;
+  businessName: string;
   title: string;
   heading: string;
   route: string;
@@ -18,20 +21,10 @@ interface Props {
   gallery: { src: string; alt: string }[];
   galleryTitle: string;
   galleryDescription: string;
-  bookingHref: string;
   details: Detail[];
 }
 
-const { packageId: providedPackageId, title, heading, route, subtitle, note, heroImage, heroAlt, gallery, galleryTitle, galleryDescription, bookingHref, details } = Astro.props;
-const packageIdsByImage: Record<string, string> = {
-  "/asgard-rinjani-trekking/images/optimized/package-trn10.webp": "torean",
-  "/asgard-rinjani-trekking/images/optimized/package-senaru09.webp": "senaru-crater-rim",
-  "/asgard-rinjani-trekking/images/optimized/package-ss03.webp": "second-summit",
-  "/asgard-rinjani-trekking/images/optimized/package-summit12.webp": "summit",
-  "/asgard-rinjani-trekking/images/optimized/package-smbln05.webp": "sembalun-senaru",
-  "/asgard-rinjani-trekking/images/optimized/package-trn03.webp": "4d3n-rinjani",
-};
-const packageId = providedPackageId ?? packageIdsByImage[heroImage] ?? "";
+const { packageId, booking, businessName, title, heading, route, subtitle, note, heroImage, heroAlt, gallery, galleryTitle, galleryDescription, details } = Astro.props;
 const detailValue = (label: string) => details.find((item) => item.label.toLowerCase() === label.toLowerCase())?.value ?? "Confirm with our team";
 const photos = [{ src: heroImage, alt: heroAlt }, ...gallery.filter((photo) => photo.src !== heroImage)].map((photo) => ({ ...photo, ...getGalleryImageVariants(photo.src) }));
 ---
@@ -49,7 +42,7 @@ const photos = [{ src: heroImage, alt: heroAlt }, ...gallery.filter((photo) => p
           <div class="gallery-stage">
             <figure class="package-photo-frame">
               <img class="package-photo" src={heroImage} alt={heroAlt} fetchpriority="high" decoding="async" />
-              <figcaption>Asgard Rinjani Trekking <span>·</span> {detailValue("Duration")}</figcaption>
+              <figcaption>{businessName} <span>·</span> {detailValue("Duration")}</figcaption>
             </figure>
             <button class="gallery-arrow gallery-previous" type="button" data-gallery-previous aria-label="Previous package photo"><span aria-hidden="true">‹</span></button>
             <span class="gallery-counter" aria-live="polite">1 / {photos.length}</span>
@@ -64,7 +57,7 @@ const photos = [{ src: heroImage, alt: heroAlt }, ...gallery.filter((photo) => p
           </div>
         </section>
         <nav class="package-intro-actions" aria-label="Package actions">
-          <a class="package-action-primary" href="#booking-options">View tour options <span aria-hidden="true">↓</span></a>
+          <a class="package-action-primary" href="#booking-options">{booking.viewOptionsCta} <span aria-hidden="true">↓</span></a>
         </nav>
     </header>
 
@@ -74,7 +67,7 @@ const photos = [{ src: heroImage, alt: heroAlt }, ...gallery.filter((photo) => p
 
     <section class="package-booking" id="booking-options" aria-label="Package booking information">
       <div class="booking-card">
-        <p class="booking-card-kicker">Your Rinjani journey</p>
+        <p class="booking-card-kicker">{booking.packageCardKicker}</p>
         <h2>{title}</h2>
         <dl class="booking-facts">
           <div><dt>Duration</dt><dd>{detailValue("Duration")}</dd></div>
@@ -83,32 +76,32 @@ const photos = [{ src: heroImage, alt: heroAlt }, ...gallery.filter((photo) => p
           <div><dt>Finishing point</dt><dd>{detailValue("Finishing point")}</dd></div>
           <div><dt>Maximum elevation</dt><dd>{detailValue("Maximum elevation")}</dd></div>
           <div><dt>Camping location</dt><dd>{detailValue("Camping location")}</dd></div>
-          <div><dt>Group / private</dt><dd>Ask us about available group dates and private options.</dd></div>
+          <div><dt>Group / private</dt><dd>{booking.groupPrivateText}</dd></div>
         </dl>
         <section class="price-options" aria-label="Tour pricing options">
           <article class="price-option">
-            <h3 class="price-option-heading price-option-heading-green">Trek Only</h3>
+            <h3 class="price-option-heading price-option-heading-green">{booking.trekOnly.label}</h3>
             <div class="price-option-body">
-              <p class="price-option-description">Includes trekking transfers between the Senaru office and the trek starting and ending points. Pickup and drop-off from other locations in Lombok are not included.</p>
-              <p class="price-value"><strong>Contact for pricing</strong><span>per person</span></p>
+              <p class="price-option-description">{booking.trekOnly.description}</p>
+              <p class="price-value"><strong>{booking.priceText}</strong><span>{booking.priceUnit}</span></p>
             </div>
           </article>
           <article class="price-option">
-            <h3 class="price-option-heading price-option-heading-blue"><span>Trek + Transportation</span><em class="recommended-choice">A Recommended Choice</em></h3>
+            <h3 class="price-option-heading price-option-heading-blue"><span>{booking.trekTransportation.label}</span><em class="recommended-choice">{booking.recommendedLabel}</em></h3>
             <div class="price-option-body">
-              <p class="price-option-description">Includes trekking transfers, plus pickup from your accommodation or chosen location in Lombok to our Senaru office and return drop-off after the trek.</p>
-              <p class="price-value"><strong>Contact for pricing</strong><span>per person</span></p>
+              <p class="price-option-description">{booking.trekTransportation.description}</p>
+              <p class="price-value"><strong>{booking.priceText}</strong><span>{booking.priceUnit}</span></p>
             </div>
           </article>
         </section>
-        <button class="booking-card-button" type="button" data-booking-open data-booking-package={packageId} aria-haspopup="dialog" aria-controls="booking-modal">Check availability <span aria-hidden="true">↗</span></button>
-        <p class="booking-card-note">Our team will confirm availability, route arrangements, and package details.</p>
+        <button class="booking-card-button" type="button" data-booking-open data-booking-package={packageId} aria-haspopup="dialog" aria-controls="booking-modal">{booking.checkAvailabilityCta} <span aria-hidden="true">↗</span></button>
+        <p class="booking-card-note">{booking.bookingCardNote}</p>
       </div>
     </section>
   </div>
   <div class="mobile-booking-bar" aria-label="Quick booking">
-    <p><strong>Contact for pricing</strong><span>per person</span></p>
-    <button type="button" data-booking-open data-booking-package={packageId} aria-haspopup="dialog" aria-controls="booking-modal" aria-label={`Check availability for ${title}`}>Check availability <span aria-hidden="true">↗</span></button>
+    <p><strong>{booking.priceText}</strong><span>{booking.priceUnit}</span></p>
+    <button type="button" data-booking-open data-booking-package={packageId} aria-haspopup="dialog" aria-controls="booking-modal" aria-label={`${booking.checkAvailabilityCta} for ${title}`}>{booking.checkAvailabilityCta} <span aria-hidden="true">↗</span></button>
   </div>
 </main>
 

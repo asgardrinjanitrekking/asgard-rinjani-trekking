@@ -4,17 +4,25 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
 import BookingModal from "../components/BookingModal.astro";
-import { site } from "../data/site";
+import { loadBooking, loadContact, loadPackagePresentations, type Booking, type Contact, type PackagePresentation } from "../lib/site-content";
 
 interface Props {
-  title?: string;
-  description?: string;
-  ogImage?: string;
-  ogImageAlt?: string;
+  title: string;
+  description: string;
+  ogImage: string;
+  ogImageAlt: string;
+  contact?: Contact;
+  booking?: Booking;
+  packages?: PackagePresentation[];
+  breadcrumbLabel?: string;
 }
 
-const title = Astro.props.title ?? `${site.name} | Mount Rinjani Lombok`;
-const description = Astro.props.description ?? site.description;
+const { title, description, ogImage, ogImageAlt } = Astro.props;
+const [contact, booking, packages] = await Promise.all([
+  Astro.props.contact ?? loadContact(),
+  Astro.props.booking ?? loadBooking(),
+  Astro.props.packages ?? loadPackagePresentations(import.meta.env.BASE_URL),
+]);
 const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
 const routePath = Astro.url.pathname.startsWith(`${basePath}/`)
   ? Astro.url.pathname.slice(basePath.length)
@@ -24,47 +32,38 @@ const canonicalUrl = new URL(
   `${basePath}/${pagePath}${pagePath ? "/" : ""}`,
   Astro.site ?? Astro.url,
 ).href;
-const ogImage = Astro.props.ogImage ?? `${basePath}/images/optimized/hero-hotsprings02.webp`;
-const ogImageAlt = Astro.props.ogImageAlt ?? "Natural hot springs beside Segara Anak Lake on Mount Rinjani";
 const ogImageUrl = new URL(ogImage, Astro.site ?? Astro.url).href;
 const websiteUrl = new URL(`${basePath}/`, Astro.site ?? Astro.url).href;
 const travelAgencyId = `${websiteUrl}#travel-agency`;
-const packageNames: Record<string, string> = {
-  "2d1n-crater-rim": "Senaru Crater Rim",
-  "2d1n-second-summit": "Second Summit",
-  "2d1n-summit": "Mount Rinjani Summit",
-  "3d2n-sembalun-senaru": "Sembalun to Senaru",
-  "3d2n-torean": "Sembalun to Torean",
-  "4d3n-rinjani": "Grand Rinjani",
-};
+const breadcrumbLabel = Astro.props.breadcrumbLabel;
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "TravelAgency",
       "@id": travelAgencyId,
-      name: site.name,
+      name: contact.businessName,
       url: websiteUrl,
       logo: new URL(`${basePath}/images/logoweb.png`, Astro.site ?? Astro.url).href,
-      telephone: site.phone,
-      email: site.email,
-      address: site.address,
+      telephone: contact.phone,
+      email: contact.email,
+      address: contact.address,
     },
     ...(pagePath === ""
       ? [{
           "@type": "WebSite",
           "@id": `${websiteUrl}#website`,
-          name: site.name,
+          name: contact.businessName,
           url: websiteUrl,
           publisher: { "@id": travelAgencyId },
         }]
       : []),
-    ...(packageNames[pagePath]
+    ...(breadcrumbLabel
       ? [{
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: websiteUrl },
-            { "@type": "ListItem", position: 2, name: packageNames[pagePath], item: canonicalUrl },
+            { "@type": "ListItem", position: 2, name: breadcrumbLabel, item: canonicalUrl },
           ],
         }]
       : []),
@@ -90,6 +89,7 @@ const structuredData = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
@@ -98,14 +98,14 @@ const structuredData = {
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <meta name="generator" content={Astro.generator} />
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}></script>
     <title>{title}</title>
   </head>
   <body>
-    <Header />
+    <Header {contact} />
     <slot />
-    <Footer />
-    <WhatsAppButton />
-    <BookingModal />
+    <Footer {contact} {packages} />
+    <WhatsAppButton {contact} />
+    <BookingModal {contact} {booking} {packages} />
   </body>
 </html>

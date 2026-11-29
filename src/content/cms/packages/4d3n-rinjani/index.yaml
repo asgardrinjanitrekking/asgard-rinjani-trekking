@@ -1,0 +1,289 @@
+slug: Grand Rinjani Trekking - 4 Days 3 Nights
+title: Grand Rinjani Trekking - 4 Days 3 Nights
+heroHeading: Grand Rinjani
+heroRoute: Multi-day Mount Rinjani route · trailheads and stages to be confirmed
+breadcrumbLabel: Grand Rinjani
+bookingId: 4d3n-rinjani
+subtitle: Four days. Three nights. An extended journey across Rinjani’s changing mountain world.
+note: Route details and operating conditions are confirmed with our team before booking.
+heroMedia:
+  image:
+    discriminant: existing
+    value: images/optimized/package-trn03.webp
+  alt: Mount Rinjani mountain landscape above the clouds
+listingCard:
+  title: Grand Rinjani
+  description: >-
+    An extended Mount Rinjani adventure to discover its extraordinary natural beauty, with more time at
+    the lake, hot springs, and rim.
+  route: Extended Mount Rinjani
+  duration: 4 Days 3 Nights
+  difficulty: Challenging
+  image:
+    discriminant: existing
+    value: images/optimized/package-trn03.webp
+  imageAlt: Grand Rinjani trekking landscape on Extended Mount Rinjani
+bookingPresentation:
+  title: Mount Rinjani Trekking 4 Days 3 Nights
+  route: Extended Mount Rinjani
+  duration: 4 Days 3 Nights
+  image:
+    discriminant: existing
+    value: images/optimized/package-trn03.webp
+galleryHeading: The mountain, unfolding.
+galleryDescription: A glimpse of the Rinjani landscapes found across the route.
+gallery:
+  - image:
+      discriminant: existing
+      value: images/optimized/hero-hotsprings02.webp
+    alt: Hot springs along the Mount Rinjani trekking route
+  - image:
+      discriminant: existing
+      value: images/scr01.jpg
+    alt: Mount Rinjani scenery along the trekking route
+  - image:
+      discriminant: existing
+      value: images/danau14.jpg
+    alt: Segara Anak Lake on Mount Rinjani
+details:
+  - label: Duration
+    value: 4 Days / 3 Nights
+  - label: Starting point
+    value: To be confirmed for your route
+  - label: Finishing point
+    value: To be confirmed for your route
+  - label: Difficulty
+    value: To be confirmed with your guide
+  - label: Maximum elevation
+    value: Confirm with the team for your dates
+  - label: Camping location
+    value: Confirm with the team for your dates
+highlights:
+  - Four days and three nights for an extended Mount Rinjani journey
+  - More time to experience the mountain along the route confirmed for your dates
+  - Summit, crater-rim, or Segara Anak visits only where included in the confirmed itinerary
+highlightsPresentation:
+  eyebrow: At a glance
+  heading: Made for the <em>long way through.</em>
+itineraryPresentation:
+  eyebrow: Four days on the mountain
+  heading: The outline of <em>an expedition.</em>
+  introduction: >-
+    This is a planning outline. Exact timing, stops, camps, and activities depend on the confirmed
+    operator itinerary and conditions.
+  timelineHeading: Approximate Timeline
+facilitiesPresentation:
+  inclusionsEyebrow: Plan with clarity
+  inclusionsHeading: <em>Inclusions.</em>
+  inclusionsIntroduction: >-
+    Review the services and equipment associated with the trek. Confirm the final written inclusions for
+    your dates and selected booking option before departure.
+  exclusionsEyebrow: Plan with clarity
+  exclusionsHeading: <em>Exclusions.</em>
+  exclusionsIntroduction: >-
+    The following items are not included unless they are specifically confirmed in writing with your
+    booking.
+additionalInformationPresentation:
+  eyebrow: Plan with confidence
+  heading: Important Information <em>Before Your Trek.</em>
+  introduction: >-
+    Routes, schedules, and operating plans can change with mountain conditions and park guidance. Confirm
+    the final meeting point, route, camping plan, packing list, and package arrangements with our team
+    before departure.
+faqPresentation:
+  eyebrow: Frequently Asked Questions
+  heading: Everything You Need to <em>Know.</em>
+  introduction: A few helpful details as you prepare for the Grand Rinjani Trek.
+overview:
+  eyebrow: The journey
+  heading: A longer journey through <em>Rinjani.</em>
+itinerary:
+  - day: Day 0
+    title: Arrival in Senaru & Pre-Trek Preparation
+    arrival:
+      pickupSchedule:
+        - location: Kuta Lombok
+          time: 09:00 AM or 04:00–05:00 PM
+        - location: Senggigi / Mataram
+          time: 10:00–11:00 AM or 04:00 PM
+        - location: Tetebatu / Pringgasela
+          time: 09:00–10:00 AM
+        - location: Bangsal Harbor / Gili Islands
+          time: Around 11:30 AM (following your boat arrival)
+      transferTimes:
+        - location: Lombok International Airport (LOP) / Lembar Harbor
+          time: Approximately 3.5 hours
+        - location: Mataram / Senggigi
+          time: Approximately 2 hours
+        - location: Bangsal Harbor
+          time: Approximately 1 hour 25 minutes
+        - location: Kuta Lombok / Tetebatu
+          time: Approximately 4 hours
+        - location: Labuan Lombok (Kayangan Harbor)
+          time: Approximately 2 hours
+  - day: Day 1
+    title: 'Day 1: Sembalun Village to Sembalun Crater Rim'
+    paragraphs:
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+    timeline:
+      - time: 07:00 AM
+      - time: 07:45 AM
+      - time: 08:30 AM
+      - time: 12:15 PM
+      - time: 01:15 PM
+      - time: 02:15 PM
+      - time: 05:30 PM
+      - time: 06:30 PM
+  - day: Day 2
+    title: 'Day 2: Mount Rinjani Summit Trek – Sunrise & Segara Anak Lake'
+    paragraphs:
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+    timeline:
+      - time: 02:00 AM
+      - time: 02:30 AM
+      - time: 05:30 AM
+      - time: 07:00 AM
+      - time: 09:00 AM
+      - time: 10:00 AM
+      - time: 01:00 PM
+      - time: 03:00 PM
+      - time: Evening
+  - day: Day 3
+    title: 'Day 3: Segara Anak Lake to Senaru Crater Rim'
+    paragraphs:
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+    timeline:
+      - time: 08:00 AM
+      - time: 12:00 PM
+      - time: 01:00 PM
+      - time: 05:00 PM
+      - time: 06:30 PM
+  - day: Day 4
+    title: 'Day 4: Senaru Crater Rim to Senaru Village'
+    paragraphs:
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+    timeline:
+      - time: 07:30 AM
+      - time: 08:30 AM
+      - time: Midday
+      - time: 01:30–03:30 PM
+itineraryTimingNote:
+  heading: Important Notes
+  items:
+    - >-
+      Trekking schedules are approximate and may vary depending on weather conditions, trail conditions,
+      and the group's trekking pace.
+    - >-
+      The summit ascent and the climb from Segara Anak Lake to Senaru Crater Rim involve challenging
+      sections. Appropriate physical preparation and previous trekking experience are recommended.
+    - >-
+      Trekking poles are recommended, particularly during steep ascents and long descents. Complimentary
+      trekking poles may be available from Asgard Rinjani Trekking, subject to availability.
+    - >-
+      Please allow flexibility in your onward travel plans, as arrival times in Senaru may vary depending
+      on trekking conditions.
+    - >-
+      Visits to Segara Anak Lake and the natural hot springs are subject to prevailing mountain
+      conditions and applicable Mount Rinjani National Park regulations.
+inclusionGroups:
+  - title: Trekking Services
+    items:
+      - Trekking guide and porter support for shared camping equipment, food, and cooking supplies.
+      - Mount Rinjani National Park permits and entrance tickets, as confirmed for your departure.
+      - >-
+        Round-trip trekking transfers: Transfer from the Senaru trekking office to Sembalun Village on
+        Day 1, and return transfer from Senaru Village to the Senaru trekking office on Day 4.
+  - title: Meals and Drinks
+    items:
+      - >-
+        Meals shown in the itinerary: Day 1 lunch and dinner; Day 2 breakfast, lunch, and dinner; Day 3
+        breakfast, lunch, and dinner; Day 4 breakfast and lunch.
+      - >-
+        Drinking water, fresh fruit, tea, and coffee during the trek, subject to the final written
+        package confirmation.
+  - title: Camping Equipment
+    items:
+      - >-
+        Mountain camping equipment for the three overnight camps, including tents, sleeping bags,
+        mattresses, and pillows.
+      - >-
+        Shared cooking and dining equipment and a portable toilet tent at camp, subject to the final
+        written package confirmation.
+  - title: Complimentary Trekking Equipment
+    items:
+      - >-
+        Warm jackets, trekking poles, headlamps, and gloves may be available to borrow at no extra
+        charge, subject to availability. Request items in advance and confirm availability with Asgard
+        Rinjani Trekking.
+exclusionGroups:
+  - title: Personal Expenses
+    items:
+      - Personal purchases and expenses not listed in the confirmed package inclusions or trek itinerary.
+  - title: Personal Trekking Equipment
+    items:
+      - >-
+        Personal clothing, footwear, and trekking equipment. Complimentary equipment loans, if available,
+        are limited to the items and availability confirmed by the team.
+  - title: Accommodation
+    items:
+      - >-
+        Accommodation before and after the trekking program is not included in the package price. Guests
+        are responsible for arranging their own hotel or guesthouse in Lombok. If you need accommodation
+        recommendations, please contact our team in advance.
+  - title: Tips and Gratuities
+    items:
+      - >-
+        Tips or gratuities for guides, porters, drivers, or other service providers are not included and
+        are at the guest’s discretion.
+  - title: Other Exclusions
+    items:
+      - >-
+        Flights to and from Lombok, travel insurance, personal luggage porter service, and any service or
+        cost not expressly listed in the confirmed package inclusions.
+additionalInformation:
+  - heading: What to Bring
+  - heading: Free Trekking Equipment
+  - heading: Additional Information
+  - heading: Why Choose Asgard Rinjani Trekking?
+faq:
+  - question: What is the Grand Rinjani Trek?
+  - question: How physically demanding is the four-day trek?
+  - question: Where does the trek start and finish?
+  - question: Are the summit and Segara Anak Lake included?
+  - question: What personal equipment should I bring?
+  - question: What is included in the package?
+  - question: Can weather or operations change the itinerary?
+  - question: How do I book, and are private groups possible?
+seo:
+  seoTitle: Grand Rinjani Trek | 4 Days, 3 Nights | Asgard
+  seoDescription: >-
+    Take four days to explore Mount Rinjani on the Grand Rinjani trek. Review the itinerary and package
+    details, then contact Asgard to plan your departure.
+  socialImage:
+    discriminant: existing
+    value: images/optimized/package-trn03.webp
+  socialImageAlt: Mount Rinjani mountain landscape above the clouds on the Grand Rinjani route

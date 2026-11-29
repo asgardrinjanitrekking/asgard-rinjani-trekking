@@ -1,0 +1,251 @@
+slug: Mount Rinjani Second Summit Trekking - 2 Days 1 Night
+title: Mount Rinjani Second Summit Trekking - 2 Days 1 Night
+heroHeading: Second Summit
+heroRoute: Second Summit route · exact trail and stops to be confirmed
+breadcrumbLabel: Second Summit
+bookingId: second-summit
+subtitle: Two days. One night. A two-day, one-night journey into Mount Rinjani.
+note: Route details and operating conditions are confirmed with our team before booking.
+heroMedia:
+  image:
+    discriminant: existing
+    value: images/optimized/package-ss03.webp
+  alt: Mount Rinjani summit ridge above the clouds
+listingCard:
+  title: Second Summit
+  description: >-
+    Discover another incredible mountain adventure with spectacular views and a quieter ridgeline
+    experience.
+  route: Second Summit Route
+  duration: 2 Days 1 Night
+  difficulty: Moderate to challenging
+  image:
+    discriminant: existing
+    value: images/optimized/package-ss03.webp
+  imageAlt: Second Summit trekking landscape on Second Summit Route
+bookingPresentation:
+  title: Mount Rinjani Second Summit Trekking 2 Days 1 Night
+  route: Second Summit Route
+  duration: 2 Days 1 Night
+  image:
+    discriminant: existing
+    value: images/optimized/package-ss03.webp
+galleryHeading: The mountain, unfolding.
+galleryDescription: A glimpse of the Rinjani landscapes found across the route.
+gallery:
+  - image:
+      discriminant: existing
+      value: images/ss12.jpg
+    alt: Mount Rinjani volcanic landscape on the Second Summit route
+  - image:
+      discriminant: existing
+      value: images/ss09.jpg
+    alt: Mountain trail across Rinjani's high volcanic terrain
+  - image:
+      discriminant: existing
+      value: images/ss06.jpg
+    alt: Scenic highland view along the Rinjani Second Summit route
+details:
+  - label: Duration
+    value: 2 Days · 1 Night
+  - label: Starting point
+    value: To be confirmed for your route
+  - label: Finishing point
+    value: To be confirmed for your route
+  - label: Difficulty
+    value: To be confirmed with your guide
+  - label: Maximum elevation
+    value: Confirm with the team for your dates
+  - label: Camping location
+    value: Confirm with the team for your dates
+highlights:
+  - A two-day, one-night Mount Rinjani journey
+  - An overnight stay on the mountain; campsite to be confirmed
+  - A closer look at Rinjani's volcanic landscape, subject to weather and visibility
+highlightsPresentation:
+  eyebrow: At a glance
+  heading: Made for the <em>mountain in view.</em>
+itineraryPresentation:
+  eyebrow: Two days on the mountain
+  heading: The outline of <em>a summit journey.</em>
+  introduction: >-
+    This is a planning outline. Exact timing, trail, camp, and activities depend on the confirmed
+    operator itinerary and conditions.
+  timelineHeading: Approximate Timeline
+facilitiesPresentation:
+  inclusionsEyebrow: Plan with clarity
+  inclusionsHeading: <em>Inclusions.</em>
+  inclusionsIntroduction: >-
+    Review the services and equipment associated with the trek. Confirm the final written inclusions for
+    your dates and selected booking option before departure.
+  exclusionsEyebrow: Plan with clarity
+  exclusionsHeading: <em>Exclusions.</em>
+  exclusionsIntroduction: >-
+    The following items are not included unless they are specifically confirmed in writing with your
+    booking.
+additionalInformationPresentation:
+  eyebrow: Plan with confidence
+  heading: Important Information <em>Before Your Trek.</em>
+  introduction: >-
+    Routes, schedules, and operating plans can change with mountain conditions and park guidance. Confirm
+    the final meeting point, route, camping plan, packing list, and package arrangements with our team
+    before departure.
+faqPresentation:
+  eyebrow: Frequently Asked Questions
+  heading: Everything You Need to <em>Know.</em>
+  introduction: A few helpful details as you prepare for the Second Summit Trek.
+routeShowcase:
+  eyebrow: EXPLORE MOUNT RINJANI
+  heading: Explore Your Rinjani Route
+  description: >-
+    Trace the Second Summit route across Rinjani’s highland terrain, with the trail and viewpoints
+    revealed along the way.
+overview:
+  eyebrow: The journey
+  heading: A journey to <em>the high ridges.</em>
+itinerary:
+  - day: Day 0
+    title: Arrival in Senaru & Pre-Trek Preparation
+    arrival:
+      pickupSchedule:
+        - location: Kuta Lombok
+          time: 09:00 AM or 04:00–05:00 PM
+        - location: Senggigi / Mataram
+          time: 10:00–11:00 AM or 04:00 PM
+        - location: Tetebatu / Pringgasela
+          time: 09:00–10:00 AM
+        - location: Bangsal Harbor / Gili Islands
+          time: Around 11:30 AM (following your boat arrival)
+      transferTimes:
+        - location: Lombok International Airport (LOP) / Lembar Harbor
+          time: Approximately 3.5 hours
+        - location: Mataram / Senggigi
+          time: Approximately 2 hours
+        - location: Bangsal Harbor
+          time: Approximately 1 hour 25 minutes
+        - location: Kuta Lombok / Tetebatu
+          time: Approximately 4 hours
+        - location: Labuan Lombok (Kayangan Harbor)
+          time: Approximately 2 hours
+  - day: Day 1
+    title: 'Day 1: Senaru Village to Senaru Crater Rim'
+    paragraphs:
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+    timeline:
+      - time: 07:30 AM
+      - time: 08:30 AM
+      - time: 10:15 AM
+      - time: 12:00 PM
+      - time: 01:00 PM
+      - time: 03:30 PM
+      - time: 05:30 PM
+  - day: Day 2
+    title: 'Day 2: Second Summit (3,126 m) – Return to Senaru Village'
+    paragraphs:
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+    timeline:
+      - time: 03:30 AM
+      - time: 04:15 AM
+      - time: 06:00 AM
+      - time: 07:00 AM
+      - time: 08:00 AM
+      - time: 09:00 AM
+      - time: 11:30 AM
+      - time: 12:45 PM
+      - time: 01:45 PM
+      - time: 02:00 PM onwards
+inclusionGroups:
+  - title: Trekking Services
+    items:
+      - >-
+        Professional trekking guide and porter support for shared camping equipment, food, and cooking
+        supplies throughout the trek.
+      - Mount Rinjani National Park permits and entrance tickets, as confirmed for your departure.
+      - >-
+        Round-trip trekking transfers: Transfer from the Senaru meeting point to Senaru Trekking Gate on
+        Day 1, and return transfer from the Senaru trekking exit at Jebak Gawah to the Senaru meeting
+        point on Day 2.
+  - title: Meals and Drinks
+    items:
+      - 'Meals shown in the itinerary: Day 1 lunch and dinner; Day 2 breakfast and lunch.'
+      - >-
+        Drinking water, fresh fruit, tea, and coffee during the trek, subject to the final written
+        package confirmation.
+  - title: Camping Equipment
+    items:
+      - >-
+        Mountain camping equipment for one overnight camp, including tents, sleeping bags, mattresses,
+        and pillows.
+      - >-
+        Shared cooking and dining equipment and a portable toilet tent at camp, subject to the final
+        written package confirmation.
+  - title: Complimentary Trekking Equipment
+    items:
+      - >-
+        Warm jackets, trekking poles, headlamps, and gloves may be available to borrow at no extra
+        charge, subject to availability. Request items in advance and confirm availability with Asgard
+        Rinjani Trekking.
+exclusionGroups:
+  - title: Personal Expenses
+    items:
+      - Personal purchases and expenses not listed in the confirmed package inclusions or trek itinerary.
+  - title: Personal Trekking Equipment
+    items:
+      - >-
+        Personal clothing, footwear, and trekking equipment. Complimentary equipment loans, if available,
+        are limited to the items and availability confirmed by the team.
+  - title: Accommodation
+    items:
+      - >-
+        Accommodation before and after the trekking program is not included in the package price. Guests
+        are responsible for arranging their own hotel or guesthouse in Lombok. If you need accommodation
+        recommendations, please contact our team in advance.
+  - title: Tips and Gratuities
+    items:
+      - >-
+        Tips or gratuities for guides, porters, drivers, or other service providers are not included and
+        are at the guest’s discretion.
+  - title: Other Exclusions
+    items:
+      - >-
+        Flights to and from Lombok, travel insurance, personal luggage porter service, and any service or
+        cost not expressly listed in the confirmed package inclusions.
+additionalInformation:
+  - heading: What to Bring
+  - heading: Free Trekking Equipment
+  - heading: Additional Information
+  - heading: Why Choose Asgard Rinjani Trekking?
+faq:
+  - question: What is the Second Summit Trek?
+  - question: How challenging is the Second Summit route?
+  - question: Where does the trek start and finish?
+  - question: Do I need previous trekking experience?
+  - question: What should I bring?
+  - question: Are meals and camping equipment included?
+  - question: Can the itinerary change because of weather?
+routeMap:
+  image:
+    discriminant: existing
+    value: images/rinjani map/Rinjani Second Summit Route Map.png
+  alt: Rinjani Second Summit trekking route map
+  caption: RINJANI SECOND SUMMIT ROUTE
+seo:
+  seoTitle: Rinjani Second Summit Trek | 2 Days, 1 Night | Asgard
+  seoDescription: >-
+    Plan a two-day, one-night trek to Mount Rinjani’s Second Summit. Review the route outline, package
+    inclusions and booking details with Asgard Rinjani Trekking.
+  socialImage:
+    discriminant: existing
+    value: images/optimized/package-ss03.webp
+  socialImageAlt: Mount Rinjani summit ridge above the clouds on the Second Summit route

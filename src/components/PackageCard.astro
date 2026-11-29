@@ -7,15 +7,17 @@ interface Props {
   route: string;
   difficulty: string;
   image: string;
+  imageAlt: string;
+  bookLabel: string;
   detailHref: string;
 }
 
-const { bookingId, title, duration, summary, route, difficulty, image, detailHref } = Astro.props;
+const { bookingId, title, duration, summary, route, difficulty, image, imageAlt, bookLabel, detailHref } = Astro.props;
 ---
 
 <article class="card">
   <div class="media">
-    <img src={image} alt={`${title} trekking landscape on ${route}`} loading="lazy" decoding="async" width="1200" height="800" />
+    <img src={image} alt={imageAlt} loading="lazy" decoding="async" width="1200" height="800" />
     <span class="badge">{duration}</span>
   </div>
   <div class="body">
@@ -24,7 +26,7 @@ const { bookingId, title, duration, summary, route, difficulty, image, detailHre
     <p class="summary">{summary}</p>
     <p class="meta">Difficulty <span aria-hidden="true">·</span> {difficulty}</p>
     <a class="btn btn-ghost btn-full" href={detailHref}>View package</a>
-    <button class="btn btn-gold btn-full" type="button" data-booking-open data-booking-package={bookingId} aria-haspopup="dialog" aria-controls="booking-modal">Book this trek</button>
+    <button class="btn btn-gold btn-full" type="button" data-booking-open data-booking-package={bookingId} aria-haspopup="dialog" aria-controls="booking-modal">{bookLabel}</button>
   </div>
 </article>
 

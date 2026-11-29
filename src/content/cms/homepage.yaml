@@ -1,0 +1,237 @@
+hero:
+  eyebrow: Lombok · Indonesia
+  elevation: "3,726\_m"
+  heading: Above the ordinary.<br /><em>Into the wild.</em>
+  description: >-
+    Discover Mount Rinjani with {businessName}. A remarkable mountain, a thoughtful local team, and a
+    journey that stays with you.
+  packagesLinkLabel: Discover the journeys
+  aboutLinkLabel: About Us
+  scrollLabel: Scroll to explore
+heroSlides:
+  - image:
+      discriminant: existing
+      value: images/optimized/hero-hotsprings02.webp
+    alt: Natural hot springs beside Segara Anak Lake
+  - image:
+      discriminant: existing
+      value: images/optimized/hero-senaru02.webp
+    alt: Mountain scenery along the Senaru trekking route
+  - image:
+      discriminant: existing
+      value: images/optimized/hero-trn08.webp
+    alt: Mount Rinjani landscape along the Torean traverse
+  - image:
+      discriminant: existing
+      value: images/optimized/hero-smbln04.webp
+    alt: Open highlands along the Sembalun trekking route
+  - image:
+      discriminant: existing
+      value: images/optimized/hero-smbln02.webp
+    alt: Mountain panorama in the Sembalun highlands
+introduction:
+  eyebrow: Welcome to Asgard
+  heading: A mountain of<br /><em>another world.</em>
+  paragraphs:
+    - Some journeys are measured in distance. The best ones are measured in what they leave behind.
+    - >-
+      From Sembalun's open highlands to the still waters of Segara Anak, Rinjani reveals a different
+      world with every step. We are here to help you experience it with care, confidence, and a deep
+      respect for the mountain.
+  linkLabel: Meet your local team
+about:
+  eyebrow: Local knowledge. Meaningful journeys.
+  heading: About Asgard<br /><em>Rinjani Trekking</em>
+  paragraphs:
+    - >-
+      We are a local trekking team from Lombok, Indonesia, dedicated to creating unforgettable Mount
+      Rinjani adventures through authentic experiences, professional guidance, and responsible tourism.
+  image:
+    discriminant: existing
+    value: images/senaru01.jpg
+  imageAlt: Local trekking team and guests gathered at a mountain campsite at sunset
+  imageCaption: Rinjani, shared
+  imageLocation: Lombok, Indonesia
+  values:
+    - title: Experienced Local Trekking Guide
+      description: >-
+        Explore Mount Rinjani with experienced local guides who know the mountain, its trails, and local
+        culture.
+    - title: Small Group Trekking Experience
+      description: >-
+        Enjoy a more personal trekking experience with small groups and better attention throughout your
+        journey.
+    - title: Eco-Friendly & Responsible Trekking
+      description: >-
+        We respect nature, minimize waste, and promote responsible trekking practices to protect Mount
+        Rinjani.
+    - title: Personal Service
+      description: >-
+        Every journey is different. We organize trekking experiences according to your needs and
+        preferences.
+  closingEyebrow: Your mountain story begins here
+  closingHeading: Explore Mount Rinjani <em>With Us</em>
+  closingDescription: >-
+    Discover breathtaking landscapes, unforgettable adventures, and the beauty of Mount Rinjani with our
+    local trekking team.
+  closingLinkLabel: Explore Mount Rinjani trekking packages
+reasons:
+  eyebrow: Why Asgard
+  heading: The difference is <em>in every detail.</em>
+  items:
+    - numberLabel: 01 / LOCAL KNOWLEDGE
+      title: At home on the mountain
+      description: Guides from Lombok who read weather, trail, and tempo with lived experience.
+    - numberLabel: 02 / THOUGHTFUL PACE
+      title: Summit with intention
+      description: Carefully timed departures, acclimatisation, and support for the 3,726 m ascent.
+    - numberLabel: 03 / CONSIDERED COMFORT
+      title: Room to take it in
+      description: Refined camp details, generous meals, and an unhurried mountain rhythm.
+featuredPackageSlugs:
+  - 3d2n-torean
+  - 2d1n-crater-rim
+  - 2d1n-second-summit
+  - 2d1n-summit
+  - 3d2n-sembalun-senaru
+  - 4d3n-rinjani
+packagesPresentation:
+  eyebrow: Find your way up
+  heading: Journeys into <em>Rinjani.</em>
+  description: >-
+    Six ways to experience the mountain, from a crater-rim escape to a full traverse through its most
+    unforgettable landscapes.
+galleryPresentation:
+  eyebrow: The mountain, in moments
+  heading: Rinjani, as it is <em>lived.</em>
+  description: Summit light, crater water, volcanic slopes, and the long walk home.
+gallery:
+  - image:
+      discriminant: existing
+      value: images/summit.jpg
+    alt: Mount Rinjani summit ridge above the clouds
+    shape: gallery-tall
+  - image:
+      discriminant: existing
+      value: images/gallery-segara-anak.jpg
+    alt: Segara Anak crater lake from the Rinjani rim
+  - image:
+      discriminant: existing
+      value: images/gallery-crater-sunset.jpg
+    alt: Sunset light over Segara Anak
+  - image:
+      discriminant: existing
+      value: images/rinjani-wiki-3.jpg
+    alt: Barujari cone rising from Segara Anak lake
+  - image:
+      discriminant: existing
+      value: images/rinjani-wiki-1.jpg
+    alt: Trekker on the Rinjani summit with crater views
+  - image:
+      discriminant: existing
+      value: images/rinjani-wiki-2.jpg
+    alt: Clouds moving across the Rinjani slopes
+  - image:
+      discriminant: existing
+      value: images/danau01.jpg
+    alt: Wide view across Segara Anak Lake in Rinjani's volcanic caldera
+  - image:
+      discriminant: existing
+      value: images/danau03.jpg
+    alt: Mountain scenery surrounding the waters of Segara Anak
+  - image:
+      discriminant: existing
+      value: images/danau06.jpg
+    alt: Rinjani crater lake framed by steep volcanic slopes
+  - image:
+      discriminant: existing
+      value: images/hotsprings01.jpg
+    alt: Natural hot springs beside Segara Anak Lake
+  - image:
+      discriminant: existing
+      value: images/hotsprings03.jpg
+    alt: Trekking guests relaxing at Rinjani's natural hot springs
+  - image:
+      discriminant: existing
+      value: images/smbln03.jpg
+    alt: Trekking trail crossing the open highlands of Sembalun
+  - image:
+      discriminant: existing
+      value: images/senaru03.jpg
+    alt: Green mountain landscape along the Senaru trekking route
+  - image:
+      discriminant: existing
+      value: images/summit03.jpg
+    alt: Trekker making the final ascent toward Mount Rinjani's summit
+  - image:
+      discriminant: existing
+      value: images/adat01.jpg
+    alt: Traditional Sasak culture in Lombok, home of Mount Rinjani
+  - image:
+      discriminant: existing
+      value: images/food01.jpg
+    alt: A freshly prepared meal shared during a Rinjani trekking trip
+  - image:
+      discriminant: existing
+      value: images/ss01.jpg
+    alt: Mount Rinjani trekking landscape on the Second Summit route
+trekFeaturesPresentation:
+  eyebrow: Thoughtful support on the mountain
+  heading: EVERYTHING YOU NEED FOR YOUR TREK
+  description: >-
+    Explore the arrangements available for your Rinjani journey. Services depend on the package you
+    select and can be confirmed with our team.
+trekFeatures:
+  - title: Experienced Guide & Porter Team
+    description: Local support throughout your trekking journey.
+    icon: guide
+  - title: Trekking & Camping Equipment
+    description: Essential equipment prepared for your mountain adventure.
+    icon: equipment
+  - title: Meals During the Trek
+    description: Meals prepared during your trekking itinerary.
+    icon: meals
+  - title: Drinking Water
+    description: Drinking water arrangements for your trekking journey.
+    icon: water
+  - title: National Park Permit
+    description: Permit arrangements according to the selected package.
+    icon: permit
+  - title: Pre-Trek Accommodation
+    description: Pre-trek accommodation depending on your selected service.
+    icon: accommodation
+  - title: Airport / Hotel Transfers
+    description: Transport arrangements can be discussed with our team.
+    icon: transfer
+  - title: Luggage Storage
+    description: Luggage storage arrangements during your trek.
+    icon: luggage
+  - title: Trekking Preparation & Briefing
+    description: Prepare for your Rinjani adventure with guidance from our local team.
+    icon: briefing
+contactPresentation:
+  eyebrow: Your next chapter begins here
+  heading: The mountain is<br /><em>calling.</em>
+  description: >-
+    Tell us what kind of Rinjani journey you have in mind. Share your dates and details, and our local
+    team will help you plan the next step.
+  contactLinkLabel: Speak with our team
+  backgroundImage:
+    discriminant: existing
+    value: images/gallery-crater-sunset.jpg
+  reviewsEyebrow: Guest Experiences
+  reviewsHeading: Guest Reviews<br /><em>Coming Soon</em>
+  reviewsStatus: >-
+    We’ll share genuine guest stories here once verified. Until then, our local team is happy to answer
+    your questions and help you plan your Rinjani journey.
+  reviewsLinkLabel: Talk with our local team
+  reviewsNote: Only authentic guest feedback belongs here.
+seo:
+  seoTitle: Mount Rinjani Trekking in Lombok | Asgard Rinjani
+  seoDescription: >-
+    Plan a Mount Rinjani trek with a local Lombok team. Compare summit, crater rim, Segara Anak Lake and
+    Torean routes, then choose the journey that suits you.
+  socialImage:
+    discriminant: existing
+    value: images/optimized/hero-hotsprings02.webp
+  socialImageAlt: Natural hot springs beside Segara Anak Lake on Mount Rinjani

@@ -1,60 +1,26 @@
 ---
+import CmsRichText from "../components/CmsRichText.astro";
+import { headingText } from "../lib/package-content";
+import { loadBooking, loadContact, loadHomepage, loadPackagePresentations } from "../lib/site-content";
 import Layout from "../layouts/Layout.astro";
 import PackageCard from "../components/PackageCard.astro";
-import { site, whatsappLink } from "../data/site";
+
 import { getGalleryImageVariants } from "../data/galleryImageVariants";
 
-const packages = [
-  { bookingId: "torean", title: "Torean Traverse", duration: "3 Days 2 Nights", route: "Sembalun \u00B7 Summit \u00B7 Segara Anak \u00B7 Torean", summary: "An unforgettable journey across Rinjani's spectacular landscapes, from summit dawn to the sacred crater lake and the dramatic Torean descent.", difficulty: "Challenging", image: "/asgard-rinjani-trekking/images/optimized/package-trn10.webp", detailHref: "/asgard-rinjani-trekking/3d2n-torean/" },
-  { bookingId: "senaru-crater-rim", title: "Senaru Crater Rim Trekking", duration: "2 Days 1 Night", route: "Senaru Crater Rim", summary: "Trek through Senaru's tropical forest to camp at Plawangan Senaru, with sweeping views over Segara Anak Lake and Mount Rinjani.", difficulty: "Moderate", image: "/asgard-rinjani-trekking/images/optimized/package-senaru09.webp", detailHref: "/asgard-rinjani-trekking/2d1n-crater-rim/" },
-  { bookingId: "second-summit", title: "Second Summit", duration: "2 Days 1 Night", route: "Second Summit Route", summary: "Discover another incredible mountain adventure with spectacular views and a quieter ridgeline experience.", difficulty: "Moderate to challenging", image: "/asgard-rinjani-trekking/images/optimized/package-ss03.webp", detailHref: "/asgard-rinjani-trekking/2d1n-second-summit/" },
-  { bookingId: "summit", title: "Summit Trekking", duration: "2 Days 1 Night", route: "Sembalun to Summit", summary: "Challenge yourself to experience the breathtaking summit of Mount Rinjani, standing 3,726 metres above the island of Lombok.", difficulty: "Challenging", image: "/asgard-rinjani-trekking/images/optimized/package-summit12.webp", detailHref: "/asgard-rinjani-trekking/2d1n-summit/" },
-  { bookingId: "sembalun-senaru", title: "Sembalun \u2013 Senaru", duration: "3 Days 2 Nights", route: "Sembalun \u00B7 Summit \u00B7 Senaru", summary: "Explore Rinjani through two iconic trekking routes, crossing the crater and completing the classic traverse of the mountain.", difficulty: "Challenging", image: "/asgard-rinjani-trekking/images/optimized/package-smbln05.webp", detailHref: "/asgard-rinjani-trekking/3d2n-sembalun-senaru/" },
-  { bookingId: "4d3n-rinjani", title: "Grand Rinjani", duration: "4 Days 3 Nights", route: "Extended Mount Rinjani", summary: "An extended Mount Rinjani adventure to discover its extraordinary natural beauty, with more time at the lake, hot springs, and rim.", difficulty: "Challenging", image: "/asgard-rinjani-trekking/images/optimized/package-trn03.webp", detailHref: "/asgard-rinjani-trekking/4d3n-rinjani/" },
-];
-
-const heroSlides = [
-  { src: "/asgard-rinjani-trekking/images/optimized/hero-hotsprings02.webp", alt: "Natural hot springs beside Segara Anak Lake" },
-  { src: "/asgard-rinjani-trekking/images/optimized/hero-senaru02.webp", alt: "Mountain scenery along the Senaru trekking route" },
-  { src: "/asgard-rinjani-trekking/images/optimized/hero-trn08.webp", alt: "Mount Rinjani landscape along the Torean traverse" },
-  { src: "/asgard-rinjani-trekking/images/optimized/hero-smbln04.webp", alt: "Open highlands along the Sembalun trekking route" },
-  { src: "/asgard-rinjani-trekking/images/optimized/hero-smbln02.webp", alt: "Mountain panorama in the Sembalun highlands" },
-];
-
-const gallery = [
-  { src: "/asgard-rinjani-trekking/images/summit.jpg", alt: "Mount Rinjani summit ridge above the clouds", shape: "gallery-tall" },
-  { src: "/asgard-rinjani-trekking/images/gallery-segara-anak.jpg", alt: "Segara Anak crater lake from the Rinjani rim", shape: "" },
-  { src: `${import.meta.env.BASE_URL}/images/gallery-crater-sunset.jpg`, alt: "Sunset light over Segara Anak", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/rinjani-wiki-3.jpg", alt: "Barujari cone rising from Segara Anak lake", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/rinjani-wiki-1.jpg", alt: "Trekker on the Rinjani summit with crater views", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/rinjani-wiki-2.jpg", alt: "Clouds moving across the Rinjani slopes", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/danau01.jpg", alt: "Wide view across Segara Anak Lake in Rinjani's volcanic caldera", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/danau03.jpg", alt: "Mountain scenery surrounding the waters of Segara Anak", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/danau06.jpg", alt: "Rinjani crater lake framed by steep volcanic slopes", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/hotsprings01.jpg", alt: "Natural hot springs beside Segara Anak Lake", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/hotsprings03.jpg", alt: "Trekking guests relaxing at Rinjani's natural hot springs", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/smbln03.jpg", alt: "Trekking trail crossing the open highlands of Sembalun", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/senaru03.jpg", alt: "Green mountain landscape along the Senaru trekking route", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/summit03.jpg", alt: "Trekker making the final ascent toward Mount Rinjani's summit", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/adat01.jpg", alt: "Traditional Sasak culture in Lombok, home of Mount Rinjani", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/food01.jpg", alt: "A freshly prepared meal shared during a Rinjani trekking trip", shape: "" },
-  { src: "/asgard-rinjani-trekking/images/ss01.jpg", alt: "Mount Rinjani trekking landscape on the Second Summit route", shape: "" },
-];
-
-const trekFeatures = [
-  { title: "Experienced Guide & Porter Team", description: "Local support throughout your trekking journey.", icon: "guide" },
-  { title: "Trekking & Camping Equipment", description: "Essential equipment prepared for your mountain adventure.", icon: "equipment" },
-  { title: "Meals During the Trek", description: "Meals prepared during your trekking itinerary.", icon: "meals" },
-  { title: "Drinking Water", description: "Drinking water arrangements for your trekking journey.", icon: "water" },
-  { title: "National Park Permit", description: "Permit arrangements according to the selected package.", icon: "permit" },
-  { title: "Pre-Trek Accommodation", description: "Pre-trek accommodation depending on your selected service.", icon: "accommodation" },
-  { title: "Airport / Hotel Transfers", description: "Transport arrangements can be discussed with our team.", icon: "transfer" },
-  { title: "Luggage Storage", description: "Luggage storage arrangements during your trek.", icon: "luggage" },
-  { title: "Trekking Preparation & Briefing", description: "Prepare for your Rinjani adventure with guidance from our local team.", icon: "briefing" },
-];
+const [contact, homepage, booking, packages] = await Promise.all([
+  loadContact(), loadHomepage(import.meta.env.BASE_URL), loadBooking(), loadPackagePresentations(import.meta.env.BASE_URL),
+]);
+const { hero, heroSlides, introduction, about, reasons, packagesPresentation, galleryPresentation, gallery, trekFeaturesPresentation, trekFeatures, contactPresentation, seo } = homepage;
+const featuredPackages = homepage.featuredPackageSlugs.map((slug) => {
+  const item = packages.find((entry) => entry.slug === slug);
+  if (!item) throw new Error(`Unknown featured package: ${slug}`);
+  return item;
+});
+const aboutVariants = getGalleryImageVariants(about.src);
+const aboutSrcSet = aboutVariants.width && aboutVariants.fullWidth ? `${aboutVariants.thumbnail} ${aboutVariants.width}w, ${aboutVariants.full} ${aboutVariants.fullWidth}w` : undefined;
 ---
 
-<Layout title="Mount Rinjani Trekking in Lombok | Asgard Rinjani" description="Plan a Mount Rinjani trek with a local Lombok team. Compare summit, crater rim, Segara Anak Lake and Torean routes, then choose the journey that suits you." ogImage="/asgard-rinjani-trekking/images/optimized/hero-hotsprings02.webp" ogImageAlt="Natural hot springs beside Segara Anak Lake on Mount Rinjani">
+<Layout {...seo} {contact} {booking} {packages}>
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-slides" aria-hidden="true">
@@ -73,29 +39,28 @@ const trekFeatures = [
       </div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-content">
-        <p class="eyebrow hero-eyebrow">Lombok &middot; Indonesia <span></span><span class="hero-elevation">3,726&nbsp;m</span></p>
-        <h1 id="hero-title">Above the ordinary.<br /><em>Into the wild.</em></h1>
-        <p class="description">Discover Mount Rinjani with {site.name}. A remarkable mountain, a thoughtful local team, and a journey that stays with you.</p>
+        <p class="eyebrow hero-eyebrow">{hero.eyebrow} <span></span><span class="hero-elevation">{hero.elevation}</span></p>
+        <h1 id="hero-title"><CmsRichText nodes={headingText(hero.heading)} /></h1>
+        <p class="description">{hero.description.replaceAll("{businessName}", contact.businessName)}</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#packages">Discover the journeys <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
-          <a class="btn btn-ghost" href="#about">About Us</a>
+          <a class="btn btn-gold" href="#packages">{hero.packagesLinkLabel} <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          <a class="btn btn-ghost" href="#about">{hero.aboutLinkLabel}</a>
         </div>
       </div>
-      <a class="hero-scroll" href="#introduction"><span></span>Scroll to explore</a>
+      <a class="hero-scroll" href="#introduction"><span></span>{hero.scrollLabel}</a>
       <p class="hero-index" aria-hidden="true">01 <span></span> 07</p>
     </section>
 
     <section class="intro section" id="introduction">
       <div class="container intro-grid">
         <div class="intro-title">
-          <p class="eyebrow">Welcome to Asgard</p>
-          <h2 class="section-heading">A mountain of<br /><em>another world.</em></h2>
+          <p class="eyebrow">{introduction.eyebrow}</p>
+          <h2 class="section-heading"><CmsRichText nodes={headingText(introduction.heading)} /></h2>
           <div class="gold-rule" style="margin-left:0"></div>
         </div>
         <div class="intro-copy">
-          <p>Some journeys are measured in distance. The best ones are measured in what they leave behind.</p>
-          <p>From Sembalun's open highlands to the still waters of Segara Anak, Rinjani reveals a different world with every step. We are here to help you experience it with care, confidence, and a deep respect for the mountain.</p>
-          <a class="text-link" href="#about">Meet your local team <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          {introduction.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <a class="text-link" href="#about">{introduction.linkLabel} <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
         </div>
       </div>
     </section>
@@ -103,48 +68,35 @@ const trekFeatures = [
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container about-layout">
         <figure class="about-visual">
-          <img class="about-photo" src="/asgard-rinjani-trekking/images/optimized/gallery/senaru01-800.webp" srcset="/asgard-rinjani-trekking/images/optimized/gallery/senaru01-800.webp 800w, /asgard-rinjani-trekking/images/optimized/gallery/senaru01-2200.webp 2200w" sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1100px) 45vw, 42vw" alt="Local trekking team and guests gathered at a mountain campsite at sunset" loading="lazy" decoding="async" width="800" height="450" />
-          <figcaption class="about-photo-caption"><span>Rinjani, shared</span><span>Lombok, Indonesia</span></figcaption>
+          <img class="about-photo" src={aboutVariants.thumbnail} srcset={aboutSrcSet} sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1100px) 45vw, 42vw" alt={about.imageAlt} loading="lazy" decoding="async" width={aboutVariants.width ?? 800} height={aboutVariants.height ?? 450} />
+          <figcaption class="about-photo-caption"><span>{about.imageCaption}</span><span>{about.imageLocation}</span></figcaption>
         </figure>
 
         <div class="about-content">
           <header class="about-intro">
-            <p class="eyebrow">Local knowledge. Meaningful journeys.</p>
-            <h2 class="section-heading" id="about-title">About Asgard<br /><em>Rinjani Trekking</em></h2>
-            <p class="section-copy">We are a local trekking team from Lombok, Indonesia, dedicated to creating unforgettable Mount Rinjani adventures through authentic experiences, professional guidance, and responsible tourism.</p>
+            <p class="eyebrow">{about.eyebrow}</p>
+            <h2 class="section-heading" id="about-title"><CmsRichText nodes={headingText(about.heading)} /></h2>
+            {about.paragraphs.map((paragraph) => <p class="section-copy">{paragraph}</p>)}
           </header>
 
           <div class="about-features">
-            <article class="about-feature">
-              <span class="about-feature-number">01</span>
-              <h3>Experienced Local Trekking Guide</h3>
-              <p>Explore Mount Rinjani with experienced local guides who know the mountain, its trails, and local culture.</p>
-            </article>
-            <article class="about-feature">
-              <span class="about-feature-number">02</span>
-              <h3>Small Group Trekking Experience</h3>
-              <p>Enjoy a more personal trekking experience with small groups and better attention throughout your journey.</p>
-            </article>
-            <article class="about-feature">
-              <span class="about-feature-number">03</span>
-              <h3>Eco-Friendly &amp; Responsible Trekking</h3>
-              <p>We respect nature, minimize waste, and promote responsible trekking practices to protect Mount Rinjani.</p>
-            </article>
-            <article class="about-feature">
-              <span class="about-feature-number">04</span>
-              <h3>Personal Service</h3>
-              <p>Every journey is different. We organize trekking experiences according to your needs and preferences.</p>
-            </article>
+            {about.values.map((value, index) => (
+              <article class="about-feature">
+                <span class="about-feature-number">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{value.title}</h3>
+                <p>{value.description}</p>
+              </article>
+            ))}
           </div>
 
           <div class="about-closing">
             <span class="about-closing-mark" aria-hidden="true"></span>
             <div>
-              <p class="eyebrow">Your mountain story begins here</p>
-              <h3>Explore Mount Rinjani <em>With Us</em></h3>
-              <p>Discover breathtaking landscapes, unforgettable adventures, and the beauty of Mount Rinjani with our local trekking team.</p>
+              <p class="eyebrow">{about.closingEyebrow}</p>
+              <h3><CmsRichText nodes={headingText(about.closingHeading)} /></h3>
+              <p>{about.closingDescription}</p>
             </div>
-            <a class="about-closing-link" href="#packages" aria-label="Explore Mount Rinjani trekking packages"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+            <a class="about-closing-link" href="#packages" aria-label={about.closingLinkLabel}><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
           </div>
         </div>
       </div>
@@ -153,38 +105,36 @@ const trekFeatures = [
     <section class="section packages" id="packages">
       <div class="container">
         <div class="section-header">
-          <div><p class="eyebrow">Find your way up</p><h2 class="section-heading">Journeys into <em>Rinjani.</em></h2></div>
-          <p class="section-copy">Six ways to experience the mountain, from a crater-rim escape to a full traverse through its most unforgettable landscapes.</p>
+          <div><p class="eyebrow">{packagesPresentation.eyebrow}</p><h2 class="section-heading"><CmsRichText nodes={headingText(packagesPresentation.heading)} /></h2></div>
+          <p class="section-copy">{packagesPresentation.description}</p>
           <div class="gold-rule"></div>
         </div>
-        <div class="package-grid">{packages.map((item) => <PackageCard {...item} />)}</div>
+        <div class="package-grid">{featuredPackages.map(({ bookingId, detailHref, listing }) => <PackageCard {...listing} {bookingId} {detailHref} bookLabel={booking.listingBookCta} />)}</div>
       </div>
     </section>
 
     <section class="section reasons" aria-labelledby="reasons-heading">
       <div class="container">
-        <div class="section-header"><p class="eyebrow">Why Asgard</p><h2 class="section-heading" id="reasons-heading">The difference is <em>in every detail.</em></h2></div>
+        <div class="section-header"><p class="eyebrow">{reasons.eyebrow}</p><h2 class="section-heading" id="reasons-heading"><CmsRichText nodes={headingText(reasons.heading)} /></h2></div>
         <div class="reason-grid">
-          <article><span class="reason-number">01 / LOCAL KNOWLEDGE</span><h3>At home on the mountain</h3><p>Guides from Lombok who read weather, trail, and tempo with lived experience.</p></article>
-          <article><span class="reason-number">02 / THOUGHTFUL PACE</span><h3>Summit with intention</h3><p>Carefully timed departures, acclimatisation, and support for the 3,726 m ascent.</p></article>
-          <article><span class="reason-number">03 / CONSIDERED COMFORT</span><h3>Room to take it in</h3><p>Refined camp details, generous meals, and an unhurried mountain rhythm.</p></article>
+          {reasons.items.map((item) => <article><span class="reason-number">{item.numberLabel}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}
         </div>
       </div>
     </section>
 
     <section class="section gallery" id="gallery">
       <div class="container">
-        <div class="gallery-heading"><div><p class="eyebrow">The mountain, in moments</p><h2 class="section-heading">Rinjani, as it is <em>lived.</em></h2></div><p class="section-copy">Summit light, crater water, volcanic slopes, and the long walk home.</p></div>
-        <div class="gallery-grid">{gallery.map((item, index) => { const variants = getGalleryImageVariants(item.src); return <figure class={item.shape}><button class="gallery-trigger" type="button" aria-label={`Open image ${index + 1} of ${gallery.length}: ${item.alt}`} data-gallery-index={index}><img src={variants.thumbnail} data-gallery-full={variants.full} data-gallery-width={variants.fullWidth} data-gallery-height={variants.fullHeight} alt={item.alt} loading="lazy" decoding="async" width={variants.width ?? 1600} height={variants.height ?? 1100} /></button></figure>; })}</div>
+        <div class="gallery-heading"><div><p class="eyebrow">{galleryPresentation.eyebrow}</p><h2 class="section-heading"><CmsRichText nodes={headingText(galleryPresentation.heading)} /></h2></div><p class="section-copy">{galleryPresentation.description}</p></div>
+        <div class="gallery-grid">{gallery.map((item, index) => { const variants = getGalleryImageVariants(item.src); return <figure class={item.shape}><button class="gallery-trigger" type="button" aria-label={`Open image ${index + 1} of ${gallery.length}: ${item.alt}`} data-gallery-index={index} data-gallery-caption={item.caption}><img src={variants.thumbnail} data-gallery-full={variants.full} data-gallery-width={variants.fullWidth} data-gallery-height={variants.fullHeight} alt={item.alt} loading="lazy" decoding="async" width={variants.width ?? 1600} height={variants.height ?? 1100} /></button></figure>; })}</div>
       </div>
     </section>
 
     <section class="section trek-needs" aria-labelledby="trek-needs-title">
       <div class="container">
         <header class="trek-needs-header">
-          <p class="eyebrow">Thoughtful support on the mountain</p>
-          <h2 class="section-heading" id="trek-needs-title">EVERYTHING YOU NEED FOR YOUR TREK</h2>
-          <p class="section-copy">Explore the arrangements available for your Rinjani journey. Services depend on the package you select and can be confirmed with our team.</p>
+          <p class="eyebrow">{trekFeaturesPresentation.eyebrow}</p>
+          <h2 class="section-heading" id="trek-needs-title"><CmsRichText nodes={headingText(trekFeaturesPresentation.heading)} /></h2>
+          <p class="section-copy">{trekFeaturesPresentation.description}</p>
         </header>
         <div class="trek-needs-grid">
           {trekFeatures.map((feature, index) => (
@@ -226,27 +176,27 @@ const trekFeatures = [
       </div>
     </div>
 
-    <section class="section contact" id="contact" aria-labelledby="contact-title" style={`--crater-sunset-bg: url("${import.meta.env.BASE_URL}/images/gallery-crater-sunset.jpg")`}>
+    <section class="section contact" id="contact" aria-labelledby="contact-title" style={`--crater-sunset-bg: url("${contactPresentation.backgroundUrl}")`}>
       <div class="container contact-grid">
         <div class="contact-copy">
-          <p class="eyebrow">Your next chapter begins here</p>
-          <h2 class="section-heading" id="contact-title">The mountain is<br /><em>calling.</em></h2>
-          <p class="section-copy">Tell us what kind of Rinjani journey you have in mind. Share your dates and details, and our local team will help you plan the next step.</p>
+          <p class="eyebrow">{contactPresentation.eyebrow}</p>
+          <h2 class="section-heading" id="contact-title"><CmsRichText nodes={headingText(contactPresentation.heading)} /></h2>
+          <p class="section-copy">{contactPresentation.description}</p>
           <div class="contact-details" aria-label="Contact information">
-            <div><strong>Based in</strong><p>{site.address}</p></div>
-            <div><strong>Email</strong><a href={`mailto:${site.email}`}>{site.email}</a></div>
-            <div><strong>WhatsApp</strong><a href={whatsappLink()} target="_blank" rel="noopener noreferrer">{site.phone}</a></div>
+            <div><strong>{contact.homepageLocationLabel}</strong><p>{contact.address}</p></div>
+            <div><strong>{contact.emailLabel}</strong><a href={`mailto:${contact.email}`}>{contact.email}</a></div>
+            <div><strong>{contact.whatsappLabel}</strong><a href={contact.enquiryHref} target="_blank" rel="noopener noreferrer">{contact.phone}</a></div>
           </div>
-          <a class="text-link" href={whatsappLink()} target="_blank" rel="noopener noreferrer">Speak with our team <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          <a class="text-link" href={contact.enquiryHref} target="_blank" rel="noopener noreferrer">{contactPresentation.contactLinkLabel} <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
         </div>
 
         <aside class="guest-reviews" aria-labelledby="guest-reviews-title">
           <div class="review-emblem" aria-hidden="true"><span>AR</span><i></i></div>
-          <p class="review-kicker">Guest Experiences</p>
-          <h3 id="guest-reviews-title">Guest Reviews<br /><em>Coming Soon</em></h3>
-          <p class="review-message">We&rsquo;ll share genuine guest stories here once verified. Until then, our local team is happy to answer your questions and help you plan your Rinjani journey.</p>
-          <a class="review-contact" href={whatsappLink()} target="_blank" rel="noopener noreferrer">Talk with our local team <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
-          <p class="review-note">Only authentic guest feedback belongs here.</p>
+          <p class="review-kicker">{contactPresentation.reviewsEyebrow}</p>
+          <h3 id="guest-reviews-title"><CmsRichText nodes={headingText(contactPresentation.reviewsHeading)} /></h3>
+          <p class="review-message">{contactPresentation.reviewsStatus}</p>
+          <a class="review-contact" href={contact.enquiryHref} target="_blank" rel="noopener noreferrer">{contactPresentation.reviewsLinkLabel} <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          <p class="review-note">{contactPresentation.reviewsNote}</p>
         </aside>
       </div>
     </section>
@@ -280,7 +230,7 @@ const trekFeatures = [
       lightboxImage.removeAttribute("height");
     }
     lightboxImage.alt = thumbnail.alt;
-    lightboxAlt.textContent = thumbnail.alt;
+    lightboxAlt.textContent = galleryTriggers[activeGalleryIndex].dataset.galleryCaption || thumbnail.alt;
     lightboxCount.textContent = `${activeGalleryIndex + 1} / ${galleryTriggers.length}`;
   };
 

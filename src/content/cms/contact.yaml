@@ -1,0 +1,18 @@
+businessName: Asgard Rinjani Trekking
+address: Jl. Pariwisata, Senaru, Kec. Bayan, Kabupaten Lombok Utara, Nusa Tenggara Bar. 83354
+phone: +62 822 6600 0313
+whatsappNumber: '6282266000313'
+whatsappDefaultMessage: Hello {businessName}, I would like to enquire about a Mount Rinjani trek.
+whatsappBookingMessage: Hello {businessName}, I would like to book a Mount Rinjani trek.
+whatsappBookingLabel: Book via WhatsApp
+whatsappFloatingLabel: Book now
+email: asgardrinjanitrekking@gmail.com
+homepageLocationLabel: Based in
+footerLocationLabel: Location
+emailLabel: Email
+whatsappLabel: WhatsApp
+footerContactHeading: Get in Touch
+footerBrandHeading: Asgard Rinjani
+footerBrandDescription: Discover the beauty of Mount Rinjani with {businessName}. Experience unforgettable adventures with our local trekking team from Lombok, Indonesia.
+footerNavigationHeading: Discover Rinjani
+footerPopularTreksHeading: Popular Treks

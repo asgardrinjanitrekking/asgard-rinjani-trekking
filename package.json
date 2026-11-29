@@ -7,7 +7,9 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:keystatic": "astro dev --config astro.keystatic.config.mjs --port 4322 --background",
     "build": "astro build",
+    "check": "astro check",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -18,5 +20,10 @@
     "astro": "^7.4.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.7",
+    "typescript": "~6.0.3"
   }
 }

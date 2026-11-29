@@ -1,102 +1,97 @@
 ---
-import { site } from "../data/site";
-
-const packages = [
-  { id: "torean", title: "Mount Rinjani Trekking 3 Days 2 Nights – Sembalun, Summit, Segara Anak Lake & Torean", duration: "3 Days 2 Nights", route: "Sembalun · Summit · Segara Anak · Torean", image: "/asgard-rinjani-trekking/images/optimized/package-trn10.webp" },
-  { id: "senaru-crater-rim", title: "Mount Rinjani Senaru Crater Rim Trekking 2 Days 1 Night", duration: "2 Days 1 Night", route: "Senaru Crater Rim", image: "/asgard-rinjani-trekking/images/optimized/package-senaru09.webp" },
-  { id: "second-summit", title: "Mount Rinjani Second Summit Trekking 2 Days 1 Night", duration: "2 Days 1 Night", route: "Second Summit Route", image: "/asgard-rinjani-trekking/images/optimized/package-ss03.webp" },
-  { id: "summit", title: "Mount Rinjani Summit Trekking 2 Days 1 Night", duration: "2 Days 1 Night", route: "Sembalun to Summit", image: "/asgard-rinjani-trekking/images/optimized/package-summit12.webp" },
-  { id: "sembalun-senaru", title: "Mount Rinjani Trekking 3 Days 2 Nights – Sembalun to Senaru", duration: "3 Days 2 Nights", route: "Sembalun · Summit · Senaru", image: "/asgard-rinjani-trekking/images/optimized/package-smbln05.webp" },
-  { id: "4d3n-rinjani", title: "Mount Rinjani Trekking 4 Days 3 Nights", duration: "4 Days 3 Nights", route: "Extended Mount Rinjani", image: "/asgard-rinjani-trekking/images/optimized/package-trn03.webp" },
-];
+import type { Booking, Contact, PackagePresentation } from "../lib/site-content";
+interface Props { contact: Contact; booking: Booking; packages: PackagePresentation[] }
+const { contact, booking, packages } = Astro.props;
 ---
 
-<div class="booking-modal" id="booking-modal" aria-hidden="true" data-whatsapp={site.whatsapp} hidden>
-  <button class="booking-backdrop" type="button" data-booking-close aria-label="Close booking window"></button>
+<div class="booking-modal" id="booking-modal" aria-hidden="true" data-whatsapp={contact.whatsappNumber}
+  data-whatsapp-intro={booking.whatsappIntro.replaceAll("{businessName}", contact.businessName)}
+  data-whatsapp-closing={booking.whatsappClosing} hidden>
+  <button class="booking-backdrop" type="button" data-booking-close aria-label={booking.closeDialogLabel}></button>
   <section class="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-title" tabindex="-1">
     <header class="booking-modal-header">
       <div>
-        <p class="booking-eyebrow">Asgard Rinjani Trekking</p>
-        <h2 id="booking-title">Plan your Rinjani journey</h2>
+        <p class="booking-eyebrow">{contact.businessName}</p>
+        <h2 id="booking-title">{booking.dialogTitle}</h2>
       </div>
-      <button class="booking-close" type="button" data-booking-close aria-label="Close booking window"><span aria-hidden="true">×</span></button>
+      <button class="booking-close" type="button" data-booking-close aria-label={booking.closeDialogLabel}><span aria-hidden="true">×</span></button>
     </header>
 
     <ol class="booking-progress" aria-label="Booking progress">
-      <li class="is-current" data-booking-progress="1" aria-current="step"><span>01</span> Package</li>
-      <li data-booking-progress="2"><span>02</span> Traveler Info</li>
-      <li data-booking-progress="3"><span>03</span> Payment</li>
+      <li class="is-current" data-booking-progress="1" aria-current="step"><span>01</span> {booking.packageStepLabel}</li>
+      <li data-booking-progress="2"><span>02</span> {booking.travelerStepLabel}</li>
+      <li data-booking-progress="3"><span>03</span> {booking.paymentStepLabel}</li>
     </ol>
 
     <form class="booking-modal-form" id="booking-modal-form" novalidate>
       <div class="booking-modal-main">
         <section class="booking-panel" data-booking-panel="1" aria-labelledby="booking-trip-heading">
-          <p class="booking-panel-kicker">Step 1 · Package</p>
-          <h3 id="booking-trip-heading" tabindex="-1">Choose your departure</h3>
+          <p class="booking-panel-kicker">Step 1 · {booking.packageStepLabel}</p>
+          <h3 id="booking-trip-heading" tabindex="-1">{booking.packageStepHeading}</h3>
           <div class="booking-field-grid">
-            <label class="booking-field booking-field-wide" for="booking-package">Trekking package
+            <label class="booking-field booking-field-wide" for="booking-package">{booking.packageSelectLabel}
               <select id="booking-package" name="package" required>
-                <option value="" disabled>Select a trekking package</option>
-                {packages.map((item) => <option value={item.id} data-title={item.title} data-duration={item.duration} data-route={item.route} data-image={item.image}>{item.title}</option>)}
+                <option value="" disabled>{booking.packageSelectPlaceholder}</option>
+                {packages.map(({ bookingId, booking: item }) => <option value={bookingId} data-title={item.title} data-duration={item.duration} data-route={item.route} data-image={item.image}>{item.title}</option>)}
               </select>
             </label>
-            <label class="booking-field" for="booking-date">Departure date
+            <label class="booking-field" for="booking-date">{booking.departureDateLabel}
               <input id="booking-date" name="date" type="date" required />
             </label>
-            <label class="booking-field" for="booking-travelers">Participants
+            <label class="booking-field" for="booking-travelers">{booking.participantsLabel}
               <input id="booking-travelers" name="participants" type="number" min="1" max="30" step="1" value="1" inputmode="numeric" required />
             </label>
           </div>
           <fieldset class="booking-options">
-            <legend>Booking option</legend>
-            <label><input type="radio" name="bookingOption" value="Trek Only" checked required /><span><strong>Trek Only</strong><small>Includes trekking transfers between the Senaru office and the trek starting and ending points. Pickup and drop-off from other locations in Lombok are not included.</small></span></label>
-            <label class="booking-option-transport"><input type="radio" name="bookingOption" value="Trek + Transportation" /><span><em class="recommended-choice">A Recommended Choice</em><strong>Trek + Transportation</strong><small>Includes trekking transfers, plus pickup from your accommodation or chosen location in Lombok to our Senaru office and return drop-off after the trek.</small></span></label>
+            <legend>{booking.optionLegend}</legend>
+            <label><input type="radio" name="bookingOption" value="Trek Only" data-label={booking.trekOnly.label} checked required /><span><strong>{booking.trekOnly.label}</strong><small>{booking.trekOnly.description}</small></span></label>
+            <label class="booking-option-transport"><input type="radio" name="bookingOption" value="Trek + Transportation" data-label={booking.trekTransportation.label} /><span><em class="recommended-choice">{booking.recommendedLabel}</em><strong>{booking.trekTransportation.label}</strong><small>{booking.trekTransportation.description}</small></span></label>
           </fieldset>
         </section>
 
         <section class="booking-panel" data-booking-panel="2" aria-labelledby="booking-traveler-heading" hidden>
-          <p class="booking-panel-kicker">Step 2 · Traveler Info</p>
-          <h3 id="booking-traveler-heading" tabindex="-1">Who is traveling?</h3>
+          <p class="booking-panel-kicker">Step 2 · {booking.travelerStepLabel}</p>
+          <h3 id="booking-traveler-heading" tabindex="-1">{booking.travelerStepHeading}</h3>
           <div class="booking-field-grid">
-            <label class="booking-field booking-field-wide" for="booking-name">Full name
-              <input id="booking-name" name="fullName" type="text" autocomplete="name" required placeholder="Your full name" />
+            <label class="booking-field booking-field-wide" for="booking-name">{booking.fullNameLabel}
+              <input id="booking-name" name="fullName" type="text" autocomplete="name" required placeholder={booking.fullNamePlaceholder} />
             </label>
-            <label class="booking-field booking-field-wide" for="booking-email">Email address
-              <input id="booking-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+            <label class="booking-field booking-field-wide" for="booking-email">{booking.emailLabel}
+              <input id="booking-email" name="email" type="email" autocomplete="email" required placeholder={booking.emailPlaceholder} />
             </label>
-            <label class="booking-field booking-field-wide" for="booking-country">Country
-              <input id="booking-country" name="country" type="text" autocomplete="country-name" required placeholder="Your country" />
+            <label class="booking-field booking-field-wide" for="booking-country">{booking.countryLabel}
+              <input id="booking-country" name="country" type="text" autocomplete="country-name" required placeholder={booking.countryPlaceholder} />
             </label>
           </div>
         </section>
 
         <section class="booking-panel" data-booking-panel="3" aria-labelledby="booking-payment-heading" hidden>
-          <p class="booking-panel-kicker">Step 3 · Payment</p>
-          <h3 id="booking-payment-heading" tabindex="-1">Review your request</h3>
-          <p class="booking-payment-note">No payment is collected in this booking interface. Package pricing, availability, and payment details will be confirmed by the Asgard team before you make a reservation.</p>
-          <p class="booking-payment-contact">Your WhatsApp app will open with these details for you to review and send.</p>
+          <p class="booking-panel-kicker">Step 3 · {booking.paymentStepLabel}</p>
+          <h3 id="booking-payment-heading" tabindex="-1">{booking.paymentStepHeading}</h3>
+          <p class="booking-payment-note">{booking.paymentNotice}</p>
+          <p class="booking-payment-contact">{booking.whatsappNotice}</p>
         </section>
 
         <div class="booking-form-actions">
-          <button class="booking-back" type="button" data-booking-previous hidden>Back</button>
-          <button class="booking-next" type="button" data-booking-next>Continue to traveler info <span aria-hidden="true">→</span></button>
-          <button class="booking-submit" type="submit" hidden>Send enquiry on WhatsApp <span aria-hidden="true">↗</span></button>
+          <button class="booking-back" type="button" data-booking-previous hidden>{booking.backCta}</button>
+          <button class="booking-next" type="button" data-booking-next>{booking.continueCta} <span aria-hidden="true">→</span></button>
+          <button class="booking-submit" type="submit" hidden>{booking.submitCta} <span aria-hidden="true">↗</span></button>
         </div>
       </div>
 
       <aside class="booking-summary" aria-labelledby="booking-summary-heading">
-        <p class="booking-summary-kicker">Your selection</p>
-        <img class="booking-summary-image" src="/asgard-rinjani-trekking/images/optimized/package-trn10.webp" alt="" loading="lazy" decoding="async" />
-        <h3 id="booking-summary-heading" data-summary-title>Select a trekking package</h3>
+        <p class="booking-summary-kicker">{booking.summaryHeading}</p>
+        <img class="booking-summary-image" src={packages[0].booking.image} alt="" loading="lazy" decoding="async" />
+        <h3 id="booking-summary-heading" data-summary-title>{booking.summaryPackagePlaceholder}</h3>
         <p class="booking-summary-route" data-summary-route></p>
         <dl>
-          <div><dt>Duration</dt><dd data-summary-duration>—</dd></div>
-          <div><dt>Departure</dt><dd data-summary-date>Choose a date</dd></div>
-          <div><dt>Travelers</dt><dd data-summary-travelers>1 participant</dd></div>
-          <div><dt>Option</dt><dd data-summary-option>Trek Only</dd></div>
+          <div><dt>{booking.summaryDurationLabel}</dt><dd data-summary-duration>—</dd></div>
+          <div><dt>{booking.summaryDepartureLabel}</dt><dd data-summary-date>Choose a date</dd></div>
+          <div><dt>{booking.summaryTravelersLabel}</dt><dd data-summary-travelers>1 participant</dd></div>
+          <div><dt>{booking.summaryOptionLabel}</dt><dd data-summary-option>{booking.trekOnly.label}</dd></div>
         </dl>
-        <div class="booking-total"><span>Trip total</span><strong data-summary-total>Contact for pricing</strong></div>
-        <p class="booking-summary-note">No unconfirmed prices or availability are shown.</p>
+        <div class="booking-total"><span>{booking.summaryTotalLabel}</span><strong data-summary-total>{booking.priceText}</strong></div>
+        <p class="booking-summary-note">{booking.summaryNoPriceNote}</p>
       </aside>
     </form>
   </section>
@@ -166,6 +161,8 @@ const packages = [
 </style>
 
 <script>
+  import { whatsappLink } from "../data/site";
+
   const bookingModal = document.querySelector<HTMLElement>("#booking-modal");
   const bookingDialog = bookingModal?.querySelector<HTMLElement>(".booking-dialog");
   const bookingForm = bookingModal?.querySelector<HTMLFormElement>("#booking-modal-form");
@@ -188,14 +185,19 @@ const packages = [
   let priorBodyOverflow = "";
 
   const selectedPackage = () => packageSelect?.selectedOptions[0];
+  const selectedOptionLabel = () => bookingForm?.querySelector<HTMLInputElement>('input[name="bookingOption"]:checked')?.dataset.label ?? "";
+  const bookingInputValue = (name: string) => {
+    const field = bookingForm?.elements.namedItem(name);
+    return field instanceof HTMLInputElement ? field.value : undefined;
+  };
 
   const updateBookingSummary = () => {
     const selected = selectedPackage();
     if (!selected || !selected.value) return;
     const title = selected.dataset.title ?? selected.textContent?.trim() ?? "Mount Rinjani Trekking";
-    const travelers = Number(bookingForm?.elements.namedItem("participants") instanceof HTMLInputElement ? (bookingForm.elements.namedItem("participants") as HTMLInputElement).value : 1) || 1;
+    const travelers = Number(bookingInputValue("participants") ?? 1) || 1;
     const dateValue = bookingDate?.value;
-    const optionValue = bookingForm?.querySelector<HTMLInputElement>('input[name="bookingOption"]:checked')?.value ?? "Trek Only";
+    const optionValue = selectedOptionLabel();
     if (summaryTitle) summaryTitle.textContent = title;
     if (summaryRoute) summaryRoute.textContent = selected.dataset.route ?? "";
     if (summaryDuration) summaryDuration.textContent = selected.dataset.duration ?? "To be confirmed";
@@ -227,11 +229,8 @@ const packages = [
     if (!bookingModal || !bookingDialog || !packageSelect) return;
     lastBookingTrigger = trigger;
     const packageId = trigger.dataset.bookingPackage;
+    bookingForm?.reset();
     if (packageId && [...packageSelect.options].some((option) => option.value === packageId)) packageSelect.value = packageId;
-    if (bookingForm) {
-      bookingForm.reset();
-      if (packageId && [...packageSelect.options].some((option) => option.value === packageId)) packageSelect.value = packageId;
-    }
     if (bookingDate) {
       const now = new Date();
       const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -281,16 +280,16 @@ const packages = [
 
   bookingForm?.addEventListener("submit", (event) => {
     event.preventDefault();
-    const fullName = bookingForm.elements.namedItem("fullName") instanceof HTMLInputElement ? bookingForm.elements.namedItem("fullName").value.trim() : "";
-    const email = bookingForm.elements.namedItem("email") instanceof HTMLInputElement ? bookingForm.elements.namedItem("email").value.trim() : "";
-    const country = bookingForm.elements.namedItem("country") instanceof HTMLInputElement ? bookingForm.elements.namedItem("country").value.trim() : "";
+    if (bookingStep !== 3 || !bookingForm.reportValidity()) return;
+    const fullName = bookingInputValue("fullName")?.trim() ?? "";
+    const email = bookingInputValue("email")?.trim() ?? "";
+    const country = bookingInputValue("country")?.trim() ?? "";
     const packageTitle = selectedPackage()?.dataset.title ?? "Mount Rinjani Trekking";
     const date = bookingDate?.value ?? "";
-    const participants = bookingForm.elements.namedItem("participants") instanceof HTMLInputElement ? bookingForm.elements.namedItem("participants").value : "1";
-    const option = bookingForm.querySelector<HTMLInputElement>('input[name="bookingOption"]:checked')?.value ?? "Trek Only";
+    const participants = bookingInputValue("participants") ?? "1";
+    const option = selectedOptionLabel();
     const message = [
-      "Hello Asgard Rinjani Trekking!",
-      "I would like to request booking details.",
+      bookingModal?.dataset.whatsappIntro,
       "",
       `Trekking Package: ${packageTitle}`,
       `Booking Option: ${option}`,
@@ -301,10 +300,10 @@ const packages = [
       `Country: ${country}`,
       "Trip Total: Please confirm current pricing.",
       "",
-      "Please confirm availability and the current package details. Thank you!",
+      bookingModal?.dataset.whatsappClosing,
     ].join("\n");
     const number = bookingModal?.dataset.whatsapp;
-    if (number) window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    if (number) window.open(whatsappLink(number, message), "_blank", "noopener,noreferrer");
     closeBookingModal();
   });
 
