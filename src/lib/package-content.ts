@@ -2,6 +2,7 @@ import { createReader, type EntryWithResolvedLinkedFiles } from "@keystatic/core
 import { fields } from "@keystatic/core";
 import { cmsImagePublicPath, createKeystaticConfig, packageRichTextOptions } from "../../keystatic.config";
 import { getPublicImagePaths } from "./public-image-inventory.mjs";
+import { publicImageDimensions } from "./public-image-dimensions";
 
 type PackageRecord = EntryWithResolvedLinkedFiles<ReturnType<typeof createKeystaticConfig>["collections"]["packages"]>;
 type Markdoc = PackageRecord["overview"]["content"];
@@ -108,11 +109,15 @@ export async function loadPackagePage(slug: string, bookingId: string, base: str
     }
     const assets = new Set(imagePaths);
     const { heroMedia, gallery, routeMap, seo } = record;
+    const routeMapSrc = routeMap.image.value || routeMap.alt || routeMap.caption
+      ? imageUrl(routeMap.image, base, assets, "routeMap.image")
+      : undefined;
 
     return {
       title: record.title,
       heading: record.heroHeading,
       route: record.heroRoute,
+      bookingSummary: record.bookingSummary,
       subtitle: record.subtitle,
       note: record.note,
       bookingId: record.bookingId,
@@ -162,9 +167,8 @@ export async function loadPackagePage(slug: string, bookingId: string, base: str
       routeShowcase: record.routeShowcase,
       routeMap: {
         ...routeMap,
-        src: routeMap.image.value || routeMap.alt || routeMap.caption
-          ? imageUrl(routeMap.image, base, assets, "routeMap.image")
-          : undefined,
+        src: routeMapSrc,
+        ...(routeMapSrc ? await publicImageDimensions(routeMapSrc) : {}),
       },
       seo: {
         title: seo.seoTitle,

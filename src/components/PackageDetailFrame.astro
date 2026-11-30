@@ -5,6 +5,7 @@ interface Detail {
 }
 
 import { getGalleryImageVariants } from "../data/galleryImageVariants";
+import { publicImageDimensions } from "../lib/public-image-dimensions";
 import type { Booking } from "../lib/site-content";
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
   title: string;
   heading: string;
   route: string;
+  bookingSummary: { trailTransfers: string; meetingPoint: string };
   subtitle: string;
   note: string;
   heroImage: string;
@@ -24,176 +26,392 @@ interface Props {
   details: Detail[];
 }
 
-const { packageId, booking, businessName, title, heading, route, subtitle, note, heroImage, heroAlt, gallery, galleryTitle, galleryDescription, details } = Astro.props;
+const { packageId, booking, businessName, title, heading, route, bookingSummary, subtitle, note, heroImage, heroAlt, gallery, galleryTitle, galleryDescription, details } = Astro.props;
 const detailValue = (label: string) => details.find((item) => item.label.toLowerCase() === label.toLowerCase())?.value ?? "Confirm with our team";
-const photos = [{ src: heroImage, alt: heroAlt }, ...gallery.filter((photo) => photo.src !== heroImage)].map((photo) => ({ ...photo, ...getGalleryImageVariants(photo.src) }));
+const photos = await Promise.all([{ src: heroImage, alt: heroAlt }, ...gallery.filter((photo) => photo.src !== heroImage)].map(async (photo) => {
+  const variants = getGalleryImageVariants(photo.src);
+  if (variants.width && variants.height) return { ...photo, ...variants };
+  const { width, height } = await publicImageDimensions(photo.src);
+  return { ...photo, ...variants, width, height, fullWidth: width, fullHeight: height };
+}));
 ---
 
 <main class="package-page">
-  <div class="package-layout">
-    <header class="package-intro">
-        <p class="package-kicker">Mount Rinjani · Lombok, Indonesia</p>
-        <h1>{heading}</h1>
-        <p class="package-route">{route}</p>
-        <p class="package-tagline">{subtitle}</p>
-        <p class="package-note">{note}</p>
-        <section class="package-gallery" data-package-gallery aria-label={galleryTitle}>
-          <div class="gallery-heading"><h2>{galleryTitle}</h2><p>{galleryDescription}</p></div>
-          <div class="gallery-stage">
-            <figure class="package-photo-frame">
-              <img class="package-photo" src={heroImage} alt={heroAlt} fetchpriority="high" decoding="async" />
-              <figcaption>{businessName} <span>·</span> {detailValue("Duration")}</figcaption>
-            </figure>
-            <button class="gallery-arrow gallery-previous" type="button" data-gallery-previous aria-label="Previous package photo"><span aria-hidden="true">‹</span></button>
-            <span class="gallery-counter" aria-live="polite">1 / {photos.length}</span>
-            <button class="gallery-arrow gallery-next" type="button" data-gallery-next aria-label="Next package photo"><span aria-hidden="true">›</span></button>
-          </div>
-          <div class="gallery-thumbnails" role="group" aria-label="Choose a package photo">
-            {photos.map((photo, index) => (
-              <button class:list={["gallery-thumb", { "is-current": index === 0 }]} type="button" data-gallery-index={index} data-gallery-src={photo.full} data-gallery-alt={photo.alt} data-gallery-width={photo.fullWidth} data-gallery-height={photo.fullHeight} aria-label={`Show package photo ${index + 1}`} aria-pressed={index === 0}>
-                <img src={photo.thumbnail} alt="" loading="lazy" decoding="async" width={photo.width} height={photo.height} />
-              </button>
-            ))}
-          </div>
-        </section>
-        <nav class="package-intro-actions" aria-label="Package actions">
-          <a class="package-action-primary" href="#booking-options">{booking.viewOptionsCta} <span aria-hidden="true">↓</span></a>
-        </nav>
-    </header>
+  <header class="package-intro">
+    <p class="package-kicker">Mount Rinjani · Lombok, Indonesia</p>
+    <h1>{heading}</h1>
+    <p class="package-route">{route}</p>
+    <p class="package-tagline">{subtitle}</p>
+    <p class="package-note">{note}</p>
+    <section class="package-gallery" data-package-gallery aria-label={galleryTitle}>
+      <div class="gallery-heading"><h2>{galleryTitle}</h2><p>{galleryDescription}</p></div>
+      <div class="gallery-stage">
+        <figure class="package-photo-frame">
+          <img class="package-photo" src={heroImage} alt={heroAlt} width={photos[0].fullWidth} height={photos[0].fullHeight} fetchpriority="high" decoding="async" />
+          <figcaption>{businessName} <span>·</span> {detailValue("Duration")}</figcaption>
+        </figure>
+        <button class="gallery-arrow gallery-previous" type="button" data-gallery-previous aria-label="Previous package photo"><span aria-hidden="true">‹</span></button>
+        <span class="gallery-counter" aria-live="polite">1 / {photos.length}</span>
+        <button class="gallery-arrow gallery-next" type="button" data-gallery-next aria-label="Next package photo"><span aria-hidden="true">›</span></button>
+      </div>
+      <div class="gallery-thumbnails" role="group" aria-label="Choose a package photo">
+        {photos.map((photo, index) => (
+          <button class:list={["gallery-thumb", { "is-current": index === 0 }]} type="button" data-gallery-index={index} data-gallery-src={photo.full} data-gallery-alt={photo.alt} data-gallery-width={photo.fullWidth} data-gallery-height={photo.fullHeight} aria-label={`Show package photo ${index + 1}`} aria-pressed={index === 0}>
+            <img src={photo.thumbnail} alt="" loading="lazy" decoding="async" width={photo.width} height={photo.height} />
+          </button>
+        ))}
+      </div>
+    </section>
+    <nav class="package-intro-actions" aria-label="Package actions">
+      <a class="package-action-primary" href="#booking-options">{booking.viewOptionsCta} <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
 
-    <div class="package-sections">
-      <slot />
+  <div class="package-layout">
+    <div class="package-overview">
+      <slot name="overview" />
     </div>
 
-    <section class="package-booking" id="booking-options" aria-label="Package booking information">
+    <aside class="package-booking" id="booking-options" aria-label="Package booking information" tabindex="-1">
       <div class="booking-card">
-        <p class="booking-card-kicker">{booking.packageCardKicker}</p>
-        <h2>{title}</h2>
+        <header class="booking-card-header">
+          <p class="booking-card-kicker">{booking.packageCardKicker}</p>
+          <h2>{title}</h2>
+          {route && <p class="booking-card-route">{route}</p>}
+        </header>
         <dl class="booking-facts">
           <div><dt>Duration</dt><dd>{detailValue("Duration")}</dd></div>
           <div><dt>Difficulty</dt><dd>{detailValue("Difficulty")}</dd></div>
           <div><dt>Starting point</dt><dd>{detailValue("Starting point")}</dd></div>
-          <div><dt>Finishing point</dt><dd>{detailValue("Finishing point")}</dd></div>
-          <div><dt>Maximum elevation</dt><dd>{detailValue("Maximum elevation")}</dd></div>
-          <div><dt>Camping location</dt><dd>{detailValue("Camping location")}</dd></div>
-          <div><dt>Group / private</dt><dd>{booking.groupPrivateText}</dd></div>
         </dl>
-        <section class="price-options" aria-label="Tour pricing options">
-          <article class="price-option">
-            <h3 class="price-option-heading price-option-heading-green">{booking.trekOnly.label}</h3>
-            <div class="price-option-body">
-              <p class="price-option-description">{booking.trekOnly.description}</p>
-              <p class="price-value"><strong>{booking.priceText}</strong><span>{booking.priceUnit}</span></p>
+        <section class="booking-options-summary" aria-label="Booking options">
+          <article class="booking-option-card">
+            <h3 class="booking-option-heading">{booking.trekOnly.label}</h3>
+            <div class="booking-option-body">
+              <ul>
+                <li>Professional trekking guide and porter support</li>
+                <li>National Park permit, meals, and drinking water</li>
+                <li>Camping gear and trekking gear loans, as available</li>
+                {bookingSummary.trailTransfers && <li>{bookingSummary.trailTransfers}</li>}
+              </ul>
+              {bookingSummary.meetingPoint && <p class="booking-meeting-point"><strong>Meeting point</strong> · {bookingSummary.meetingPoint}</p>}
             </div>
           </article>
-          <article class="price-option">
-            <h3 class="price-option-heading price-option-heading-blue"><span>{booking.trekTransportation.label}</span><em class="recommended-choice">{booking.recommendedLabel}</em></h3>
-            <div class="price-option-body">
-              <p class="price-option-description">{booking.trekTransportation.description}</p>
-              <p class="price-value"><strong>{booking.priceText}</strong><span>{booking.priceUnit}</span></p>
+          <article class="booking-option-card">
+            <h3 class="booking-option-heading"><span>Trek &amp; Transportation</span><em>Highly recommended</em></h3>
+            <div class="booking-option-body">
+              <ul>
+                <li>Everything in Trek Only</li>
+                <li>Pre-trek pickup and post-trek drop-off in Lombok</li>
+                <li>Hotel, harbour, or airport transfers by arrangement</li>
+              </ul>
             </div>
           </article>
         </section>
-        <button class="booking-card-button" type="button" data-booking-open data-booking-package={packageId} aria-haspopup="dialog" aria-controls="booking-modal">{booking.checkAvailabilityCta} <span aria-hidden="true">↗</span></button>
-        <p class="booking-card-note">{booking.bookingCardNote}</p>
+        <div class="booking-card-actions">
+          <button class="btn btn-forest booking-card-button" type="button" data-booking-open data-booking-package={packageId} aria-haspopup="dialog" aria-controls="booking-modal">{booking.checkAvailabilityCta} <span aria-hidden="true">→</span></button>
+        </div>
       </div>
-    </section>
-  </div>
-  <div class="mobile-booking-bar" aria-label="Quick booking">
-    <p><strong>{booking.priceText}</strong><span>{booking.priceUnit}</span></p>
-    <button type="button" data-booking-open data-booking-package={packageId} aria-haspopup="dialog" aria-controls="booking-modal" aria-label={`${booking.checkAvailabilityCta} for ${title}`}>{booking.checkAvailabilityCta} <span aria-hidden="true">↗</span></button>
+    </aside>
+
+    <div class="package-sections">
+      <slot />
+    </div>
   </div>
 </main>
 
 <style>
-  .package-page{min-height:100vh;background:radial-gradient(ellipse at 2% 0%,rgba(35,77,55,.28),transparent 38%),linear-gradient(180deg,#0b1711 0%,#09110d 44%,#080b09 100%);padding:calc(var(--header-h) + 28px) 0 24px}
-  .package-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start;width:min(1320px,calc(100% - 8vw));margin-inline:auto}
-  .package-intro,.package-sections{width:min(70%,900px);max-width:100%;margin-inline:auto}
-  .package-intro{min-width:0;padding:0 0 22px}
-  .package-kicker,.booking-card-kicker{margin:0 0 12px;color:var(--gold-soft);font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
-  .package-intro h1{max-width:900px;margin:0;color:#f5f0e5;font:500 clamp(2.7rem,5.1vw,5rem)/.98 var(--font-display);letter-spacing:-.025em;overflow-wrap:anywhere}
-  .package-route{max-width:820px;margin:17px 0 7px;color:#e3dccd;font:400 clamp(1.25rem,2.2vw,1.85rem)/1.35 var(--font-display)}
-  .package-tagline{max-width:780px;margin:8px 0 9px;color:#b1b9ae;font-size:.86rem;line-height:1.65}
-  .package-note{max-width:780px;margin:0 0 23px;color:#a9b3aa;font-size:.85rem;line-height:1.65}
+  .package-page {
+    --package-navbar-fallback: 119px;
+    --package-content-width: min(900px, calc((100% - 8vw) * .7));
+    --package-navbar: var(--package-navbar-height, var(--package-navbar-fallback));
+    --booking-sticky-gap: 16px;
+    --booking-sticky-top: calc(var(--package-navbar) + var(--booking-sticky-gap));
+    --package-section-space: clamp(30px, 4vw, 44px);
+    --package-panel-pad: clamp(18px, 2vw, 25px);
+    --package-list-pad: 8px;
+    --package-map-pad: clamp(32px, 4vw, 56px);
+    min-height: 100vh;
+    background: var(--surface);
+    padding: calc(var(--package-navbar) + 20px) 0 16px;
+  }
+
+  .package-intro,
+  .package-overview,
+  .package-booking,
+  .package-sections > :global(*) {
+    width: var(--package-content-width);
+    margin-inline: auto;
+  }
+  .package-layout{margin-top:12px}
+  .package-intro{min-width:0}
+  .package-kicker{color:var(--gold-ink)}
+  .package-kicker,.booking-card-kicker{margin:0 0 12px;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+  .package-intro h1{max-width:900px;margin:0;color:var(--brand-forest);font:500 clamp(2.7rem,5.1vw,5rem)/.98 var(--font-display);letter-spacing:-.025em;overflow-wrap:anywhere}
+  .package-route{max-width:820px;margin:17px 0 7px;color:var(--ink);font:400 clamp(1.25rem,2.2vw,1.85rem)/1.35 var(--font-display)}
+  .package-tagline{max-width:780px;margin:8px 0 9px;color:var(--ink-muted);font-size:.86rem;line-height:1.65}
+  .package-note{max-width:780px;margin:0 0 18px;color:var(--ink-muted);font-size:.85rem;line-height:1.65}
   .package-gallery{min-width:0}
   .gallery-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 12px}
-  .gallery-heading h2{margin:0;color:#f0ebdf;font:500 1.55rem/1.1 var(--font-display)}
-  .gallery-heading p{max-width:290px;margin:0;color:#a9b3aa;font-size:.69rem;line-height:1.45;text-align:right}
+  .gallery-heading h2{margin:0;color:var(--brand-forest);font:500 1.55rem/1.1 var(--font-display)}
+  .gallery-heading p{max-width:290px;margin:0;color:var(--ink-muted);font-size:.69rem;line-height:1.45;text-align:right}
   .gallery-stage{position:relative;isolation:isolate}
-  .package-photo-frame{position:relative;isolation:isolate;aspect-ratio:1.78;min-height:270px;margin:0;overflow:hidden;border:1px solid rgba(212,175,55,.27);border-radius:4px;background:#102017;box-shadow:0 24px 70px rgba(0,0,0,.32)}
+  .package-photo-frame{position:relative;isolation:isolate;aspect-ratio:1.78;min-height:270px;margin:0;overflow:hidden;border:1px solid rgba(212,175,55,.27);border-radius:4px;background:#102017;box-shadow:0 20px 52px rgba(0,0,0,.16)}
   .package-photo-frame::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(4,8,6,.68));pointer-events:none}
   .package-photo{width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.86) brightness(.9)}
   .package-photo-frame figcaption{position:absolute;z-index:1;right:18px;bottom:14px;left:18px;color:#e9e2d3;font-size:.59rem;letter-spacing:.16em;text-transform:uppercase}
   .package-photo-frame figcaption span{padding-inline:7px;color:var(--gold-soft)}
   .gallery-arrow{position:absolute;z-index:2;top:50%;display:grid;place-items:center;width:45px;height:45px;padding:0;transform:translateY(-50%);border:1px solid rgba(230,199,106,.65);border-radius:50%;background:rgba(6,13,9,.76);color:#f2dc98;font:300 2rem/1 var(--font-display);cursor:pointer;transition:background .2s,color .2s,scale .2s}
   .gallery-arrow:hover{background:var(--gold);color:#10140f;scale:1.06}
-  .gallery-arrow:focus-visible,.gallery-thumb:focus-visible{outline:2px solid #f3ead6;outline-offset:3px}
+  .gallery-arrow:focus-visible{outline:2px solid #f3ead6;outline-offset:3px}
+  .gallery-thumb:focus-visible{outline:2px solid var(--gold-ink);outline-offset:3px}
   .gallery-previous{left:16px}.gallery-next{right:16px}
   .gallery-counter{position:absolute;z-index:2;right:15px;bottom:14px;padding:5px 9px;border:1px solid rgba(255,255,255,.15);background:rgba(5,8,6,.72);color:#f1ecdf;font-size:.62rem;letter-spacing:.1em;font-variant-numeric:tabular-nums}
   .gallery-thumbnails{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:10px}
-  .gallery-thumb{position:relative;min-width:0;aspect-ratio:1.55;padding:0;overflow:hidden;border:1px solid rgba(212,175,55,.2);border-radius:2px;background:#102017;cursor:pointer;opacity:.7;transition:opacity .2s,border-color .2s,transform .2s}
+  .gallery-thumb{position:relative;min-width:0;aspect-ratio:1.7;padding:0;overflow:hidden;border:1px solid rgba(212,175,55,.2);border-radius:2px;background:#102017;cursor:pointer;opacity:.7;transition:opacity .2s,border-color .2s,transform .2s}
   .gallery-thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(.8);transition:transform .35s,filter .3s}
-  .gallery-thumb:hover,.gallery-thumb.is-current{border-color:var(--gold-soft);opacity:1}
+  .gallery-thumb:hover,.gallery-thumb.is-current{border-color:var(--gold-ink);opacity:1}
   .gallery-thumb:hover img{transform:scale(1.04);filter:saturate(1)}
-  .package-intro-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-  .package-intro-actions a{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:45px;padding:11px 17px;border:1px solid rgba(212,175,55,.45);color:#e9e2d3;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
-  .package-intro-actions a:hover{border-color:var(--gold);background:rgba(212,175,55,.09);color:var(--gold-soft)}
-  .package-intro-actions .package-action-primary{background:linear-gradient(135deg,#d4af37,#a67c32);border-color:transparent;color:#11140f}
-  .package-intro-actions .package-action-primary:hover{background:linear-gradient(135deg,#e6c76a,#c59b36);color:#11140f}
-  .package-booking{min-width:0;padding-top:8px;scroll-margin-top:calc(var(--header-h) + 20px)}
-  .booking-card{padding:27px 24px 23px;border:1px solid rgba(212,175,55,.35);border-radius:4px;background:linear-gradient(155deg,rgba(17,39,27,.98),rgba(10,20,14,.98));box-shadow:0 24px 65px rgba(0,0,0,.34)}
-  .booking-card-kicker{margin-bottom:10px;color:var(--gold)}
-  .booking-card h2{margin:0 0 22px;color:#f4eedf;font:500 clamp(1.7rem,2.4vw,2.35rem)/1.04 var(--font-display);overflow-wrap:anywhere}
-  .booking-facts{margin:0 0 19px}
-  .booking-facts>div{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09)}
-  .booking-facts dt{margin-bottom:3px;color:#a7ad9f;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase}
-  .booking-facts dd{margin:0;color:#f1ecdf;font:500 1.08rem/1.3 var(--font-display);overflow-wrap:anywhere}
-  .booking-facts>div:last-child dd{font:400 .77rem/1.55 var(--font-body);color:#c2c7bc}
-  .price-options{display:grid;gap:11px;margin:0 0 18px}
-  .price-option{overflow:hidden;border:1px solid rgba(212,175,55,.19);background:rgba(4,10,6,.56)}
-  .price-option-heading{margin:0;padding:11px 13px;color:#f1f3ec;font-size:.66rem;font-weight:600;letter-spacing:.08em;line-height:1.4;text-transform:uppercase;overflow-wrap:anywhere}
-  .price-option-heading-blue{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .recommended-choice{flex:none;color:#D8C18B;font-size:12px;font-style:italic;font-weight:400;letter-spacing:normal;line-height:1.35;text-transform:none;white-space:nowrap}
-  .price-option-heading-green{background:#17462e}
-  .price-option-heading-blue{background:#193b59}
-  .price-option-body{padding:12px 13px 13px}
-  .price-value{display:flex;justify-content:space-between;align-items:baseline;gap:9px;margin:0 0 5px}
-  .price-value strong{color:var(--gold-soft);font:500 1.12rem/1.2 var(--font-display)}
-  .price-value span{flex:none;color:#9ca69a;font-size:.61rem}
-  .price-option-description{margin:0 0 5px;color:#b5beb2;font-size:.7rem;line-height:1.55;overflow-wrap:anywhere}
-  .booking-card-button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:14px 16px;border:0;background:linear-gradient(135deg,#16823b,#0d642c);color:#fff;font:700 .68rem/1.2 var(--font-body);letter-spacing:.11em;text-align:left;text-decoration:none;text-transform:uppercase;cursor:pointer;transition:filter .2s,transform .2s}
-  .booking-card-button:hover{filter:brightness(1.12);transform:translateY(-2px)}
-  .booking-card-button:focus-visible,.package-intro-actions a:focus-visible{outline:2px solid #f3ead6;outline-offset:3px}
-  .booking-card-note{margin:13px 0 0;color:#959d91;font-size:.68rem;line-height:1.55}
+  .package-intro-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+  .package-intro-actions a{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:45px;padding:11px 17px;border:1px solid rgba(212,175,55,.45);color:var(--ink);font-size:.66rem;font-weight:600;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
+  .package-intro-actions a:hover{border-color:var(--gold);background:rgba(212,175,55,.09);color:var(--gold-ink)}
+  .package-intro-actions .package-action-primary{background:var(--brand-forest);border-color:transparent;color:var(--surface)}
+  .package-intro-actions .package-action-primary:hover{background:var(--brand-forest-dark);color:var(--surface)}
+  .package-booking{min-width:0;margin-block:8px 20px}
+  .booking-card{--booking-inset:14px;--booking-space:10px;border:1px solid var(--line-light);border-radius:5px;background:var(--surface-ivory);color:var(--ink);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+  .booking-card-header{padding:12px var(--booking-inset);background:var(--brand-forest-dark);border-radius:4px 4px 0 0}
+  .booking-card-kicker{margin-bottom:6px;color:var(--gold-soft)}
+  .booking-card h2{margin:0;color:var(--cream);font:500 1.5rem/1.08 var(--font-display);overflow-wrap:anywhere}
+  .booking-card-route{margin:5px 0 0;color:#e0e9e2;font-size:.75rem;line-height:1.35;overflow-wrap:anywhere}
+  .booking-facts{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,.93fr) minmax(0,1.31fr);gap:8px;margin:0;padding:var(--booking-space) var(--booking-inset);border-bottom:1px solid var(--line-light)}
+  .booking-facts dt{margin-bottom:3px;color:var(--gold-ink);font-size:.7rem;font-weight:600;line-height:1.25}
+  .booking-facts dd{margin:0;font-size:.8125rem;line-height:1.3;overflow-wrap:anywhere}
+  .booking-options-summary{display:grid;gap:8px;padding:var(--booking-space) var(--booking-inset) 0}
+  .booking-option-card{border:1px solid var(--line-light);border-radius:4px}
+  .booking-option-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;margin:0;padding:6px 9px;border-radius:3px 3px 0 0;background:var(--brand-forest);color:var(--cream);font-size:.8125rem;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+  .booking-option-heading em{color:var(--gold-soft);font-size:.75rem;font-weight:400}
+  .booking-option-body{padding:7px 9px 8px;font-size:.8125rem;line-height:1.36;overflow-wrap:anywhere}
+  .booking-option-body ul{margin:0;padding-inline-start:1em}
+  .booking-option-body li + li{margin-top:1px}
+  .booking-option-body li::marker{color:var(--gold-ink)}
+  .booking-meeting-point{margin:6px 0 0;padding-top:5px;border-top:1px solid var(--line-light);color:var(--ink-muted)}
+  .booking-meeting-point strong{color:var(--ink)}
+  .booking-card-actions{padding:var(--booking-space) var(--booking-inset)}
+  .booking-card-button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:9px 14px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-align:left}
+  .booking-card-button:focus-visible{outline:2px solid var(--gold-ink);outline-offset:3px}
+  .package-intro-actions a:focus-visible{outline:2px solid var(--gold-ink);outline-offset:3px}
   .package-sections{min-width:0}
-  .mobile-booking-bar{display:none}
-  .package-sections :global(.section){padding:46px 0;border-bottom:1px solid rgba(212,175,55,.13)}
-  .package-sections :global(.overview){position:relative;isolation:isolate;background:#050505}
-  .package-sections :global(.overview)::before{position:absolute;z-index:-1;inset-block:0;left:50%;width:100vw;transform:translateX(-50%);background:#050505;content:"";pointer-events:none}
-  .package-sections :global(.container){width:100%;max-width:none;margin-inline:0}
-  .package-sections :global(.section-intro){margin-bottom:26px}
-  .package-sections :global(.section-heading){font-size:clamp(2.2rem,3.7vw,3.65rem)}
-  .package-sections :global(.section-copy){font-size:.94rem;line-height:1.75}
-  .package-sections :global(.facilities){background:linear-gradient(145deg,rgba(19,43,30,.42),rgba(8,13,10,.38))}
-  .package-sections :global(.inclusion-note){margin:-12px 0 24px;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(212,175,55,.045);color:#b9c0b5;font-size:.79rem;line-height:1.65}
-  .package-sections :global(.trekking-info){background:linear-gradient(145deg,rgba(17,39,27,.4),rgba(7,12,9,.35))}
+  :is(.package-overview,.package-sections) :global(.section){padding:var(--package-section-space) 0;border-bottom:1px solid rgba(212,175,55,.13)}
+  :is(.package-overview,.package-sections) :global(:is(.section,.route-showcase)){--section-title:var(--brand-forest);--section-copy:var(--ink-muted);--section-accent:var(--gold-ink);--focus-color:var(--gold-ink)}
+  :is(.package-overview,.package-sections) :global(.container){width:100%;max-width:none;margin-inline:0}
+  :is(.package-overview,.package-sections) :global(.section-intro){margin-bottom:22px}
+  .package-sections :global(.section-intro:has(+ .inclusion-note)){margin-bottom:14px}
+  :is(.package-overview,.package-sections) :global(.section-heading){font-size:clamp(2.2rem,3.7vw,3.65rem)}
+  :is(.package-overview,.package-sections) :global(.section-copy){font-size:.94rem;line-height:1.75}
+  .package-sections :global(.itinerary :is(.arrival-panel, .arrival-accommodation, .arrival-recommendation, .itinerary-timing-note)) {
+    background: var(--surface-ivory);
+  }
+  /* The sections span the full row, while their content follows the package column. */
+  .package-sections > :global(:is(.facilities, .trekking-info)) {
+    width: 100%;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .package-sections > :global(:is(.facilities, .trekking-info) > .container) {
+    width: var(--package-content-width);
+    margin-inline: auto;
+  }
+
+  .package-sections :global(.arrival-list li) {
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
+  }
+
+  .package-sections :global(.arrival-list li > *, .arrival-panel h4, .arrival-accommodation h4, .day-card .itinerary-entry strong) {
+    overflow-wrap: anywhere;
+  }
+
+  .package-sections :global(.facility-grid article, .info-grid article) {
+    border: 1px solid var(--line-light);
+    background: var(--surface-ivory);
+  }
+
+  .package-sections :global(.facility-grid li) {
+    border-top: 1px solid var(--line-light);
+  }
+
+  .package-sections :global(.facility-grid h3) {
+    color: var(--brand-forest);
+  }
+
+  .package-sections :global(.facility-grid :is(p, li), .info-grid article, .inclusion-note) {
+    color: var(--ink-muted);
+  }
+
+  .package-sections :global(.facility-mark, .equipment-loan-list li::marker, :is(.facilities, .trekking-info) a) {
+    color: var(--gold-ink);
+  }
+
+  .package-sections :global(.facility-grid li::before) {
+    background: var(--gold-ink);
+  }
+
+  .package-sections :global(.inclusion-note){margin:0 0 18px;padding:12px 16px;border-left:2px solid var(--gold-ink);background:var(--surface-ivory);font-size:.79rem;line-height:1.65}
   .package-sections :global(.info-grid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-  .package-sections :global(.info-grid article){min-width:0;padding:20px 18px;border:1px solid rgba(212,175,55,.18);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
-  .package-sections :global(.info-label){display:block;margin-bottom:10px;color:var(--gold-soft);font:500 1.2rem/1.15 var(--font-display)}
-  .package-sections :global(.info-grid article p){margin:0;color:#aeb6aa;font-size:.78rem;line-height:1.65}
-  .package-sections :global(.equipment-loan-list li){font-size:.76rem;font-weight:500;line-height:1.65;color:#aeb6aa}
+  .package-sections :global(.info-grid article){min-width:0;padding:20px 18px}
+  .package-sections :global(.info-label){display:block;margin-bottom:10px;color:var(--brand-forest);font:500 1.2rem/1.15 var(--font-display)}
+  .package-sections :global(.info-grid article p){margin:0;font-size:.78rem;line-height:1.65}
+  .package-sections :global(.equipment-loan-list li){font-size:.76rem;font-weight:500;line-height:1.65}
   .package-sections :global(.booking){margin-top:32px;padding:42px 24px;border:1px solid rgba(212,175,55,.25);border-radius:4px}
-  @media(max-width:980px){.package-layout{width:min(900px,calc(100% - 8vw));gap:28px}.package-intro,.package-sections{width:100%}.booking-card{padding:24px}.booking-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.booking-card h2{max-width:680px}.package-sections :global(.section){padding:44px 0}.package-sections :global(.info-grid){grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:700px){.package-page{padding-top:calc(var(--header-h) + 20px);padding-bottom:16px}.package-layout{width:calc(100% - 36px);gap:22px}.package-intro h1{font-size:clamp(2.45rem,11vw,3.7rem)}.package-route{font-size:1.2rem}.package-photo-frame{aspect-ratio:1.18;min-height:0}.gallery-heading{display:block}.gallery-heading p{margin-top:5px;text-align:left}.gallery-arrow{width:40px;height:40px}.gallery-previous{left:10px}.gallery-next{right:10px}.gallery-thumbnails{gap:6px}.gallery-thumb{aspect-ratio:1.2}.package-intro-actions{display:grid;grid-template-columns:1fr}.package-intro-actions a{width:100%}.booking-card{padding:22px 19px}.booking-facts{grid-template-columns:1fr 1fr;column-gap:13px}.booking-facts dd{font-size:1rem}.package-sections :global(.section){padding:36px 0}.package-sections :global(.booking){margin-top:26px;padding:34px 19px}.package-sections :global(.gallery-grid){grid-template-columns:1fr 1fr}.package-sections :global(.info-grid){grid-template-columns:1fr}.package-sections :global(.inclusion-note){margin:0 0 18px}.mobile-booking-bar{position:fixed;z-index:1100;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;display:flex;align-items:center;justify-content:space-between;gap:clamp(10px,4vw,24px);width:min(560px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));min-height:64px;padding:9px 12px;border:1px solid rgba(212,175,55,.42);border-radius:4px;background:rgba(9,18,13,.97);box-shadow:0 10px 30px rgba(0,0,0,.42);backdrop-filter:blur(12px);transform:translateX(-50%)}.mobile-booking-bar p{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px;margin:0}.mobile-booking-bar p strong{overflow:hidden;color:var(--gold-soft);font:500 .9rem/1.15 var(--font-display);text-overflow:ellipsis;white-space:nowrap}.mobile-booking-bar p span{color:#a9b3aa;font-size:.62rem}.mobile-booking-bar>a{display:flex;flex:none;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 clamp(10px,3vw,16px);background:linear-gradient(135deg,#16823b,#0d642c);color:#fff;font-size:clamp(.56rem,2.5vw,.66rem);font-weight:700;letter-spacing:.035em;text-decoration:none;text-transform:uppercase;white-space:nowrap}.mobile-booking-bar>a:focus-visible{outline:2px solid #f3ead6;outline-offset:3px}:global(body:has(.package-page) .wa-float){bottom:calc(88px + env(safe-area-inset-bottom))}}
-  @media(max-width:420px){.booking-facts{grid-template-columns:1fr}.package-photo-frame{aspect-ratio:1.05}.gallery-thumbnails{grid-template-columns:repeat(4,minmax(0,1fr))}.package-sections :global(.gallery-grid){grid-template-columns:1fr}}
-  @media(max-width:380px){.mobile-booking-bar{gap:8px;padding:8px 10px}.mobile-booking-bar p strong{font-size:.8rem}.mobile-booking-bar>a{min-height:44px;padding-inline:9px;font-size:.54rem}}
-  @media(max-width:700px){.mobile-booking-bar>button{display:flex;flex:none;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 clamp(10px,3vw,16px);border:0;background:linear-gradient(135deg,#16823b,#0d642c);color:#fff;font:700 clamp(.56rem,2.5vw,.66rem)/1.2 var(--font-body);letter-spacing:.035em;text-align:center;text-transform:uppercase;white-space:nowrap;cursor:pointer}.mobile-booking-bar>button:focus-visible{outline:2px solid #f3ead6;outline-offset:3px}}
-  @media(max-width:380px){.mobile-booking-bar>button{min-height:44px;padding-inline:9px;font-size:.54rem}}
-  @media(min-width:1024px){.package-intro,.package-sections{width:min(100%,1120px);max-width:100%;margin-inline:auto}}
+  @media(max-width:980px) {
+    .package-page{--package-content-width:min(900px,calc(100% - 8vw))}
+    .package-sections :global(.info-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+
+  @media(max-width:900px) {
+    .package-page{--package-navbar-fallback:97px}
+  }
+
+  @media(max-width:700px) {
+    .package-page{--package-navbar-fallback:85px;--package-content-width:calc(100% - 36px);padding-bottom:16px}
+    .package-layout{margin-top:8px}
+    .package-intro h1{font-size:clamp(2.45rem,11vw,3.7rem)}
+    .package-route{font-size:1.2rem}
+    .package-photo-frame{aspect-ratio:1.18;min-height:0}
+    .gallery-heading{display:block}
+    .gallery-heading p{margin-top:5px;text-align:left}
+    .gallery-arrow{width:40px;height:40px}
+    .gallery-previous{left:10px}
+    .gallery-next{right:10px}
+    .gallery-thumbnails{gap:6px}
+    .gallery-thumb{aspect-ratio:1.35}
+    .package-intro-actions{display:grid;grid-template-columns:1fr}
+    .package-intro-actions a{width:100%}
+    .package-sections :global(.gallery-grid){grid-template-columns:1fr 1fr}
+    .package-sections :global(.info-grid){grid-template-columns:1fr}
+  }
+
+  @media(max-width:420px) {
+    .package-photo-frame{aspect-ratio:1.05}
+    .gallery-thumbnails{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .package-sections :global(.gallery-grid){grid-template-columns:1fr}
+  }
+
+  @media(min-width:1024px) {
+    .package-page{--package-content-width:min(1120px,calc(100% - 8vw))}
+  }
+
+  @media (min-width: 1120px) and (min-height: 360px) {
+    .package-layout {
+      --layout-width: min(1320px, calc(100% - 8vw));
+      --sidebar-width: clamp(320px, 28vw, 396px);
+      --column-gap: clamp(28px, 2.5vw, 40px);
+      --main-width: calc(var(--layout-width) - var(--sidebar-width) - var(--column-gap));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--main-width)) var(--column-gap) var(--sidebar-width) minmax(0, 1fr);
+    }
+
+    .package-overview {
+      grid-column: 2;
+      grid-row: 1;
+      width: auto;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .package-booking {
+      position: sticky;
+      z-index: 2;
+      top: var(--booking-sticky-top);
+      grid-column: 4;
+      grid-row: 1 / span 2;
+      align-self: start;
+      width: auto;
+      margin: var(--package-section-space) 0 0;
+    }
+
+    .package-booking.is-too-tall {
+      position: relative;
+      top: auto;
+    }
+
+    /* The full-width sections share their inner column with the surrounding content. */
+    .package-sections {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      grid-template-columns: subgrid;
+    }
+
+    .package-sections > :global(*) {
+      grid-column: 2;
+      width: auto;
+      min-width: 0;
+      margin-inline: 0;
+    }
+
+    .package-sections > :global(:is(.facilities, .trekking-info)) {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+
+    .package-sections > :global(:is(.facilities, .trekking-info) > .container) {
+      grid-column: 2;
+      width: 100%;
+      margin-inline: 0;
+    }
+  }
+
+  @media (min-width:1120px) and (min-height:360px) and (max-height:820px) {
+    .package-page{--booking-sticky-gap:12px}
+    .booking-card{--booking-space:4px;--booking-inset:10px}
+    .booking-card-header{padding-block:6px}
+    .booking-card-kicker{margin-bottom:3px}
+    .booking-card-route{margin-top:3px}
+    .booking-options-summary{gap:4px}
+    .booking-option-heading{padding:4px 7px}
+    .booking-option-body{padding:4px 7px}
+    .booking-option-body li + li{margin-top:0}
+    .booking-meeting-point{margin-top:4px;padding-top:3px}
+
+    /* Keep the shortcut in the outer grid gutter on compact desktops. */
+    :global(body:has(.package-page) .wa-float){right:3px;padding:9px}
+    :global(body:has(.package-page) .wa-float span){display:none}
+  }
+
+  @media (min-width:1120px) and (min-height:360px) and (max-height:700px) {
+    .booking-card{--booking-space:3px}
+    .booking-card-button{min-height:44px}
+  }
+
   @media(prefers-reduced-motion:reduce){.package-intro-actions a,.booking-card-button{transition:none}.booking-card-button:hover{transform:none}}
 </style>
 
 <script>
+  const packagePage = document.querySelector<HTMLElement>(".package-page");
+  const navbar = document.querySelector<HTMLElement>("#site-header");
+  const whatsapp = document.querySelector<HTMLElement>(".wa-float");
+  const bookingPanel = packagePage?.querySelector<HTMLElement>(".package-booking");
+
+  if (packagePage && navbar && whatsapp && bookingPanel) {
+    const syncBookingLayout = () => {
+      packagePage.style.setProperty("--package-navbar-height", `${navbar.offsetHeight}px`);
+      const gap = parseFloat(getComputedStyle(packagePage).getPropertyValue("--booking-sticky-gap"));
+      const panel = bookingPanel.getBoundingClientRect();
+      const shortcut = whatsapp.getBoundingClientRect();
+      const sharesColumn = panel.right > shortcut.left && panel.left < shortcut.right;
+      const viewportBottom = document.documentElement.clientHeight - 8;
+      const panelBottomLimit = sharesColumn ? Math.min(viewportBottom, shortcut.top - 12) : viewportBottom;
+      bookingPanel.classList.toggle("is-too-tall", navbar.offsetHeight + gap + panel.height > panelBottomLimit);
+    };
+
+    syncBookingLayout();
+    const observer = new ResizeObserver(syncBookingLayout);
+    [navbar, whatsapp, bookingPanel].forEach((element) => observer.observe(element));
+    window.addEventListener("resize", syncBookingLayout);
+  }
+
   document.querySelectorAll<HTMLElement>("[data-package-gallery]").forEach((gallery) => {
     const mainImage = gallery.querySelector<HTMLImageElement>(".package-photo");
     const counter = gallery.querySelector<HTMLElement>(".gallery-counter");

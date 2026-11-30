@@ -1,7 +1,11 @@
 ---
+import { publicImageDimensions } from "../lib/public-image-dimensions";
 import type { Booking, Contact, PackagePresentation } from "../lib/site-content";
 interface Props { contact: Contact; booking: Booking; packages: PackagePresentation[] }
 const { contact, booking, packages } = Astro.props;
+const summaries = await Promise.all(packages.map(async ({ bookingId, booking: item }) => ({
+  bookingId, item, ...await publicImageDimensions(item.image),
+})));
 ---
 
 <div class="booking-modal" id="booking-modal" aria-hidden="true" data-whatsapp={contact.whatsappNumber}
@@ -32,7 +36,7 @@ const { contact, booking, packages } = Astro.props;
             <label class="booking-field booking-field-wide" for="booking-package">{booking.packageSelectLabel}
               <select id="booking-package" name="package" required>
                 <option value="" disabled>{booking.packageSelectPlaceholder}</option>
-                {packages.map(({ bookingId, booking: item }) => <option value={bookingId} data-title={item.title} data-duration={item.duration} data-route={item.route} data-image={item.image}>{item.title}</option>)}
+                {summaries.map(({ bookingId, item, width, height }) => <option value={bookingId} data-title={item.title} data-duration={item.duration} data-route={item.route} data-image={item.image} data-image-width={width} data-image-height={height}>{item.title}</option>)}
               </select>
             </label>
             <label class="booking-field" for="booking-date">{booking.departureDateLabel}
@@ -81,7 +85,7 @@ const { contact, booking, packages } = Astro.props;
 
       <aside class="booking-summary" aria-labelledby="booking-summary-heading">
         <p class="booking-summary-kicker">{booking.summaryHeading}</p>
-        <img class="booking-summary-image" src={packages[0].booking.image} alt="" loading="lazy" decoding="async" />
+        <img class="booking-summary-image" alt="" loading="lazy" decoding="async" />
         <h3 id="booking-summary-heading" data-summary-title>{booking.summaryPackagePlaceholder}</h3>
         <p class="booking-summary-route" data-summary-route></p>
         <dl>
@@ -207,6 +211,13 @@ const { contact, booking, packages } = Astro.props;
     if (summaryImage) {
       summaryImage.src = selected.dataset.image ?? "";
       summaryImage.alt = `${title} landscape`;
+      if (selected.dataset.imageWidth && selected.dataset.imageHeight) {
+        summaryImage.width = Number(selected.dataset.imageWidth);
+        summaryImage.height = Number(selected.dataset.imageHeight);
+      } else {
+        summaryImage.removeAttribute("width");
+        summaryImage.removeAttribute("height");
+      }
     }
   };
 

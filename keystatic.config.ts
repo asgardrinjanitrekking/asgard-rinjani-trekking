@@ -384,6 +384,10 @@ export const createKeystaticConfig = (existingImagePaths: string[]) => config({
         }, { label: 'Homepage listing card', layout: [12, 12, 6, 3, 3, 12, 12], description: 'Shown in the homepage package grid when this package is featured.' }),
         heroHeading: fields.text({ label: 'Hero and slideshow — Heading' }),
         heroRoute: fields.text({ label: 'Hero route line', description: 'The route shown below the public hero heading.' }),
+        bookingSummary: fields.object({
+          trailTransfers: fields.text({ label: 'Booking sidebar — Trail transfers' }),
+          meetingPoint: fields.text({ label: 'Booking sidebar — Meeting point' }),
+        }, { label: 'Booking sidebar summary' }),
         subtitle: fields.text({ label: 'Hero subtitle', multiline: true }),
         note: fields.text({ label: 'Hero note', multiline: true }),
         heroMedia: fields.object({
