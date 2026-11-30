@@ -238,7 +238,9 @@ const summaries = await Promise.all(packages.map(async ({ bookingId, booking: it
 
   const openBookingModal = (trigger: HTMLElement) => {
     if (!bookingModal || !bookingDialog || !packageSelect) return;
-    lastBookingTrigger = trigger;
+    const bookingSheet = trigger.closest<HTMLDialogElement>(".mobile-booking-sheet[open]");
+    bookingSheet?.close();
+    lastBookingTrigger = bookingSheet ? document.querySelector<HTMLElement>("#mobile-booking-action") : trigger;
     const packageId = trigger.dataset.bookingPackage;
     bookingForm?.reset();
     if (packageId && [...packageSelect.options].some((option) => option.value === packageId)) packageSelect.value = packageId;
