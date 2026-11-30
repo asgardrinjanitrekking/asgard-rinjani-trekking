@@ -3,6 +3,7 @@ import type { Contact } from "../lib/site-content";
 interface Props { contact: Contact }
 const { contact } = Astro.props;
 const homeHref = `${import.meta.env.BASE_URL.replace(/\/+$/, "")}/`;
+const isHome = Astro.url.pathname === homeHref;
 
 const links = [
   { href: homeHref, label: "Home" },
@@ -13,10 +14,30 @@ const links = [
 ];
 ---
 
-<header class="navbar" id="site-header">
+{isHome && (
+  <div class="home-info-bar">
+    <div class="container home-info-inner">
+      <p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" />
+        </svg>
+        <span>Local trekking operator in Senaru, Lombok</span>
+      </p>
+      <a href={contact.enquiryHref} target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" d="M19.11 17.47c-.28-.14-1.64-.8-1.9-.9s-.44-.14-.63.14-.72.9-.88 1.08-.33.21-.61.07a7.7 7.7 0 0 1-2.26-1.4 8.45 8.45 0 0 1-1.56-1.94c-.16-.28 0-.43.12-.57s.28-.33.42-.5.18-.35.28-.46.03-.35-.03-.49-.63-1.52-.86-2.07c-.23-.54-.46-.47-.63-.48h-.54c-.19 0-.5.07-.76.35-.26.28-1 1.02-1 2.43s1.03 2.79 1.17 2.98c.14.19 2.01 3.08 4.88 4.32.68.29 1.21.47 1.6.6.67.21 1.27.18 1.75.11.53-.08 1.64-.67 1.87-1.32s.23-1.2.16-1.32-.25-.19-.53-.33zM16.03 29c-2.27 0-4.5-.61-6.46-1.77L3 29l1.8-6.46A12.94 12.94 0 1 1 16.03 29zm0-23.57a10.62 10.62 0 0 0-9 16.24l.23.38-.95 3.47 3.55-.93.35.2a10.6 10.6 0 1 0 5.82-19.36z" />
+        </svg>
+        {contact.whatsappLabel}
+      </a>
+    </div>
+  </div>
+)}
+
+<header class:list={["navbar", isHome && "navbar-home"]} id="site-header">
   <div class="nav-inner">
     <a href={homeHref} class="logo">
-      <img src={`${homeHref}images/logoweb.png`} alt={`${contact.businessName} logo`} />
+      <img class="logo-gold" src={`${homeHref}images/logoweb.png`} alt={`${contact.businessName} logo`} width="500" height="500" loading="lazy" />
+      <img class="logo-forest" src={`${homeHref}images/logoweb-forest.png`} alt={`${contact.businessName} logo`} width="500" height="500" />
     </a>
 
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
@@ -27,7 +48,7 @@ const links = [
 
     <nav class="nav-menu" id="nav-menu">
       {links.map((link) => (
-        <a href={link.href}>{link.label}</a>
+        <a href={link.href} aria-current={isHome && link.href === homeHref ? "page" : undefined}>{link.label}</a>
       ))}
       <a class="nav-cta" href={contact.bookingHref}>
         {contact.whatsappBookingLabel}
@@ -37,20 +58,104 @@ const links = [
 </header>
 
 <style>
+  .home-info-bar {
+    background: var(--brand-forest);
+    color: var(--surface-ivory);
+    font-size: .75rem;
+    line-height: 1.35;
+  }
+
+  .home-info-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 34px;
+    padding-block: 4px;
+  }
+
+  .home-info-inner p,
+  .home-info-inner a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .home-info-inner a {
+    flex: none;
+    text-decoration: none;
+  }
+
+  .home-info-inner a:hover { text-decoration: underline; }
+  .home-info-inner svg { width: 15px; height: 15px; flex: none; }
+
   .navbar {
+    --nav-forest: var(--brand-forest);
+    --nav-gold: var(--gold-antique);
+    --nav-gold-text: var(--gold-ink);
+    --nav-divider: rgba(24, 61, 43, 0.13);
+    --logo-gold-display: block;
+    --logo-forest-display: none;
+    --nav-text: var(--cream);
+    --nav-accent: var(--gold);
+    --nav-accent-border: var(--gold);
+    --nav-current: var(--nav-text);
+    --nav-underline: transparent;
+    --nav-cta-hover: #0b0b0b;
+    --focus-color: var(--gold-soft);
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1000;
-    transition: background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+    transition: background-color 0.35s ease, border-color 0.35s ease;
     border-bottom: 1px solid transparent;
   }
 
-  .navbar.is-scrolled {
-    background: rgba(7, 7, 7, 0.92);
-    backdrop-filter: blur(16px);
-    border-bottom-color: var(--line);
+  .navbar-home,
+  :global(body:has(.package-page)) .navbar {
+    --nav-text: var(--nav-forest);
+    --nav-accent: var(--nav-gold-text);
+    --nav-accent-border: var(--nav-gold);
+    --nav-current: var(--nav-gold-text);
+    --nav-underline: var(--nav-gold);
+    --nav-cta-hover: var(--surface-ivory);
+    --focus-color: var(--nav-gold-text);
+    --logo-gold-display: none;
+    --logo-forest-display: block;
+    background-color: var(--surface-ivory);
+    border-bottom-color: var(--nav-divider);
+  }
+
+  .navbar-home {
+    --home-navbar-height: 72px;
+    position: sticky;
+  }
+
+  .navbar-home .nav-inner { min-height: var(--home-navbar-height); }
+
+  .navbar-home .logo {
+    display: flex;
+    align-items: center;
+    height: var(--home-navbar-height);
+    overflow: clip;
+  }
+
+  .navbar-home .nav-cta {
+    --nav-accent: var(--surface);
+    --nav-accent-border: var(--brand-forest);
+    --nav-cta-hover: var(--surface);
+    background: var(--brand-forest);
+  }
+
+  .navbar-home .nav-cta:hover {
+    background: var(--brand-forest-dark);
+    border-color: var(--brand-forest-dark);
+  }
+
+  .navbar-home .menu-toggle span {
+    background: var(--brand-forest);
   }
 
   .nav-inner {
@@ -68,6 +173,9 @@ const links = [
     height: auto;
   }
 
+  .logo-gold { display: var(--logo-gold-display); }
+  .logo-forest { display: var(--logo-forest-display); }
+
   .nav-menu {
     display: flex;
     align-items: center;
@@ -75,7 +183,7 @@ const links = [
   }
 
   .nav-menu a {
-    color: var(--cream);
+    color: var(--nav-text);
     text-decoration: none;
     font-size: 0.84rem;
     font-weight: 500;
@@ -83,22 +191,31 @@ const links = [
     transition: color 0.3s ease;
   }
 
+  .nav-menu a[aria-current] {
+    color: var(--nav-current);
+  }
+
+  .nav-menu a:not(.nav-cta):is(:hover, [aria-current]) {
+    text-decoration: underline var(--nav-underline);
+    text-underline-offset: 0.3em;
+  }
+
   .nav-menu a:hover {
-    color: var(--gold);
+    color: var(--nav-accent);
   }
 
   .nav-cta {
     padding: 10px 16px;
-    border: 1px solid var(--gold);
-    color: var(--gold) !important;
+    border: 1px solid var(--nav-accent-border);
+    color: var(--nav-accent) !important;
     letter-spacing: 0.12em;
     font-size: 0.68rem !important;
     text-transform: uppercase;
   }
 
   .nav-cta:hover {
-    background: var(--gold);
-    color: #0b0b0b !important;
+    background: var(--nav-accent);
+    color: var(--nav-cta-hover) !important;
   }
 
   .menu-toggle {
@@ -113,7 +230,7 @@ const links = [
     display: block;
     width: 24px;
     height: 1.5px;
-    background: var(--gold);
+    background: var(--nav-accent-border);
     margin: 6px 0;
     transition: 0.3s ease;
   }
@@ -129,16 +246,23 @@ const links = [
     }
 
     .nav-menu {
+      --nav-text: var(--nav-forest);
+      --nav-accent: var(--nav-gold-text);
+      --nav-accent-border: var(--nav-gold);
+      --nav-current: var(--nav-gold-text);
+      --nav-underline: var(--nav-gold);
+      --nav-cta-hover: var(--surface-ivory);
+      --focus-color: var(--nav-gold-text);
       display: none;
       position: absolute;
       top: 100%;
       left: 0;
       width: 100%;
-      background: rgba(7, 7, 7, 0.98);
+      background-color: var(--surface-ivory);
       flex-direction: column;
       gap: 0;
       padding: 12px 0 28px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--nav-divider);
     }
 
     .nav-menu.active {
@@ -158,6 +282,9 @@ const links = [
   }
 
   @media (max-width: 700px) {
+    .navbar-home { --home-navbar-height: 58px; }
+    .home-info-bar { font-size: .68rem; }
+    .home-info-inner { min-height: 32px; }
     .logo img {
       width: 84px;
     }
@@ -166,19 +293,41 @@ const links = [
       gap: 12px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .navbar,
+    .nav-menu a,
+    .menu-toggle span {
+      transition: none;
+    }
+  }
 </style>
 
 <script>
-  const header = document.querySelector("#site-header");
+  const header = document.querySelector<HTMLElement>("#site-header");
   const toggle = document.querySelector(".menu-toggle");
   const menu = document.querySelector("#nav-menu");
 
-  const onScroll = () => {
-    header?.classList.toggle("is-scrolled", window.scrollY > 24);
-  };
+  if (header) {
+    const syncScrollOffset = () => {
+      document.documentElement.style.setProperty("--navbar-rendered-height", `${header.offsetHeight}px`);
+    };
+    syncScrollOffset();
+    new ResizeObserver(syncScrollOffset).observe(header);
+  }
 
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  if (header?.classList.contains("navbar-home")) {
+    const pageLinks = menu?.querySelectorAll<HTMLAnchorElement>("a:not(.nav-cta)");
+    let currentLink = menu?.querySelector<HTMLAnchorElement>('[aria-current="page"]');
+    const syncCurrentLink = () => {
+      const nextLink = Array.from(pageLinks ?? []).find((link) => link.hash === window.location.hash);
+      currentLink?.removeAttribute("aria-current");
+      nextLink?.setAttribute("aria-current", nextLink.hash ? "location" : "page");
+      currentLink = nextLink;
+    };
+    syncCurrentLink();
+    window.addEventListener("hashchange", syncCurrentLink);
+  }
 
   toggle?.addEventListener("click", () => {
     const isOpen = menu?.classList.toggle("active");

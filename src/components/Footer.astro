@@ -21,7 +21,7 @@ const popularTreks = packages.flatMap(({ footer, detailHref }) => footer ? [{ ..
     <section class="footer-brand" aria-labelledby="footer-brand-title">
       <h2 class="footer-title" id="footer-brand-title">{contact.footerBrandHeading}</h2>
       <a class="brand-logo" href={homeHref} aria-label={`${contact.businessName} home`}>
-        <img src={`${homeHref}images/logoweb.png`} alt={`${contact.businessName} logo`} width="280" height="120" loading="lazy" decoding="async" />
+        <img src={`${homeHref}images/logoweb-forest.png`} alt={`${contact.businessName} logo`} width="500" height="500" loading="lazy" decoding="async" />
       </a>
       <p class="brand-description">{contact.footerBrandDescription}</p>
     </section>
@@ -69,29 +69,38 @@ const popularTreks = packages.flatMap(({ footer, detailHref }) => footer ? [{ ..
 </footer>
 
 <style>
-  .footer{background:radial-gradient(ellipse at 12% 0%,rgba(212,175,55,.055),transparent 36%),#050605;border-top:1px solid rgba(212,175,55,.2);padding:36px 0 24px}
-  .footer-grid{display:grid;grid-template-columns:1.2fr .78fr 1fr 1.5fr;gap:clamp(26px,4vw,58px);padding-bottom:48px}
-  .footer-title{margin:0 0 23px;color:var(--gold-soft);font-size:.69rem;font-weight:600;letter-spacing:.19em;text-transform:uppercase}
-  .brand-logo{display:inline-block;margin:-5px 0 12px}
-  .brand-logo img{display:block;width:142px;height:auto;object-fit:contain}
-  .brand-description,.footer-contact p,.footer-contact a,.footer-nav>a{margin:0;color:#aaa69d;font-size:.86rem;line-height:1.75}
+  .footer{
+    --footer-copy: #46554a;
+    --footer-line: #d5d0c2;
+    background: var(--surface-ivory);
+    border-top: 1px solid var(--footer-line);
+    padding: 30px 0 22px;
+  }
+  .footer-grid{display:grid;grid-template-columns:1.2fr .78fr 1fr 1.5fr;gap:clamp(26px,4vw,58px);padding-bottom:32px}
+  .footer-title{margin:0 0 17px;color:var(--brand-forest);font-size:.69rem;font-weight:600;letter-spacing:.19em;text-transform:uppercase}
+  .brand-logo{position:relative;display:block;width:142px;height:66px;overflow:hidden;margin:0 0 10px}
+  .brand-logo img{position:absolute;top:50%;left:0;display:block;width:142px;height:auto;transform:translateY(-50%);object-fit:contain}
+  .brand-description,.footer-contact p,.footer-contact a,.footer-nav>a{margin:0;color:var(--footer-copy);font-size:.86rem;line-height:1.75}
+  .footer-contact a,.footer-nav>a{color:var(--brand-forest)}
   .brand-description{max-width:290px}
   .footer-nav>a{display:block;width:fit-content;margin:0 0 10px;text-decoration:none;transition:color .2s}
-  .footer a:hover{color:var(--gold-soft)}
-  .contact-item{margin:0 0 17px}
-  .contact-label{display:block;margin-bottom:4px;color:#77736b;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+  .footer-contact a:hover,.footer-nav>a:hover,.popular-trek:hover .popular-name{color:var(--gold-ink);text-decoration:underline}
+  .contact-item{margin:0 0 13px}
+  .contact-label{display:block;margin-bottom:4px;color:var(--gold-ink);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
   .footer-contact a{text-decoration:none;overflow-wrap:anywhere}
   .popular-list{display:grid;gap:13px}
   .popular-trek{display:grid;grid-template-columns:82px minmax(0,1fr);gap:13px;align-items:center;color:inherit;text-decoration:none}
-  .popular-trek img{display:block;width:82px;height:64px;object-fit:cover;border:1px solid rgba(212,175,55,.23);filter:saturate(.82);transition:filter .25s,border-color .25s}
-  .popular-trek:hover img{filter:saturate(1);border-color:rgba(212,175,55,.7)}
+  .popular-trek img{display:block;width:82px;height:64px;object-fit:cover;border:1px solid var(--footer-line);filter:saturate(.82);transition:filter .25s,border-color .25s}
+  .popular-trek:hover img,.popular-trek:focus-visible img{filter:saturate(1);border-color:var(--gold-ink)}
   .popular-copy,.popular-name,.popular-description{display:block;min-width:0}
-  .popular-name{margin-bottom:3px;color:#e6e0d3;font-family:var(--font-display);font-size:1rem;line-height:1.15}
-  .popular-description{color:#8f8b82;font-size:.72rem;line-height:1.45}
-  .popular-trek:focus-visible,.footer-nav>a:focus-visible,.footer-contact a:focus-visible,.brand-logo:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
-  .footer-base{padding-top:20px;border-top:1px solid rgba(255,255,255,.08);color:#77736b;font-size:.75rem;letter-spacing:.04em}
+  .popular-name{margin-bottom:3px;color:var(--brand-forest);font-family:var(--font-display);font-size:1rem;line-height:1.15;overflow-wrap:anywhere}
+  .popular-description{color:var(--footer-copy);font-size:.72rem;line-height:1.45}
+  .footer a:focus-visible{outline-color:var(--gold-ink)}
+  /* Keep the last trek clear of the floating WhatsApp button at the bottom of the page. */
+  .footer-base{min-height:54px;padding-top:16px;border-top:1px solid var(--footer-line);color:var(--footer-copy);font-size:.75rem;letter-spacing:.04em}
   .footer-base p{margin:0}
-  @media(max-width:1050px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 48px}.footer-treks{grid-column:1/-1}.popular-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.popular-trek{grid-template-columns:74px minmax(0,1fr);gap:10px}.popular-trek img{width:74px;height:60px}}
-  @media(max-width:620px){.footer{padding:24px 0 22px}.footer-grid{grid-template-columns:1fr;gap:32px;padding-bottom:34px}.footer-treks{grid-column:auto}.popular-list{grid-template-columns:1fr;gap:14px}.popular-trek{grid-template-columns:82px minmax(0,1fr)}.popular-trek img{width:82px;height:64px}.footer-title{margin-bottom:16px}.brand-description{max-width:420px}.footer-base{text-align:center;line-height:1.6}}
+  @media(max-width:1050px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}.footer-treks{grid-column:1/-1}.popular-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.popular-trek{grid-template-columns:74px minmax(0,1fr);gap:10px}.popular-trek img{width:74px;height:60px}}
+  @media(max-width:620px){.footer{padding:24px 0 22px}.footer-grid{grid-template-columns:1fr;gap:24px;padding-bottom:24px}.footer-treks{grid-column:auto}.popular-list{grid-template-columns:1fr;gap:14px}.popular-trek{grid-template-columns:82px minmax(0,1fr)}.popular-trek img{width:82px;height:64px}.footer-title{margin-bottom:16px}.brand-description{max-width:420px}.footer-base{text-align:center;line-height:1.6}}
+  @media(max-width:620px){.footer-base p{margin-inline:calc(54px + env(safe-area-inset-right, 0px))}}
   @media(prefers-reduced-motion:reduce){.footer-nav>a,.popular-trek img{transition:none}}
 </style>

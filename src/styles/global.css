@@ -2,7 +2,6 @@
   --bg: #070707;
   --bg-elevated: #101010;
   --bg-soft: #161411;
-  --bg-card: #12110e;
   --gold: #d4af37;
   --gold-deep: #a67c32;
   --gold-soft: #e6c76a;
@@ -10,8 +9,18 @@
   --text: #ece7dc;
   --text-muted: #b2ada2;
   --line: rgba(212, 175, 55, 0.22);
+  --surface: #ffffff;
+  --surface-ivory: #f7f4eb;
+  --brand-forest: #183d2b;
+  --brand-forest-dark: #10251b;
+  --gold-antique: #98752d;
+  --ink: #252525;
+  --ink-muted: #55534c;
+  --gold-ink: #795919;
+  --line-light: rgba(121, 89, 25, 0.28);
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
   --header-h: 88px;
+  --section-space: clamp(30px, 3.2vw, 48px);
   --container: min(1180px, calc(100% - 10vw));
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-body: "Outfit", system-ui, sans-serif;
@@ -23,7 +32,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  scroll-padding-top: calc(var(--navbar-rendered-height, var(--header-h)) + 16px);
 }
 
 html,
@@ -31,8 +40,8 @@ body {
   margin: 0;
   width: 100%;
   min-height: 100%;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--surface);
+  color: var(--ink);
   font-family: var(--font-body);
 }
 
@@ -52,7 +61,7 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--gold-soft);
+  outline: 2px solid var(--focus-color, var(--gold-soft));
   outline-offset: 4px;
 }
 
@@ -63,7 +72,7 @@ button:focus-visible {
 
 .eyebrow {
   margin: 0 0 16px;
-  color: var(--gold);
+  color: var(--section-accent, var(--gold));
   letter-spacing: 0.32em;
   font-size: 0.72rem;
   font-weight: 600;
@@ -82,13 +91,13 @@ button:focus-visible {
   line-height: 1.12;
   letter-spacing: -0.02em;
   margin: 0 0 18px;
-  color: var(--cream);
+  color: var(--section-title, var(--cream));
 }
 
 .section-copy {
   margin: 0;
   max-width: 640px;
-  color: var(--text-muted);
+  color: var(--section-copy, var(--text-muted));
   font-size: 1.02rem;
 }
 
@@ -106,7 +115,7 @@ button:focus-visible {
   width: 56px;
   height: 1px;
   margin: 22px auto 0;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  background: linear-gradient(90deg, transparent, var(--gold-antique), transparent);
 }
 
 .btn {
@@ -134,6 +143,19 @@ button:focus-visible {
 .btn-gold:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 30px rgba(212, 175, 55, 0.22);
+}
+
+.btn-forest {
+  border-color: var(--brand-forest);
+  background: var(--brand-forest);
+  color: var(--surface);
+}
+
+.btn-forest:hover {
+  border-color: var(--brand-forest-dark);
+  background: var(--brand-forest-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(24, 61, 43, 0.22);
 }
 
 .btn-ghost {
