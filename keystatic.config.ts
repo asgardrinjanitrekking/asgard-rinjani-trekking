@@ -395,7 +395,7 @@ export const createKeystaticConfig = (existingImagePaths: string[]) => config({
           description: fields.text({ label: 'Listing card description', multiline: true }),
           route: fields.text({ label: 'Listing card route' }),
           duration: fields.text({ label: 'Listing card duration' }),
-          difficulty: fields.text({ label: 'Listing card difficulty' }),
+          difficulty: fields.text({ label: 'Listing card difficulty', description: 'Package difficulty shown on the homepage card and in the package booking panel.' }),
           image: mediaImage(existingImagePaths, 'Listing card image'),
           imageAlt: fields.text({ label: 'Listing card image alt text' }),
         }, { label: 'Homepage listing card', layout: [12, 12, 6, 3, 3, 12, 12], description: 'Shown in the homepage package grid when this package is featured.' }),
@@ -433,7 +433,7 @@ export const createKeystaticConfig = (existingImagePaths: string[]) => config({
             label: fields.text({ label: 'Fact label' }),
             value: fields.text({ label: 'Fact value', multiline: true }),
           }, { layout: [4, 8] }),
-          { label: 'Trekking facts', description: 'Keep labels such as Duration and Difficulty intact. The booking card also uses these values.', itemLabel: (props) => itemLabel(props, ['label', 'value'], 'Package fact') },
+          { label: 'Trekking facts', description: 'Facts shown in the package overview. The booking panel uses Duration and Starting point from these facts and reads Difficulty from Listing card difficulty.', itemLabel: (props) => itemLabel(props, ['label', 'value'], 'Package fact') },
         ),
         itineraryPresentation: fields.object({
           eyebrow: fields.text({ label: 'Itinerary eyebrow' }),

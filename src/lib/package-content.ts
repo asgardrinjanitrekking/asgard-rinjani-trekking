@@ -119,6 +119,7 @@ export async function loadPackagePage(slug: string, bookingId: string, base: str
       heading: record.heroHeading,
       route: record.heroRoute,
       bookingSummary: record.bookingSummary,
+      difficulty: record.listingCard.difficulty,
       startingPrices: getStartingPrices(record.pricing),
       subtitle: record.subtitle,
       note: record.note,
