@@ -6,7 +6,9 @@ interface Detail {
 
 import { getGalleryImageVariants } from "../data/galleryImageVariants";
 import { publicImageDimensions } from "../lib/public-image-dimensions";
+import type { StartingPrices } from "../lib/package-pricing";
 import type { Booking } from "../lib/site-content";
+import ServiceStartingPrice from "./ServiceStartingPrice.astro";
 
 interface Props {
   packageId: string;
@@ -16,6 +18,7 @@ interface Props {
   heading: string;
   route: string;
   bookingSummary: { trailTransfers: string; meetingPoint: string };
+  startingPrices: StartingPrices;
   subtitle: string;
   note: string;
   heroImage: string;
@@ -26,7 +29,7 @@ interface Props {
   details: Detail[];
 }
 
-const { packageId, booking, businessName, title, heading, route, bookingSummary, subtitle, note, heroImage, heroAlt, gallery, galleryTitle, galleryDescription, details } = Astro.props;
+const { packageId, booking, businessName, title, heading, route, bookingSummary, startingPrices, subtitle, note, heroImage, heroAlt, gallery, galleryTitle, galleryDescription, details } = Astro.props;
 const detailValue = (label: string) => details.find((item) => item.label.toLowerCase() === label.toLowerCase())?.value ?? "Confirm with our team";
 const photos = await Promise.all([{ src: heroImage, alt: heroAlt }, ...gallery.filter((photo) => photo.src !== heroImage)].map(async (photo) => {
   const variants = getGalleryImageVariants(photo.src);
@@ -89,6 +92,7 @@ const photos = await Promise.all([{ src: heroImage, alt: heroAlt }, ...gallery.f
           <article class="booking-option-card">
             <h3 class="booking-option-heading">{booking.trekOnly.label}</h3>
             <div class="booking-option-body">
+              <ServiceStartingPrice price={startingPrices.trekOnly} />
               <ul>
                 <li>Professional trekking guide and porter support</li>
                 <li>National Park permit, meals, and drinking water</li>
@@ -101,6 +105,7 @@ const photos = await Promise.all([{ src: heroImage, alt: heroAlt }, ...gallery.f
           <article class="booking-option-card">
             <h3 class="booking-option-heading"><span>Trek &amp; Transportation</span><em>Highly recommended</em></h3>
             <div class="booking-option-body">
+              <ServiceStartingPrice price={startingPrices.trekAndTransportation} note="Minimum 2 people required" />
               <ul>
                 <li>Everything in Trek Only</li>
                 <li>Pre-trek pickup and post-trek drop-off in Lombok</li>
@@ -349,6 +354,10 @@ const photos = await Promise.all([{ src: heroImage, alt: heroAlt }, ...gallery.f
     .package-booking.is-too-tall {
       position: relative;
       top: auto;
+    }
+
+    .booking-card:where(:has(:global(.service-price))) {
+      --booking-space: 6px;
     }
 
     /* The full-width sections share their inner column with the surrounding content. */

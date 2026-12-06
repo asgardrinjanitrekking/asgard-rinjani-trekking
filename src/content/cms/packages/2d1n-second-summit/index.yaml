@@ -1,5 +1,10 @@
 slug: Mount Rinjani Second Summit Trekking - 2 Days 1 Night
 title: Mount Rinjani Second Summit Trekking - 2 Days 1 Night
+pricing:
+  trekOnly:
+    oneParticipant: 180
+  trekAndTransportation:
+    oneParticipant: 200
 heroHeading: Second Summit
 heroRoute: Second Summit route · exact trail and stops to be confirmed
 bookingSummary:

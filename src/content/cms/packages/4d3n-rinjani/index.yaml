@@ -1,5 +1,10 @@
 slug: Grand Rinjani Trekking - 4 Days 3 Nights
 title: Grand Rinjani Trekking - 4 Days 3 Nights
+pricing:
+  trekOnly:
+    oneParticipant: 320
+  trekAndTransportation:
+    oneParticipant: 340
 heroHeading: Grand Rinjani
 heroRoute: Multi-day Mount Rinjani route · trailheads and stages to be confirmed
 bookingSummary:

@@ -1,0 +1,33 @@
+---
+import { formatUsdPrice } from "../lib/package-pricing";
+
+interface Props {
+  price?: number;
+  note?: string;
+}
+
+const { price, note } = Astro.props;
+---
+
+{(price !== undefined || note) && (
+  <div class={price !== undefined ? "service-price" : "service-note-only"}>
+    {price !== undefined && (
+      <>
+        <span class="price-label">Starting from</span>
+        <span><strong>{formatUsdPrice(price)}</strong> USD per person</span>
+      </>
+    )}
+    {note && <p class="service-price-note">{note}</p>}
+  </div>
+)}
+
+<style>
+  .service-price{margin:0 0 6px;padding:0 0 5px;border-bottom:1px solid var(--line-light);color:var(--brand-forest);font-size:.75rem;line-height:1.15;overflow-wrap:anywhere}
+  .price-label{display:block;color:var(--gold-ink);font-size:.67rem}
+  .service-price strong{font:600 1.375rem/1.05 var(--font-display);font-variant-numeric:lining-nums tabular-nums}
+  .service-price-note{flex-basis:100%;margin:2px 0 0;color:var(--brand-forest);font:500 .7rem/1.2 var(--font-body)}
+  .service-note-only .service-price-note{margin:0 0 4px}
+  @media(min-width:1120px){
+    .service-price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;margin-bottom:3px;padding-bottom:3px}
+  }
+</style>

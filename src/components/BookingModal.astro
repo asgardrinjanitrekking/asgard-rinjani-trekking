@@ -1,5 +1,6 @@
 ---
 import { publicImageDimensions } from "../lib/public-image-dimensions";
+import { minimumParticipants } from "../lib/package-pricing";
 import type { Booking, Contact, PackagePresentation } from "../lib/site-content";
 interface Props { contact: Contact; booking: Booking; packages: PackagePresentation[] }
 const { contact, booking, packages } = Astro.props;
@@ -43,13 +44,21 @@ const summaries = await Promise.all(packages.map(async ({ bookingId, booking: it
               <input id="booking-date" name="date" type="date" required />
             </label>
             <label class="booking-field" for="booking-travelers">{booking.participantsLabel}
-              <input id="booking-travelers" name="participants" type="number" min="1" max="30" step="1" value="1" inputmode="numeric" required />
+              <input id="booking-travelers" name="participants" type="number" min={minimumParticipants.trekOnly} max="30" step="1" value="1" inputmode="numeric" required />
             </label>
           </div>
           <fieldset class="booking-options">
             <legend>{booking.optionLegend}</legend>
-            <label><input type="radio" name="bookingOption" value="Trek Only" data-label={booking.trekOnly.label} checked required /><span><strong>{booking.trekOnly.label}</strong><small>{booking.trekOnly.description}</small></span></label>
-            <label class="booking-option-transport"><input type="radio" name="bookingOption" value="Trek + Transportation" data-label={booking.trekTransportation.label} /><span><em class="recommended-choice">{booking.recommendedLabel}</em><strong>{booking.trekTransportation.label}</strong><small>{booking.trekTransportation.description}</small></span></label>
+            <label><input type="radio" name="bookingOption" value="Trek Only" data-label={booking.trekOnly.label} data-min-participants={minimumParticipants.trekOnly} checked required /><span><strong>{booking.trekOnly.label}</strong><small>{booking.trekOnly.description}</small></span></label>
+            <label class="booking-option-transport">
+              <input type="radio" name="bookingOption" value="Trek + Transportation" data-label={booking.trekTransportation.label} data-min-participants={minimumParticipants.trekAndTransportation} />
+              <span>
+                <em class="recommended-choice">{booking.recommendedLabel}</em>
+                <strong>{booking.trekTransportation.label}</strong>
+                <small>{booking.trekTransportation.description}</small>
+                <small class="booking-transport-minimum">Minimum 2 people required</small>
+              </span>
+            </label>
           </fieldset>
         </section>
 
@@ -137,6 +146,7 @@ const summaries = await Promise.all(packages.map(async ({ bookingId, booking: it
   .booking-option-transport .recommended-choice{position:absolute;top:12px;right:12px;margin:0;color:#D8C18B;font-size:12px;font-style:italic;font-weight:400;letter-spacing:normal;line-height:1.35;text-transform:none;white-space:nowrap}
   .booking-options strong{color:#eee8d8;font-size:.78rem;font-weight:500;line-height:1.4}
   .booking-options small{color:#9fa79b;font-size:.69rem;line-height:1.5}
+  .booking-options .booking-transport-minimum{justify-self:start;padding:2px 5px;border-radius:2px;background:var(--surface-ivory);color:var(--brand-forest);font:500 .7rem/1.2 var(--font-body)}
   .booking-payment-note,.booking-payment-contact{max-width:560px;color:#b4b9ad;font-size:.9rem;line-height:1.7}
   .booking-payment-contact{padding:14px 16px;border-left:2px solid #d4af37;background:rgba(212,175,55,.045);color:#d9d4c6}
   .booking-form-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:25px}
@@ -172,6 +182,7 @@ const summaries = await Promise.all(packages.map(async ({ bookingId, booking: it
   const bookingForm = bookingModal?.querySelector<HTMLFormElement>("#booking-modal-form");
   const packageSelect = bookingModal?.querySelector<HTMLSelectElement>("#booking-package");
   const bookingDate = bookingModal?.querySelector<HTMLInputElement>("#booking-date");
+  const bookingTravelers = bookingModal?.querySelector<HTMLInputElement>("#booking-travelers");
   const bookingProgress = [...(bookingModal?.querySelectorAll<HTMLElement>("[data-booking-progress]") ?? [])];
   const bookingPanels = [...(bookingModal?.querySelectorAll<HTMLElement>("[data-booking-panel]") ?? [])];
   const summaryTitle = bookingModal?.querySelector<HTMLElement>("[data-summary-title]");
@@ -189,7 +200,11 @@ const summaries = await Promise.all(packages.map(async ({ bookingId, booking: it
   let priorBodyOverflow = "";
 
   const selectedPackage = () => packageSelect?.selectedOptions[0];
-  const selectedOptionLabel = () => bookingForm?.querySelector<HTMLInputElement>('input[name="bookingOption"]:checked')?.dataset.label ?? "";
+  const selectedBookingOption = () => bookingForm?.querySelector<HTMLInputElement>('input[name="bookingOption"]:checked');
+  const selectedOptionLabel = () => selectedBookingOption()?.dataset.label ?? "";
+  const updateParticipantMinimum = () => {
+    if (bookingTravelers) bookingTravelers.min = selectedBookingOption()?.dataset.minParticipants ?? "1";
+  };
   const bookingInputValue = (name: string) => {
     const field = bookingForm?.elements.namedItem(name);
     return field instanceof HTMLInputElement ? field.value : undefined;
@@ -243,6 +258,7 @@ const summaries = await Promise.all(packages.map(async ({ bookingId, booking: it
     lastBookingTrigger = bookingSheet ? document.querySelector<HTMLElement>("#mobile-booking-action") : trigger;
     const packageId = trigger.dataset.bookingPackage;
     bookingForm?.reset();
+    updateParticipantMinimum();
     if (packageId && [...packageSelect.options].some((option) => option.value === packageId)) packageSelect.value = packageId;
     if (bookingDate) {
       const now = new Date();
@@ -276,9 +292,18 @@ const summaries = await Promise.all(packages.map(async ({ bookingId, booking: it
   bookingModal?.querySelectorAll<HTMLButtonElement>("[data-booking-close]").forEach((button) => button.addEventListener("click", closeBookingModal));
   packageSelect?.addEventListener("change", updateBookingSummary);
   bookingForm?.addEventListener("input", updateBookingSummary);
-  bookingForm?.addEventListener("change", updateBookingSummary);
+  bookingForm?.addEventListener("change", (event) => {
+    if (bookingTravelers && event.target === selectedBookingOption()) {
+      updateParticipantMinimum();
+      if (bookingTravelers.valueAsNumber < Number(bookingTravelers.min)) {
+        bookingTravelers.value = bookingTravelers.min;
+      }
+    }
+    updateBookingSummary();
+  });
   previousButton?.addEventListener("click", () => setBookingStep(bookingStep - 1));
   nextButton?.addEventListener("click", () => {
+    updateParticipantMinimum();
     const currentPanel = bookingModal?.querySelector<HTMLElement>(`[data-booking-panel="${bookingStep}"]`);
     const invalidField = currentPanel?.querySelector<HTMLElement>(":invalid");
     if (invalidField) {
@@ -293,7 +318,15 @@ const summaries = await Promise.all(packages.map(async ({ bookingId, booking: it
 
   bookingForm?.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (bookingStep !== 3 || !bookingForm.reportValidity()) return;
+    if (bookingStep !== 3) return;
+    updateParticipantMinimum();
+    if (bookingTravelers && !bookingTravelers.validity.valid) {
+      setBookingStep(1);
+      bookingTravelers.focus();
+      bookingTravelers.reportValidity();
+      return;
+    }
+    if (!bookingForm.reportValidity()) return;
     const fullName = bookingInputValue("fullName")?.trim() ?? "";
     const email = bookingInputValue("email")?.trim() ?? "";
     const country = bookingInputValue("country")?.trim() ?? "";
