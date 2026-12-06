@@ -1,5 +1,10 @@
 slug: Mount Rinjani Summit Trekking - 2 Days 1 Night
 title: Mount Rinjani Summit Trekking - 2 Days 1 Night
+pricing:
+  trekOnly:
+    oneParticipant: 180
+  trekAndTransportation:
+    oneParticipant: 210
 heroHeading: Mount Rinjani Summit
 heroRoute: Sembalun route · summit attempt subject to conditions and final confirmation
 bookingSummary:

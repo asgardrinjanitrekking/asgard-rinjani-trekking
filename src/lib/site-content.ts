@@ -1,4 +1,5 @@
 import { createCmsReader, imageUrl } from "./package-content";
+import { getStartingPrices } from "./package-pricing";
 import { whatsappLink } from "../data/site";
 
 // Keep booking choices in their existing order, independently of the homepage selection.
@@ -11,13 +12,14 @@ export async function loadPackagePresentations(base: string) {
   const { reader, imagePaths } = createCmsReader();
   const assets = new Set(imagePaths);
   return Promise.all(packageSlugs.map(async (slug) => {
-    const { bookingId, listingCard, bookingPresentation, footerCard } = await reader.collections.packages.readOrThrow(slug);
+    const { bookingId, listingCard, bookingPresentation, footerCard, pricing } = await reader.collections.packages.readOrThrow(slug);
     const detailHref = `${base.replace(/\/+$/, "")}/${slug}/`;
     return {
       slug, bookingId, detailHref,
       listing: {
         ...listingCard,
         summary: listingCard.description,
+        startingPrice: getStartingPrices(pricing).trekOnly,
         image: imageUrl(listingCard.image, base, assets, `${slug}.listingCard.image`),
       },
       booking: {

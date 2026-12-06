@@ -1,4 +1,21 @@
 import { config, collection, fields, singleton } from '@keystatic/core';
+import { minimumUsdPrice } from './src/lib/package-pricing';
+
+const participantPrice = (count: number) => fields.number({
+  label: `${count} ${count === 1 ? 'participant' : 'participants'}`,
+  description: count === 1
+    ? 'Base USD price per person. Applies to eligible group sizes without a group-specific rate.'
+    : 'Optional USD price per person for this group size. Leave blank to use the base rate.',
+  step: 0.01,
+  validation: { min: minimumUsdPrice, max: Number.MAX_VALUE },
+});
+
+const servicePricing = (label: string) => fields.object({
+  oneParticipant: participantPrice(1),
+  twoParticipants: participantPrice(2),
+  threeParticipants: participantPrice(3),
+  fourParticipants: participantPrice(4),
+}, { label, layout: [6, 6, 6, 6] });
 
 const imagePathsSource = '__ASGARD_PUBLIC_IMAGE_PATHS_JSON__';
 const existingImagePaths =
@@ -382,6 +399,10 @@ export const createKeystaticConfig = (existingImagePaths: string[]) => config({
           image: mediaImage(existingImagePaths, 'Listing card image'),
           imageAlt: fields.text({ label: 'Listing card image alt text' }),
         }, { label: 'Homepage listing card', layout: [12, 12, 6, 3, 3, 12, 12], description: 'Shown in the homepage package grid when this package is featured.' }),
+        pricing: fields.object({
+          trekOnly: servicePricing('Trek Only'),
+          trekAndTransportation: servicePricing('Trek & Transportation'),
+        }, { label: 'Pricing', description: 'Starting prices use the lowest applicable service rate. Trek Only starts at one participant and Trek & Transportation starts at two. The homepage uses Trek Only.' }),
         heroHeading: fields.text({ label: 'Hero and slideshow — Heading' }),
         heroRoute: fields.text({ label: 'Hero route line', description: 'The route shown below the public hero heading.' }),
         bookingSummary: fields.object({

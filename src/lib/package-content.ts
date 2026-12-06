@@ -3,6 +3,7 @@ import { fields } from "@keystatic/core";
 import { cmsImagePublicPath, createKeystaticConfig, packageRichTextOptions } from "../../keystatic.config";
 import { getPublicImagePaths } from "./public-image-inventory.mjs";
 import { publicImageDimensions } from "./public-image-dimensions";
+import { getStartingPrices } from "./package-pricing";
 
 type PackageRecord = EntryWithResolvedLinkedFiles<ReturnType<typeof createKeystaticConfig>["collections"]["packages"]>;
 type Markdoc = PackageRecord["overview"]["content"];
@@ -118,6 +119,7 @@ export async function loadPackagePage(slug: string, bookingId: string, base: str
       heading: record.heroHeading,
       route: record.heroRoute,
       bookingSummary: record.bookingSummary,
+      startingPrices: getStartingPrices(record.pricing),
       subtitle: record.subtitle,
       note: record.note,
       bookingId: record.bookingId,
