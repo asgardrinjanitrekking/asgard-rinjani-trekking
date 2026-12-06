@@ -343,17 +343,12 @@ const photos = await Promise.all([{ src: heroImage, alt: heroAlt }, ...gallery.f
     .package-booking {
       position: sticky;
       z-index: 2;
-      top: var(--booking-sticky-top);
+      top: min(var(--booking-sticky-top), var(--booking-fit-top, var(--booking-sticky-top)));
       grid-column: 4;
       grid-row: 1 / span 2;
       align-self: start;
       width: auto;
       margin: var(--package-section-space) 0 0;
-    }
-
-    .package-booking.is-too-tall {
-      position: relative;
-      top: auto;
     }
 
     .booking-card:where(:has(:global(.service-price))) {
@@ -388,7 +383,8 @@ const photos = await Promise.all([{ src: heroImage, alt: heroAlt }, ...gallery.f
     }
   }
 
-  @media (min-width:1120px) and (min-height:360px) and (max-height:820px) {
+  @media (1120px <= width < 1280px) and (min-height:360px),
+         (min-width:1120px) and (min-height:360px) and (max-height:820px) {
     .package-page{--booking-sticky-gap:12px}
     .booking-card{--booking-space:4px;--booking-inset:10px}
     .booking-card-header{padding-block:6px}
@@ -567,13 +563,13 @@ const photos = await Promise.all([{ src: heroImage, alt: heroAlt }, ...gallery.f
   if (packagePage && navbar && whatsapp && bookingPanel) {
     const syncBookingLayout = () => {
       packagePage.style.setProperty("--package-navbar-height", `${navbar.offsetHeight}px`);
-      const gap = parseFloat(getComputedStyle(packagePage).getPropertyValue("--booking-sticky-gap"));
       const panel = bookingPanel.getBoundingClientRect();
       const shortcut = whatsapp.getBoundingClientRect();
       const sharesColumn = panel.right > shortcut.left && panel.left < shortcut.right;
       const viewportBottom = document.documentElement.clientHeight - 8;
       const panelBottomLimit = sharesColumn ? Math.min(viewportBottom, shortcut.top - 12) : viewportBottom;
-      bookingPanel.classList.toggle("is-too-tall", navbar.offsetHeight + gap + panel.height > panelBottomLimit);
+      // Tall cards scroll with the page until their booking button clears the bottom edge.
+      bookingPanel.style.setProperty("--booking-fit-top", `${panelBottomLimit - panel.height}px`);
     };
 
     syncBookingLayout();
