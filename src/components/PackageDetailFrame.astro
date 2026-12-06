@@ -18,6 +18,7 @@ interface Props {
   heading: string;
   route: string;
   bookingSummary: { trailTransfers: string; meetingPoint: string };
+  difficulty: string;
   startingPrices: StartingPrices;
   subtitle: string;
   note: string;
@@ -29,7 +30,7 @@ interface Props {
   details: Detail[];
 }
 
-const { packageId, booking, businessName, title, heading, route, bookingSummary, startingPrices, subtitle, note, heroImage, heroAlt, gallery, galleryTitle, galleryDescription, details } = Astro.props;
+const { packageId, booking, businessName, title, heading, route, bookingSummary, difficulty, startingPrices, subtitle, note, heroImage, heroAlt, gallery, galleryTitle, galleryDescription, details } = Astro.props;
 const detailValue = (label: string) => details.find((item) => item.label.toLowerCase() === label.toLowerCase())?.value ?? "Confirm with our team";
 const photos = await Promise.all([{ src: heroImage, alt: heroAlt }, ...gallery.filter((photo) => photo.src !== heroImage)].map(async (photo) => {
   const variants = getGalleryImageVariants(photo.src);
@@ -85,7 +86,7 @@ const photos = await Promise.all([{ src: heroImage, alt: heroAlt }, ...gallery.f
         </header>
         <dl class="booking-facts">
           <div><dt>Duration</dt><dd>{detailValue("Duration")}</dd></div>
-          <div><dt>Difficulty</dt><dd>{detailValue("Difficulty")}</dd></div>
+          <div><dt>Difficulty</dt><dd>{difficulty}</dd></div>
           <div><dt>Starting point</dt><dd>{detailValue("Starting point")}</dd></div>
         </dl>
         <section class="booking-options-summary" aria-label="Booking options">
