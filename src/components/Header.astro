@@ -1,9 +1,10 @@
 ---
 import type { Contact } from "../lib/site-content";
-interface Props { contact: Contact }
+interface Props { contact: Contact; homepageHeader?: boolean }
 const { contact } = Astro.props;
 const homeHref = `${import.meta.env.BASE_URL.replace(/\/+$/, "")}/`;
 const isHome = Astro.url.pathname === homeHref;
+const showHomepageHeader = isHome || Astro.props.homepageHeader;
 
 const links = [
   { href: homeHref, label: "Home" },
@@ -14,7 +15,7 @@ const links = [
 ];
 ---
 
-{isHome && (
+{showHomepageHeader && (
   <div class="home-info-bar">
     <div class="container home-info-inner">
       <p>
@@ -33,7 +34,7 @@ const links = [
   </div>
 )}
 
-<header class:list={["navbar", isHome && "navbar-home"]} id="site-header">
+<header class:list={["navbar", showHomepageHeader && "navbar-home"]} id="site-header">
   <div class="nav-inner">
     <a href={homeHref} class="logo">
       <img class="logo-gold" src={`${homeHref}images/logoweb.png`} alt={`${contact.businessName} logo`} width="500" height="500" loading="lazy" />

@@ -219,13 +219,16 @@ contactPresentation:
   backgroundImage:
     discriminant: existing
     value: images/gallery-crater-sunset.jpg
-  reviewsEyebrow: Guest Experiences
-  reviewsHeading: Guest Reviews<br /><em>Coming Soon</em>
-  reviewsStatus: >-
-    We’ll share genuine guest stories here once verified. Until then, our local team is happy to answer
-    your questions and help you plan your Rinjani journey.
-  reviewsLinkLabel: Talk with our local team
-  reviewsNote: Only authentic guest feedback belongs here.
+googleReviews:
+  eyebrow: GUEST EXPERIENCES
+  heading: What Our Guests Say
+  subtitle: Real experiences. Lasting memories.
+  reviewHeading: Every adventure has a story.
+  description: Have you explored Mount Rinjani with us? We'd love to hear about your experience.
+  readLabel: Read Google Reviews
+  listingUrl: https://www.google.com/maps/search/?api=1&query=Asgard%20Rinjani%20Trekking&query_place_id=ChIJ_xLb_W7VzS0RpKk7JRBN3h8
+  writeLabel: Share Your Experience
+  submissionUrl: https://g.page/r/CaSpOyUQTd4fEBM/review
 seo:
   seoTitle: Mount Rinjani Trekking in Lombok | Asgard Rinjani
   seoDescription: >-
