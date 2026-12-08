@@ -15,6 +15,7 @@ interface Props {
   booking?: Booking;
   packages?: PackagePresentation[];
   breadcrumbLabel?: string;
+  homepageHeader?: boolean;
 }
 
 const { title, description, ogImage, ogImageAlt } = Astro.props;
@@ -105,7 +106,7 @@ const structuredData = {
     <title>{title}</title>
   </head>
   <body>
-    <Header {contact} />
+    <Header {contact} homepageHeader={Astro.props.homepageHeader} />
     <slot />
     <Footer {contact} {packages} />
     <WhatsAppButton {contact} />

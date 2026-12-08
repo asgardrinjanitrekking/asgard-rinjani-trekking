@@ -7,6 +7,17 @@ import { getPublicImagePaths } from './src/lib/public-image-inventory.mjs';
 
 const isDev = process.argv.includes('dev');
 const projectRoot = fileURLToPath(new URL('.', import.meta.url));
+const reviewPreview = {
+  name: 'google-reviews-preview',
+  hooks: {
+    'astro:config:setup': ({ injectRoute }) => {
+      injectRoute({
+        pattern: '/dev/reviews/[count]',
+        entrypoint: fileURLToPath(new URL('./src/dev/GoogleReviewsPreview.astro', import.meta.url)),
+      });
+    },
+  },
+};
 const publicImagePaths = getPublicImagePaths(projectRoot);
 const imageInventoryMarker = "const imagePathsSource = '__ASGARD_PUBLIC_IMAGE_PATHS_JSON__';";
 
@@ -27,7 +38,7 @@ const injectPublicImageInventory = {
 
 export default defineConfig({
   root: projectRoot,
-  integrations: [react(), ...(isDev ? [keystatic()] : [])],
+  integrations: [react(), ...(isDev ? [keystatic(), reviewPreview] : [])],
   output: 'static',
   base: '/',
   cacheDir: './node_modules/.astro-keystatic',

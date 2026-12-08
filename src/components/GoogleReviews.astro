@@ -1,0 +1,361 @@
+---
+import type { GoogleReview } from "../lib/google-reviews";
+import type { loadHomepage } from "../lib/site-content";
+
+interface Props {
+  reviews: Awaited<ReturnType<typeof loadHomepage>>["googleReviews"];
+  items: readonly GoogleReview[];
+  backgroundUrl: string;
+}
+
+const { reviews, items, backgroundUrl } = Astro.props;
+const links = [
+  { label: reviews.writeLabel, href: reviews.submissionUrl, primary: true },
+  { label: reviews.readLabel, href: reviews.listingUrl, primary: false },
+].filter(({ label, href }) => label.trim() && href);
+const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
+---
+
+<section class="guest-reviews" id="guest-experiences" aria-labelledby="guest-reviews-title">
+  <div class="container">
+    <header class="review-heading">
+      <p class="eyebrow">{reviews.eyebrow}</p>
+      <h2 class="section-heading" id="guest-reviews-title">{reviews.heading}</h2>
+      <p>{reviews.subtitle}</p>
+    </header>
+
+    <slot />
+
+    {items.length ? (
+      <div class="review-carousel" data-review-carousel>
+        <ul class="review-track" id="google-review-cards" aria-label="Google reviews" data-review-track>
+          {items.map((review, index) => {
+            const { author, rating, text, publishedAt, googleMapsUrl } = review;
+            const initials = author.name.trim().split(/\s+/).slice(0, 2)
+              .map((word) => Array.from(word)[0] ?? "").join("").toUpperCase();
+            const characters = Array.from(text);
+            const excerpt = characters.length > 200
+              ? characters.slice(0, 190).join("").replace(/\s+\S*$/, "") + "…"
+              : "";
+            const date = publishedAt ? new Date(publishedAt) : null;
+            const formattedDate = date && Number.isFinite(date.getTime()) ? dateFormat.format(date) : null;
+            const sourceUrl = googleMapsUrl || reviews.listingUrl;
+            const textId = `google-review-text-${index + 1}`;
+
+            return (
+              <li class="review-card" data-review-card>
+                <div class="review-meta">
+                  <span class="rating" role="img" aria-label={`${rating} out of 5 stars`}>
+                    <span aria-hidden="true">{"★".repeat(rating)}<span class="unfilled">{"☆".repeat(5 - rating)}</span></span>
+                  </span>
+                  {formattedDate && <time datetime={publishedAt}>{formattedDate}</time>}
+                </div>
+                <p class="review-text" id={textId}>
+                  {excerpt ? (
+                    <><span data-review-excerpt>{excerpt}</span><span data-review-full hidden>{text}</span></>
+                  ) : text}
+                </p>
+                {excerpt && (
+                  <button class="read-toggle" type="button" aria-controls={textId} aria-expanded="false" data-review-toggle>
+                    Read more
+                  </button>
+                )}
+                <div class="review-author">
+                  <span class="avatar" aria-hidden="true">
+                    {initials}
+                    {author.photoUrl && (
+                      <img src={author.photoUrl} alt="" width="36" height="36" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                    )}
+                  </span>
+                  <div class="author-details">
+                    {author.profileUrl
+                      ? <a class="author-name" href={author.profileUrl} target="_blank" rel="noopener noreferrer">{author.name}</a>
+                      : <span class="author-name">{author.name}</span>}
+                    {sourceUrl
+                      ? <a class="review-source" href={sourceUrl} target="_blank" rel="noopener noreferrer">Google Reviews</a>
+                      : <span class="review-source">Google Reviews</span>}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div class="review-navigation" data-review-navigation hidden>
+          <button type="button" class="review-arrow" aria-label="Previous reviews" aria-controls="google-review-cards" data-review-previous>←</button>
+          <div class="review-dots" role="group" aria-label="Review positions">
+            {items.map((_, index) => (
+              <button type="button" class="review-dot" aria-label={`Start at review ${index + 1}`} aria-controls="google-review-cards" data-review-dot hidden></button>
+            ))}
+          </div>
+          <button type="button" class="review-arrow" aria-label="Next reviews" aria-controls="google-review-cards" data-review-next>→</button>
+        </div>
+      </div>
+    ) : (
+      <div class="review-empty" style={`--review-landscape: url("${backgroundUrl}")`}>
+        <h3>{reviews.reviewHeading}</h3>
+        <p>{reviews.description}</p>
+      </div>
+    )}
+
+    {links.length > 0 && (
+      <div class="review-actions">
+        {links.map(({ label, href, primary }) => (
+          <a class:list={["review-link", { primary }]} href={href} target="_blank" rel="noopener noreferrer">
+            {label}
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  function setUpCarousel(carousel: HTMLElement) {
+    const track = carousel.querySelector<HTMLElement>("[data-review-track]");
+    const navigation = carousel.querySelector<HTMLElement>("[data-review-navigation]");
+    const previous = carousel.querySelector<HTMLButtonElement>("[data-review-previous]");
+    const next = carousel.querySelector<HTMLButtonElement>("[data-review-next]");
+    if (!track || !navigation || !previous || !next) return;
+
+    const cards = Array.from(track.querySelectorAll<HTMLElement>("[data-review-card]"));
+    const dots = Array.from(navigation.querySelectorAll<HTMLButtonElement>("[data-review-dot]"));
+    let offsets: number[] = [];
+    let current = 0;
+    let frame = 0;
+
+    const updatePosition = () => {
+      const left = track.scrollLeft;
+      current = offsets.reduce((best, offset, index) =>
+        Math.abs(offset - left) < Math.abs(offsets[best] - left) ? index : best, 0);
+      previous.setAttribute("aria-disabled", String(current === 0));
+      next.setAttribute("aria-disabled", String(current >= offsets.length - 1));
+      for (const [index, dot] of dots.entries()) {
+        if (index === current) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      }
+    };
+
+    const measure = () => {
+      const start = cards[0]?.offsetLeft ?? 0;
+      const max = track.scrollWidth - track.clientWidth;
+      offsets = cards.map((card) => Math.min(card.offsetLeft - start, max))
+        .filter((offset, index, all) => index === 0 || offset - all[index - 1] > 1);
+      navigation.hidden = offsets.length <= 1;
+      if (navigation.hidden) track.removeAttribute("tabindex");
+      else track.tabIndex = 0;
+      dots.forEach((dot, index) => { dot.hidden = index >= offsets.length; });
+      updatePosition();
+    };
+
+    const goTo = (index: number) => {
+      const left = offsets[Math.max(0, Math.min(index, offsets.length - 1))];
+      if (left !== undefined) track.scrollTo({ left });
+    };
+
+    track.addEventListener("scroll", () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updatePosition);
+    }, { passive: true });
+    previous.addEventListener("click", () => goTo(current - 1));
+    next.addEventListener("click", () => goTo(current + 1));
+    dots.forEach((dot, index) => dot.addEventListener("click", () => goTo(index)));
+    track.addEventListener("keydown", (event) => {
+      if (event.target !== track || navigation.hidden) return;
+      const destinations: Record<string, number> = {
+        ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: offsets.length - 1,
+      };
+      const destination = destinations[event.key];
+      if (typeof destination !== "number") return;
+      event.preventDefault();
+      goTo(destination);
+    });
+
+    for (const button of track.querySelectorAll<HTMLButtonElement>("[data-review-toggle]")) {
+      button.addEventListener("click", () => {
+        const text = document.getElementById(button.getAttribute("aria-controls") ?? "");
+        const excerpt = text?.querySelector<HTMLElement>("[data-review-excerpt]");
+        const full = text?.querySelector<HTMLElement>("[data-review-full]");
+        if (!excerpt || !full) return;
+        const expanded = button.getAttribute("aria-expanded") === "true";
+        excerpt.hidden = !expanded;
+        full.hidden = expanded;
+        button.setAttribute("aria-expanded", String(!expanded));
+        button.textContent = expanded ? "Read more" : "Read less";
+      });
+    }
+
+    new ResizeObserver(measure).observe(track);
+    measure();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-review-carousel]").forEach(setUpCarousel);
+</script>
+
+<style>
+  .guest-reviews {
+    --focus-color: var(--gold-ink);
+    --review-border: color-mix(in srgb, var(--gold-antique) 34%, transparent);
+    padding-block: clamp(32px, 4vw, 56px);
+    border-block: 1px solid var(--review-border);
+    background: var(--surface-ivory);
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .review-heading { margin: 0 auto 22px; text-align: center; }
+  .review-heading .eyebrow { margin-bottom: 7px; color: var(--gold-ink); }
+  .review-heading .section-heading { margin-bottom: 6px; color: var(--brand-forest); }
+  .review-heading p:last-child { margin: 0; }
+
+  .review-empty {
+    max-width: 720px;
+    margin-inline: auto;
+    padding: clamp(16px, 3vw, 28px);
+    border: 1px solid var(--review-border);
+    border-radius: 8px;
+    background: linear-gradient(100deg, var(--surface-ivory), rgba(247, 244, 235, .91)),
+      var(--review-landscape) center / cover no-repeat;
+    text-align: center;
+  }
+
+  .review-empty h3 {
+    margin: 0 0 4px;
+    color: var(--brand-forest);
+    font: 600 clamp(1.6rem, 3vw, 2.15rem)/1.12 var(--font-display);
+  }
+
+  .review-empty p { margin: 0; font-size: .95rem; line-height: 1.55; }
+
+  .review-track {
+    --cards-visible: 3;
+    --card-gap: 12px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--cards-visible) - 1) * var(--card-gap)) / var(--cards-visible));
+    justify-content: safe center;
+    gap: var(--card-gap);
+    margin: 0;
+    padding: 2px 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    list-style: none;
+  }
+
+  .review-track::-webkit-scrollbar { display: none; }
+  .review-track:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 3px; }
+
+  .review-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: clamp(12px, 1.6vw, 20px) clamp(15px, 2vw, 24px);
+    border: 1px solid var(--review-border);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--surface) 46%, var(--surface-ivory));
+    scroll-snap-align: start;
+  }
+
+  .review-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; line-height: 1.35; }
+  .rating { color: var(--gold-ink); font-size: 1rem; letter-spacing: .12em; }
+  .unfilled, time { color: var(--ink-muted); }
+  time, .review-source { font-size: .75rem; }
+  .review-text { margin: 6px 0; font-size: .92rem; line-height: 1.55; white-space: pre-line; }
+
+  .read-toggle {
+    align-self: flex-start;
+    padding: 3px 0;
+    border: 0;
+    background: none;
+    color: var(--brand-forest);
+    font: 600 .8rem var(--font-body);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .review-author { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 8px; }
+  .avatar {
+    position: relative;
+    display: grid;
+    flex: 0 0 36px;
+    height: 36px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--brand-forest);
+    color: var(--surface-ivory);
+    font-size: .75rem;
+  }
+
+  .avatar img { position: absolute; inset: 0; border-radius: inherit; object-fit: cover; }
+  .author-details { display: grid; }
+  .author-name { color: var(--brand-forest); font-weight: 600; line-height: 1.25; }
+  .review-source { width: fit-content; color: var(--ink-muted); line-height: 1.4; }
+
+  .review-navigation, .review-dots, .review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .review-navigation { gap: 6px; margin-top: 10px; }
+  .review-carousel + .review-actions { margin-top: 10px; }
+  .review-dots { gap: 0; margin: 0; }
+  .review-arrow, .review-dot {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--review-border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--brand-forest);
+    cursor: pointer;
+  }
+
+  .review-arrow { width: 44px; height: 44px; font: 1.15rem var(--font-body); }
+  .review-arrow[aria-disabled="true"] { opacity: .5; cursor: default; }
+  .review-arrow:not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--brand-forest) 10%, transparent); }
+  .review-dot { width: 28px; height: 32px; padding: 0; border: 0; }
+  .review-dot::before { width: 8px; height: 8px; border: 1px solid var(--gold-ink); border-radius: 50%; content: ""; }
+  .review-dot[aria-current="true"]::before { background: var(--brand-forest); border-color: var(--brand-forest); }
+  [hidden] { display: none; }
+
+  .review-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: var(--brand-forest);
+    font-size: .86rem;
+    font-weight: 600;
+    text-underline-offset: 3px;
+    transition: background-color .2s;
+  }
+
+  .review-link svg { flex: none; width: 14px; height: 14px; }
+  .review-link:hover { background-color: color-mix(in srgb, var(--brand-forest) 10%, transparent); }
+  .review-link.primary { background: var(--brand-forest); color: var(--surface-ivory); text-decoration: none; }
+  .review-link.primary:hover { background: var(--brand-forest-dark); }
+
+  @media (max-width: 1000px) { .review-track { --cards-visible: 2; } }
+  @media (max-width: 560px) {
+    .review-track { --cards-visible: 1; }
+    .review-heading { margin-bottom: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .review-track { scroll-behavior: auto; }
+    .review-link { transition: none; }
+  }
+</style>

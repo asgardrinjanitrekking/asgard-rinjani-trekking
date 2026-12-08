@@ -1,6 +1,8 @@
 ---
 import CmsRichText from "../components/CmsRichText.astro";
+import GoogleReviews from "../components/GoogleReviews.astro";
 import { headingText } from "../lib/package-content";
+import { loadGoogleReviews } from "../lib/google-reviews";
 import { loadBooking, loadContact, loadHomepage, loadPackagePresentations } from "../lib/site-content";
 import Layout from "../layouts/Layout.astro";
 import PackageCard from "../components/PackageCard.astro";
@@ -11,7 +13,7 @@ import { publicImageDimensions } from "../lib/public-image-dimensions";
 const [contact, homepage, booking, packages] = await Promise.all([
   loadContact(), loadHomepage(import.meta.env.BASE_URL), loadBooking(), loadPackagePresentations(import.meta.env.BASE_URL),
 ]);
-const { hero, heroSlides, introduction, about, reasons, packagesPresentation, galleryPresentation, gallery, trekFeaturesPresentation, trekFeatures, contactPresentation, seo } = homepage;
+const { hero, heroSlides, introduction, about, reasons, packagesPresentation, galleryPresentation, gallery, trekFeaturesPresentation, trekFeatures, contactPresentation, googleReviews, seo } = homepage;
 const heroHighlights = ["Small Groups (Maximum 4 Persons)", "Experienced Local Guides", "Responsible Trekking"];
 const featuredPackages = homepage.featuredPackageSlugs.map((slug) => {
   const item = packages.find((entry) => entry.slug === slug);
@@ -149,6 +151,8 @@ const slides = await Promise.all(heroSlides.map(async (slide) => {
       </div>
     </section>
 
+    <GoogleReviews reviews={googleReviews} items={loadGoogleReviews()} backgroundUrl={contactPresentation.backgroundUrl} />
+
     <section class="section trek-needs" aria-labelledby="trek-needs-title">
       <div class="container">
         <header class="trek-needs-header">
@@ -196,12 +200,14 @@ const slides = await Promise.all(heroSlides.map(async (slide) => {
       </div>
     </div>
 
-    <section class="section contact" id="contact" aria-labelledby="contact-title" style={`--crater-sunset-bg: url("${contactPresentation.backgroundUrl}")`}>
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div class="contact-copy">
           <p class="eyebrow">{contactPresentation.eyebrow}</p>
           <h2 class="section-heading" id="contact-title"><CmsRichText nodes={headingText(contactPresentation.heading)} /></h2>
           <p class="section-copy">{contactPresentation.description}</p>
+        </div>
+        <div class="contact-channels">
           <div class="contact-details" aria-label="Contact information">
             <div><strong>{contact.homepageLocationLabel}</strong><p>{contact.address}</p></div>
             <div><strong>{contact.emailLabel}</strong><a href={`mailto:${contact.email}`}>{contact.email}</a></div>
@@ -209,15 +215,6 @@ const slides = await Promise.all(heroSlides.map(async (slide) => {
           </div>
           <a class="text-link" href={contact.enquiryHref} target="_blank" rel="noopener noreferrer">{contactPresentation.contactLinkLabel} <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
         </div>
-
-        <aside class="guest-reviews" aria-labelledby="guest-reviews-title">
-          <div class="review-emblem" aria-hidden="true"><span>AR</span><i></i></div>
-          <p class="review-kicker">{contactPresentation.reviewsEyebrow}</p>
-          <h3 id="guest-reviews-title"><CmsRichText nodes={headingText(contactPresentation.reviewsHeading)} /></h3>
-          <p class="review-message">{contactPresentation.reviewsStatus}</p>
-          <a class="review-contact" href={contact.enquiryHref} target="_blank" rel="noopener noreferrer">{contactPresentation.reviewsLinkLabel} <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
-          <p class="review-note">{contactPresentation.reviewsNote}</p>
-        </aside>
       </div>
     </section>
   </main>
@@ -429,7 +426,7 @@ const slides = await Promise.all(heroSlides.map(async (slide) => {
   .contact-grid{grid-template-columns:.9fr 1.1fr;gap:12%}.contact-copy .section-heading{font-size:clamp(3.5rem,6vw,5.5rem)}.contact-copy .section-copy{max-width:470px}.contact-details{margin:28px 0 25px}.contact-details p{margin:0 0 9px;color:var(--ink-muted);font-size:.91rem}.contact-details strong{display:inline-block;min-width:76px;color:var(--gold-ink);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase}.contact-details a{color:var(--ink);text-decoration:none}.contact-details a:hover{color:var(--gold-ink)}.contact-form{background:rgba(8,9,8,.86);backdrop-filter:blur(10px);border:1px solid rgba(212,175,55,.28);padding:36px;display:grid;gap:17px;box-shadow:var(--shadow)}.form-kicker{margin:0 0 3px;color:var(--gold);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}.contact-form label{display:grid;gap:7px;color:#ddd5c5;font-size:.75rem;letter-spacing:.08em}.contact-form input,.contact-form select,.contact-form textarea{width:100%;background:#10110f;border:1px solid rgba(255,255,255,.15);color:var(--cream);padding:13px 14px;font:inherit;letter-spacing:0;text-transform:none;border-radius:0}.contact-form input::placeholder,.contact-form textarea::placeholder{color:#817d73}.contact-form input:focus-visible,.contact-form select:focus-visible,.contact-form textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.contact-form textarea{resize:vertical}.contact-form .btn{margin-top:3px}.form-note{margin:0;text-align:center;color:#989387;font-size:.75rem}
   @media(max-width:1000px){.package-grid,.reason-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.package-grid>:last-child:nth-child(odd){grid-column:1/-1}.about-media img{height:500px}.gallery-grid{grid-auto-rows:160px}}
   @media(max-width:760px){.intro{padding:30px 0}.section{padding-block:var(--section-space)}.intro-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:24px}.intro-copy{max-width:620px}.intro-copy>p:first-child{font-size:clamp(1.45rem,6vw,1.8rem);margin-bottom:14px}.intro-copy>p:nth-child(2){margin-bottom:18px}.about-media img{height:340px}.section-header,.gallery-heading{display:block;margin-bottom:24px}.section-heading{font-size:clamp(2rem,8vw,2.65rem)}.section-header .section-copy,.gallery-heading .section-copy{margin-top:10px;max-width:570px}.reason-grid{grid-template-columns:1fr}.reason-grid article{min-height:0;padding:22px 20px}.reason-grid h3{margin-top:14px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.contact-grid{gap:24px}.packages .section-header{margin-bottom:20px}}
-  @media(max-width:520px){.intro-title .section-heading{font-size:clamp(2.55rem,11vw,3rem)}.about-media img{height:290px}.about-layout{gap:24px}.about-intro{margin-bottom:18px}.about-intro .section-heading{font-size:clamp(2.35rem,9vw,3rem)}.about-feature{min-height:0;padding:16px}.about-feature-number{margin-bottom:8px}.about-feature h3{margin-bottom:6px;font-size:1.2rem}.about-closing{margin-top:14px}.about-points li{font-size:.84rem;padding:11px 0}.package-grid{grid-template-columns:1fr}.package-grid>:last-child:nth-child(odd){grid-column:auto}.package-grid{gap:14px}.gallery-grid{grid-auto-rows:clamp(104px,30vw,125px);gap:9px}.contact-form{padding:22px 18px}.contact-copy .section-heading{font-size:clamp(2.8rem,12vw,3.5rem)}.guest-reviews{min-height:0;padding:24px 20px}.review-emblem{margin-bottom:18px}.guest-reviews h3{margin-bottom:12px}.review-contact{margin-top:20px}.review-note{margin-top:18px}}
+  @media(max-width:520px){.intro-title .section-heading{font-size:clamp(2.55rem,11vw,3rem)}.about-media img{height:290px}.about-layout{gap:24px}.about-intro{margin-bottom:18px}.about-intro .section-heading{font-size:clamp(2.35rem,9vw,3rem)}.about-feature{min-height:0;padding:16px}.about-feature-number{margin-bottom:8px}.about-feature h3{margin-bottom:6px;font-size:1.2rem}.about-closing{margin-top:14px}.about-points li{font-size:.84rem;padding:11px 0}.package-grid{grid-template-columns:1fr}.package-grid>:last-child:nth-child(odd){grid-column:auto}.package-grid{gap:14px}.gallery-grid{grid-auto-rows:clamp(104px,30vw,125px);gap:9px}.contact-form{padding:22px 18px}.contact-copy .section-heading{font-size:clamp(2.8rem,12vw,3.5rem)}}
   @media(max-width:600px){.lightbox{padding:12px}.lightbox-panel{grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;height:min(86vh,800px)}.lightbox-control{width:42px;height:42px}.lightbox-close{top:-10px;right:0}.lightbox-caption{font-size:.68rem;align-items:flex-start}.lightbox-figure{gap:12px}}
   @media(prefers-reduced-motion:reduce){.lightbox,.lightbox-panel,.lightbox-control{transition:none}}
   @media(prefers-reduced-motion:reduce){.hero-image,.hero-content{animation:none}.hero-image{transition:none}.gallery-grid img,.reason-grid article,.text-link svg{transition:none}.gallery-grid figure:hover img{transform:none}}
@@ -471,31 +468,16 @@ const slides = await Promise.all(heroSlides.map(async (slide) => {
   .contact-copy .eyebrow{margin-bottom:18px}
   .contact-copy .section-heading{margin-bottom:22px}
   .contact-copy .section-copy{color:var(--ink-muted);line-height:1.8}
+  .contact-channels{width:min(100%,460px);justify-self:end}
+  .contact-channels .contact-details{margin-top:0}
   .contact-details{display:grid;gap:16px;margin:24px 0 21px;padding-top:18px;border-top:1px solid rgba(212,175,55,.2)}
   .contact-details>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:baseline}
   .contact-details p{margin:0;color:var(--ink-muted);font-size:.88rem;line-height:1.55}
   .contact-details strong{min-width:0}
   .contact-details a{color:var(--ink);font-size:.88rem;overflow-wrap:anywhere}
   .contact-details a:hover{color:var(--gold-ink)}
-  .guest-reviews{--review-tint:color-mix(in srgb,var(--surface-ivory) 94%,transparent);position:relative;isolation:isolate;display:flex;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;overflow:hidden;padding:clamp(24px,3vw,36px);border:1px solid rgba(212,175,55,.34);border-radius:3px;background:linear-gradient(var(--review-tint),var(--review-tint)),var(--crater-sunset-bg) center/cover no-repeat var(--surface-ivory);box-shadow:0 24px 60px rgba(0,0,0,.17);transition:border-color .25s,box-shadow .25s}
-  .guest-reviews::before,.guest-reviews::after{position:absolute;z-index:-1;right:-78px;top:-72px;width:250px;height:250px;border:1px solid rgba(212,175,55,.13);border-radius:50%;content:"";pointer-events:none}
-  .guest-reviews::after{right:-44px;top:-38px;width:180px;height:180px;border-color:rgba(212,175,55,.09)}
-  .guest-reviews:hover{border-color:rgba(230,199,106,.55);box-shadow:0 24px 60px rgba(0,0,0,.22),0 0 32px rgba(212,175,55,.045)}
-  .review-emblem{display:grid;position:relative;place-items:center;width:58px;height:58px;margin-bottom:20px;border:1px solid rgba(212,175,55,.52);border-radius:50%;color:var(--gold-ink);font:500 1rem/1 var(--font-display)}
-  .review-emblem::before,.review-emblem::after{position:absolute;inset:5px;border:1px solid rgba(212,175,55,.2);border-radius:50%;content:""}
-  .review-emblem::after{inset:-6px;border-color:rgba(212,175,55,.12)}
-  .review-emblem i{position:absolute;right:-13px;bottom:3px;width:8px;height:8px;border-radius:50%;background:#6c9a70;box-shadow:0 0 12px rgba(108,154,112,.48)}
-  .review-kicker{margin:0 0 13px;color:var(--gold-ink);font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
-  .guest-reviews h3{margin:0 0 18px;color:var(--brand-forest);font:500 clamp(2rem,3.2vw,2.8rem)/1.06 var(--font-display)}
-  .guest-reviews h3 em{color:inherit;font-weight:500;font-style:normal}
-  .review-message{max-width:440px;margin:0;color:var(--ink-muted);font-size:.91rem;line-height:1.75}
-  .review-contact{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-height:50px;margin-top:22px;padding:0 17px;border:1px solid var(--brand-forest);background:var(--brand-forest);color:var(--surface);font-size:.66rem;font-weight:600;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;transition:background .2s,border-color .2s,transform .2s}
-  .review-contact svg{width:14px;height:14px;flex:none}.review-contact:hover{transform:translateY(-2px);border-color:var(--brand-forest-dark);background:var(--brand-forest-dark)}
-  .review-contact:focus-visible{outline:2px solid var(--gold-ink);outline-offset:3px}
-  .review-note{width:100%;margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line-light);color:var(--ink-muted);font-size:.68rem;letter-spacing:.035em}
-  @media(max-width:760px){.contact-details{margin:22px 0 18px}.guest-reviews{min-height:0;padding:24px}}
-  @media(max-width:620px){.contact-details>div{grid-template-columns:82px minmax(0,1fr);gap:10px}.contact-copy .section-heading{font-size:clamp(3rem,13vw,4rem)}.guest-reviews{min-height:0;padding:24px 20px}.guest-reviews h3{font-size:clamp(2rem,9vw,2.6rem)}.review-message{font-size:.86rem}.review-contact{width:100%;gap:10px}}
-  @media(prefers-reduced-motion:reduce){.guest-reviews,.review-contact{transition:none}.review-contact:hover{transform:none}}
+  @media(max-width:760px){.contact-channels{justify-self:start}.contact-details{margin:22px 0 18px}}
+  @media(max-width:620px){.contact-details>div{grid-template-columns:82px minmax(0,1fr);gap:10px}.contact-copy .section-heading{font-size:clamp(3rem,13vw,4rem)}}
   .trek-needs-header{max-width:850px;margin:0 auto 26px;text-align:center}
   .trek-needs-header .eyebrow{margin-bottom:13px}
   .trek-needs-header .section-heading{max-width:780px;margin:0 auto 16px;color:var(--brand-forest);font-size:clamp(2.15rem,4.4vw,3.8rem);line-height:1.04}

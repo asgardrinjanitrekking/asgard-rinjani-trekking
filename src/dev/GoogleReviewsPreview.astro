@@ -1,0 +1,49 @@
+---
+import GoogleReviews from "../components/GoogleReviews.astro";
+import Layout from "../layouts/Layout.astro";
+import { previewReviews } from "../lib/google-reviews.preview";
+import { loadHomepage } from "../lib/site-content";
+
+export function getStaticPaths() {
+  const options = [0, 1, 2, 3, 6];
+  return options.map((count) => ({ params: { count: String(count) }, props: { count, options } }));
+}
+
+const { count, options } = Astro.props;
+const homepage = await loadHomepage(import.meta.env.BASE_URL);
+---
+
+<Layout {...homepage.seo} title="Development preview | Google Reviews" homepageHeader>
+  <main>
+    <GoogleReviews reviews={homepage.googleReviews} items={previewReviews.slice(0, count)} backgroundUrl={homepage.contactPresentation.backgroundUrl}>
+      <nav class="review-preview" aria-label="Development review scenarios">
+        <strong>Development preview · Synthetic review fixtures</strong>
+        <div>
+          {options.map((option) => (
+            <a href={`/dev/reviews/${option}/#guest-experiences`} aria-current={option === count ? "page" : undefined}>
+              {option} {option === 1 ? "review" : "reviews"}
+            </a>
+          ))}
+          <a href="/#guest-experiences">Exit preview</a>
+        </div>
+      </nav>
+    </GoogleReviews>
+  </main>
+</Layout>
+
+<style>
+  .review-preview {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 16px;
+    padding: 8px 12px;
+    border: 1px dashed var(--gold-ink);
+    border-radius: 5px;
+    text-align: center;
+    font-size: .8rem;
+  }
+
+  .review-preview div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
+  .review-preview a { color: var(--brand-forest); text-underline-offset: 3px; }
+  .review-preview a[aria-current] { font-weight: 700; }
+</style>
