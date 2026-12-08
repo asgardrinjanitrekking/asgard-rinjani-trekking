@@ -13,7 +13,11 @@ Inside of your Astro project, you'll see the following folders and files:
 ```text
 /
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.ico
+│   ├── favicon-48x48.png
+│   ├── favicon-96x96.png
+│   ├── favicon-192x192.png
+│   └── apple-touch-icon.png
 ├── src
 │   ├── assets
 │   │   └── astro.svg
